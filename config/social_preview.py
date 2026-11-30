@@ -32,6 +32,13 @@ def _font(size, bold=False):
 
 @require_GET
 def social_preview(request):
+    approved = Path(__file__).with_name("nkata-social-preview.png")
+    if approved.is_file():
+        response = HttpResponse(approved.read_bytes(), content_type="image/png")
+        response["Cache-Control"] = "public, max-age=3600"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
+
     # Apenas recursos públicos e estáticos do NKATA; nunca media de perfis.
     sources = [
         PUBLIC_IMAGES / "nkata-hero-mobile.webp",
