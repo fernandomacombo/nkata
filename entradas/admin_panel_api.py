@@ -251,14 +251,7 @@ def _member_rows(request, limit):
 
 def _identity_review_queue():
     captures = Q(**{f"verificacao_identidade__{field}__gt": "" for field in VerificacaoIdentidadeNKATA.CAPTURE_FIELDS})
-    return captures & Q(status__in=["APROVADO", "PRECISA_CORRIGIR"]) & (
-        Q(verificacao_identidade__status="REVISAO")
-        | Q(
-            verificacao_apos_entrada=True,
-            documento_confirmado=False,
-            verificacao_identidade__status="APROVADA",
-        )
-    )
+    return captures & Q(status__in=["APROVADO", "PRECISA_CORRIGIR"], verificacao_identidade__status="REVISAO")
 
 
 def _access_rows(request, limit, *, identity=False):
@@ -292,10 +285,7 @@ def _access_rows(request, limit, *, identity=False):
             queryset = queryset.exclude(_identity_review_queue())
     elif identity:
         if status_filter == "VERIFICADAS":
-            queryset = queryset.filter(identidade_revogada=False).filter(
-                Q(verificacao_identidade__status="APROVADA", documento_confirmado=True)
-                | Q(verificacao_identidade__isnull=True, verificacao_apos_entrada=False, status="APROVADO")
-            )
+            queryset = queryset.filter(status="APROVADO").filter(_verified_identity())
         elif status_filter == "EM_CAPTURA":
             queryset = queryset.filter(status="APROVADO", verificacao_identidade__status__in=[
                 "INICIADA", "EM_CAPTURA", "REPETIR", "EXPIRADA",
@@ -314,13 +304,7 @@ def _access_rows(request, limit, *, identity=False):
         profile = getattr(item, "perfil", None)
         verification = getattr(item, "verificacao_identidade", None)
         has_questionnaire = hasattr(item, "questionario")
-        identity_pending = bool(
-            item.status == "APROVADO"
-            and (
-                (item.verificacao_apos_entrada and not item.documento_confirmado)
-                or (verification is not None and verification.status != "APROVADA")
-            )
-        )
+        identity_pending = item.status == "APROVADO" and not pedido_tem_identidade_verificada(item)
         results.append({
             "id": item.id,
             "name": item.nome_completo,
@@ -334,7 +318,7 @@ def _access_rows(request, limit, *, identity=False):
             "status_label": item.get_status_display(),
             "display_status": "EM_ANALISE" if identity and identity_pending else item.status,
             "display_status_label": (
-                "Identidade pendente" if identity and identity_pending else item.get_status_display()
+                "Verificação de perfil pendente" if identity and identity_pending else item.get_status_display()
             ),
             "accepted_verification": item.aceita_verificacao,
             "has_questionnaire": has_questionnaire,
@@ -416,7 +400,7 @@ def _access_detail_payload(item):
                 f"/api/admin/nkata-id/{verification.id}/media/{field_name}/",
             )
             for field_name, label in NKATA_ID_MEDIA_LABELS
-            if field_name in verification.CAPTURE_FIELDS or getattr(verification, field_name)
+            if field_name in verification.CAPTURE_FIELDS
         ]
         identity = {
             "mode": "NKATA_ID",
@@ -461,13 +445,7 @@ def _access_detail_payload(item):
 
     profile = getattr(item, "perfil", None)
     has_questionnaire = hasattr(item, "questionario")
-    identity_pending = bool(
-        item.status == "APROVADO"
-        and (
-            (item.verificacao_apos_entrada and not item.documento_confirmado)
-            or (verification is not None and verification.status != "APROVADA")
-        )
-    )
+    identity_pending = item.status == "APROVADO" and not pedido_tem_identidade_verificada(item)
     return {
         "id": item.id,
         "name": item.nome_completo,
@@ -481,7 +459,7 @@ def _access_detail_payload(item):
         "status_label": item.get_status_display(),
         "display_status": "EM_ANALISE" if identity_pending else item.status,
         "display_status_label": (
-            "Identidade pendente" if identity_pending else item.get_status_display()
+            "Verificação de perfil pendente" if identity_pending else item.get_status_display()
         ),
         "accepted_verification": item.aceita_verificacao,
         "verify_after_entry": item.verificacao_apos_entrada,
