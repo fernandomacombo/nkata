@@ -260,18 +260,20 @@ class AdminPanelApiTests(TestCase):
 
     def test_staff_can_approve_access_request(self):
         pending = create_request("candidato@nkata.test", status="PENDENTE")
+        pending.verificacao_apos_entrada = True
+        pending.save(update_fields=["verificacao_apos_entrada"])
         self.client.force_authenticate(self.staff)
         response = self.client.post(
             reverse("entradas_api:admin_action"),
-            {"resource": "access", "action": "approve", "id": pending.id, "document_number": "110100000001A"},
+            {"resource": "access", "action": "approve_entry", "id": pending.id},
             format="json",
         )
         self.assertEqual(response.status_code, 200)
         pending.refresh_from_db()
         self.assertEqual(pending.status, "APROVADO")
-        self.assertTrue(pending.documento_confirmado)
+        self.assertFalse(pending.documento_confirmado)
 
-    def test_approval_requires_number_read_from_bi(self):
+    def test_profile_approval_requires_selfie(self):
         pending = create_request("sem-numero@nkata.test", status="PENDENTE")
         self.client.force_authenticate(self.staff)
         response = self.client.post(reverse("entradas_api:admin_action"),
@@ -321,7 +323,7 @@ class AdminPanelApiTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data["profile_media"]), 4)
-        self.assertEqual(len(response.data["identity_media"]), 4)
+        self.assertEqual(len(response.data["identity_media"]), 1)
         self.assertTrue(all(item["available"] for item in response.data["identity_media"]))
         self.assertEqual(response.data["identity"]["id"], verification.id)
         self.assertEqual(response.data["identity"]["status"], "REVISAO")
@@ -426,10 +428,12 @@ class AdminPanelApiTests(TestCase):
         pending.refresh_from_db()
         verification.refresh_from_db()
         self.assertEqual(pending.status, "PRECISA_CORRIGIR")
-        self.assertEqual(verification.status, "REPETIR")
-        self.assertFalse(verification.capturas_completas)
-        self.assertFalse(verification.vivacidade_confirmada)
-        self.assertEqual(verification.pontuacao_risco, 0)
+        self.assertEqual(verification.status, "REJEITADA")
+        self.assertTrue(verification.capturas_completas)
+        self.assertTrue(verification.bi_frente)
+        self.assertTrue(verification.selfie_ao_vivo)
+        self.assertEqual(verification.pontuacao_risco, 35)
+        self.assertEqual(verification.analisado_por, self.staff)
         self.assertEqual(verification.nota_interna, reason)
 
     def test_questionnaire_link_is_exposed_only_for_approved_pending_response(self):
@@ -488,7 +492,7 @@ class AdminPanelApiTests(TestCase):
         self.assertEqual(queue.status_code, 200)
         row = next(item for item in queue.data["results"] if item["id"] == waiting.id)
         self.assertEqual(row["display_status"], "EM_ANALISE")
-        self.assertEqual(row["display_status_label"], "Identidade pendente")
+        self.assertEqual(row["display_status_label"], "Verificação de perfil pendente")
         self.assertTrue(row["questionnaire_path"])
         self.assertEqual(detail.data["display_status"], "EM_ANALISE")
         self.assertTrue(detail.data["questionnaire_path"])
