@@ -96,10 +96,9 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
         <small>NKATA ID</small>
         <h3>Mostra-nos que és tu!</h3>
         <p>
-          Verifica o teu perfil gratuitamente com uma única selfie. Não precisas de apresentar documentos.
+          Verifica o teu perfil gratuitamente com uma única selfie.
         </p>
         <div className="nk-id-start__checks">
-          <span><CheckCircle2 size={17} /> Sem documentos de identificação</span>
           <span><CheckCircle2 size={17} /> Uma única selfie privada</span>
           <span><CheckCircle2 size={17} /> Análise pela equipa NKATA</span>
         </div>
