@@ -1874,5 +1874,1243 @@
         "en": "The atmosphere"
       }
     ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se a pessoa de quem gosta receber uma proposta de trabalho noutra cidade, o que faria?",
+      "en": "If someone you love received a job offer in another city, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Conversaria sobre mudar juntos",
+        "en": "Discuss moving together"
+      },
+      {
+        "pt": "Tentaria uma relação à distância",
+        "en": "Try a long-distance relationship"
+      },
+      {
+        "pt": "Procuraria outra solução em conjunto",
+        "en": "Explore another solution together"
+      },
+      {
+        "pt": "Precisaria de tempo para decidir",
+        "en": "Need time to decide"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se os seus amigos não gostassem da pessoa com quem namora, como reagiria?",
+      "en": "If your friends disliked your partner, how would you react?"
+    },
+    "options": [
+      {
+        "pt": "Ouviria as razões",
+        "en": "Listen to their reasons"
+      },
+      {
+        "pt": "Conversaria com a pessoa",
+        "en": "Talk to my partner"
+      },
+      {
+        "pt": "Manteria a minha decisão",
+        "en": "Stand by my decision"
+      },
+      {
+        "pt": "Reflectiria sobre os dois lados",
+        "en": "Reflect on both sides"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se alguém especial esquecesse o seu aniversário, qual seria a sua primeira reacção?",
+      "en": "If someone special forgot your birthday, what would your first reaction be?"
+    },
+    "options": [
+      {
+        "pt": "Perguntaria o que aconteceu",
+        "en": "Ask what happened"
+      },
+      {
+        "pt": "Explicaria que fiquei triste",
+        "en": "Explain that I felt sad"
+      },
+      {
+        "pt": "Não daria muita importância",
+        "en": "Not mind much"
+      },
+      {
+        "pt": "Esperaria um momento para falar",
+        "en": "Wait for a moment to talk"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se pudesse escolher entre uma relação tranquila e uma relação cheia de aventuras, o que escolheria?",
+      "en": "If you could choose between a peaceful relationship and one full of adventures, what would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Tranquilidade",
+        "en": "Peace"
+      },
+      {
+        "pt": "Aventuras",
+        "en": "Adventures"
+      },
+      {
+        "pt": "Um equilíbrio entre ambas",
+        "en": "A balance of both"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se duas pessoas tiverem ritmos diferentes para assumir um compromisso, qual seria a melhor abordagem?",
+      "en": "If two people have different timelines for commitment, what would be the best approach?"
+    },
+    "options": [
+      {
+        "pt": "Conversar sobre expectativas",
+        "en": "Discuss expectations"
+      },
+      {
+        "pt": "Dar tempo sem pressionar",
+        "en": "Give time without pressure"
+      },
+      {
+        "pt": "Reavaliar a compatibilidade",
+        "en": "Reassess compatibility"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se tivesse de cancelar um encontro por causa de um amigo que precisa de ajuda, como procederia?",
+      "en": "If you had to cancel a date to help a friend in need, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Explicaria e remarcaria",
+        "en": "Explain and reschedule"
+      },
+      {
+        "pt": "Tentaria conciliar os dois planos",
+        "en": "Try to accommodate both plans"
+      },
+      {
+        "pt": "Pediria ajuda a outra pessoa",
+        "en": "Ask someone else to help"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se recebesse um presente caro no primeiro encontro, como se sentiria?",
+      "en": "If you received an expensive gift on a first date, how would you feel?"
+    },
+    "options": [
+      {
+        "pt": "Agradecido",
+        "en": "Grateful"
+      },
+      {
+        "pt": "Desconfortável",
+        "en": "Uncomfortable"
+      },
+      {
+        "pt": "Surpreendido",
+        "en": "Surprised"
+      },
+      {
+        "pt": "Dependeria da intenção",
+        "en": "It would depend on the intention"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se uma pessoa interessante não partilhasse as suas crenças, estaria aberto a conhecê-la?",
+      "en": "If an interesting person did not share your beliefs, would you be open to getting to know them?"
+    },
+    "options": [
+      {
+        "pt": "Sim, com respeito mútuo",
+        "en": "Yes, with mutual respect"
+      },
+      {
+        "pt": "Depende das diferenças",
+        "en": "It depends on the differences"
+      },
+      {
+        "pt": "Prefiro crenças semelhantes",
+        "en": "I prefer similar beliefs"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se um plano romântico corresse completamente mal, o que faria?",
+      "en": "If a romantic plan went completely wrong, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Riria da situação",
+        "en": "Laugh about it"
+      },
+      {
+        "pt": "Inventaria outro programa",
+        "en": "Come up with another plan"
+      },
+      {
+        "pt": "Conversaria sobre o sucedido",
+        "en": "Talk about what happened"
+      },
+      {
+        "pt": "Preferiria tentar outro dia",
+        "en": "Prefer to try another day"
+      }
+    ]
+  },
+  {
+    "theme": "Dilemas",
+    "question": {
+      "pt": "Se pudesse conhecer alguém através de uma única conversa, que assunto escolheria?",
+      "en": "If you could get to know someone through just one conversation, which topic would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Sonhos e objectivos",
+        "en": "Dreams and goals"
+      },
+      {
+        "pt": "Valores pessoais",
+        "en": "Personal values"
+      },
+      {
+        "pt": "Histórias de vida",
+        "en": "Life stories"
+      },
+      {
+        "pt": "Interesses e paixões",
+        "en": "Interests and passions"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Como percebe que precisa de fazer uma pausa numa conversa difícil?",
+      "en": "How do you know you need a break during a difficult conversation?"
+    },
+    "options": [
+      {
+        "pt": "Quando deixo de ouvir bem",
+        "en": "When I stop listening well"
+      },
+      {
+        "pt": "Quando começo a elevar a voz",
+        "en": "When I start raising my voice"
+      },
+      {
+        "pt": "Quando sinto tensão no corpo",
+        "en": "When I feel physical tension"
+      },
+      {
+        "pt": "Quando não consigo organizar as ideias",
+        "en": "When I cannot organise my thoughts"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Quando sente saudades de alguém, como costuma demonstrá-las?",
+      "en": "When you miss someone, how do you usually show it?"
+    },
+    "options": [
+      {
+        "pt": "Envio uma mensagem",
+        "en": "I send a message"
+      },
+      {
+        "pt": "Faço uma chamada",
+        "en": "I make a call"
+      },
+      {
+        "pt": "Organizo um encontro",
+        "en": "I arrange a meeting"
+      },
+      {
+        "pt": "Digo directamente",
+        "en": "I say it directly"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "O que mais lhe ajuda a sentir segurança emocional?",
+      "en": "What helps you feel emotionally secure most?"
+    },
+    "options": [
+      {
+        "pt": "Previsibilidade",
+        "en": "Predictability"
+      },
+      {
+        "pt": "Liberdade para falar",
+        "en": "Freedom to speak"
+      },
+      {
+        "pt": "Apoio sem julgamento",
+        "en": "Support without judgement"
+      },
+      {
+        "pt": "Respeito pelos limites",
+        "en": "Respect for boundaries"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Como prefere lidar com um dia em que se sente triste?",
+      "en": "How do you prefer to handle a day when you feel sad?"
+    },
+    "options": [
+      {
+        "pt": "Conversar com alguém",
+        "en": "Talk to someone"
+      },
+      {
+        "pt": "Ter tempo sozinho",
+        "en": "Have some time alone"
+      },
+      {
+        "pt": "Fazer algo relaxante",
+        "en": "Do something relaxing"
+      },
+      {
+        "pt": "Escrever o que sinto",
+        "en": "Write down my feelings"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Quando alguém chora perto de si, qual é a sua primeira atitude?",
+      "en": "When someone cries near you, what is your first response?"
+    },
+    "options": [
+      {
+        "pt": "Pergunto se quer conversar",
+        "en": "Ask if they want to talk"
+      },
+      {
+        "pt": "Ofereço companhia",
+        "en": "Offer companionship"
+      },
+      {
+        "pt": "Pergunto como posso ajudar",
+        "en": "Ask how I can help"
+      },
+      {
+        "pt": "Dou espaço se for necessário",
+        "en": "Give space if needed"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "O que o ajuda a reconhecer os seus próprios sentimentos?",
+      "en": "What helps you recognise your own feelings?"
+    },
+    "options": [
+      {
+        "pt": "Reflectir em silêncio",
+        "en": "Reflect quietly"
+      },
+      {
+        "pt": "Conversar",
+        "en": "Talk"
+      },
+      {
+        "pt": "Escrever",
+        "en": "Write"
+      },
+      {
+        "pt": "Fazer uma caminhada",
+        "en": "Take a walk"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Como gosta que alguém reconheça o seu esforço?",
+      "en": "How do you like someone to acknowledge your effort?"
+    },
+    "options": [
+      {
+        "pt": "Com um elogio sincero",
+        "en": "With sincere praise"
+      },
+      {
+        "pt": "Com um gesto de apoio",
+        "en": "With a supportive gesture"
+      },
+      {
+        "pt": "Celebrando comigo",
+        "en": "By celebrating with me"
+      },
+      {
+        "pt": "Demonstrando gratidão",
+        "en": "By showing gratitude"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Quando sente ciúmes, qual considera a resposta mais saudável?",
+      "en": "When you feel jealous, what do you consider the healthiest response?"
+    },
+    "options": [
+      {
+        "pt": "Identificar o que sinto",
+        "en": "Identify what I feel"
+      },
+      {
+        "pt": "Conversar sem acusar",
+        "en": "Talk without accusing"
+      },
+      {
+        "pt": "Reflectir sobre a situação",
+        "en": "Reflect on the situation"
+      },
+      {
+        "pt": "Pedir apoio se precisar",
+        "en": "Seek support if needed"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "O que mais aprecia quando partilha uma preocupação?",
+      "en": "What do you appreciate most when sharing a worry?"
+    },
+    "options": [
+      {
+        "pt": "Ser ouvido com atenção",
+        "en": "Being heard attentively"
+      },
+      {
+        "pt": "Receber sugestões quando peço",
+        "en": "Receiving advice when I ask"
+      },
+      {
+        "pt": "Sentir compreensão",
+        "en": "Feeling understood"
+      },
+      {
+        "pt": "Ter companhia",
+        "en": "Having companionship"
+      }
+    ]
+  },
+  {
+    "theme": "Emoções",
+    "question": {
+      "pt": "Como costuma lidar com expectativas que não se concretizam?",
+      "en": "How do you usually deal with unmet expectations?"
+    },
+    "options": [
+      {
+        "pt": "Aceito e reorganizo os planos",
+        "en": "Accept and adjust my plans"
+      },
+      {
+        "pt": "Procuro compreender o sucedido",
+        "en": "Try to understand what happened"
+      },
+      {
+        "pt": "Partilho o que sinto",
+        "en": "Share how I feel"
+      },
+      {
+        "pt": "Dou tempo a mim mesmo",
+        "en": "Give myself time"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Que pergunta gostaria que alguém lhe fizesse para o conhecer melhor?",
+      "en": "What question would you like someone to ask to know you better?"
+    },
+    "options": [
+      {
+        "pt": "O que te faz feliz?",
+        "en": "What makes you happy?"
+      },
+      {
+        "pt": "O que desejas alcançar?",
+        "en": "What do you want to achieve?"
+      },
+      {
+        "pt": "O que valorizas nas pessoas?",
+        "en": "What do you value in people?"
+      },
+      {
+        "pt": "O que aprendeste recentemente?",
+        "en": "What have you learned recently?"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Quando duas pessoas discordam sobre um tema importante, o que deve acontecer primeiro?",
+      "en": "When two people disagree on an important issue, what should happen first?"
+    },
+    "options": [
+      {
+        "pt": "Ouvir ambas as perspectivas",
+        "en": "Hear both perspectives"
+      },
+      {
+        "pt": "Clarificar os factos",
+        "en": "Clarify the facts"
+      },
+      {
+        "pt": "Reconhecer os sentimentos",
+        "en": "Acknowledge feelings"
+      },
+      {
+        "pt": "Definir um momento adequado",
+        "en": "Choose an appropriate moment"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "O que torna um pedido de desculpas significativo para si?",
+      "en": "What makes an apology meaningful to you?"
+    },
+    "options": [
+      {
+        "pt": "Reconhecer o impacto",
+        "en": "Acknowledging the impact"
+      },
+      {
+        "pt": "Assumir responsabilidade",
+        "en": "Taking responsibility"
+      },
+      {
+        "pt": "Demonstrar mudança",
+        "en": "Showing change"
+      },
+      {
+        "pt": "Respeitar o tempo da outra pessoa",
+        "en": "Respecting the other person's time"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Quando recebe uma mensagem ambígua, como evita mal-entendidos?",
+      "en": "When you receive an ambiguous message, how do you avoid misunderstandings?"
+    },
+    "options": [
+      {
+        "pt": "Peço esclarecimento",
+        "en": "Ask for clarification"
+      },
+      {
+        "pt": "Sugiro uma chamada",
+        "en": "Suggest a call"
+      },
+      {
+        "pt": "Leio com calma antes de responder",
+        "en": "Read calmly before replying"
+      },
+      {
+        "pt": "Evito presumir a intenção",
+        "en": "Avoid assuming intent"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Como prefere conversar sobre assuntos delicados numa relação?",
+      "en": "How do you prefer to discuss sensitive relationship topics?"
+    },
+    "options": [
+      {
+        "pt": "Num lugar privado",
+        "en": "In a private place"
+      },
+      {
+        "pt": "Durante um passeio tranquilo",
+        "en": "During a quiet walk"
+      },
+      {
+        "pt": "Num momento previamente combinado",
+        "en": "At a planned time"
+      },
+      {
+        "pt": "Quando ambos se sentem preparados",
+        "en": "When both feel ready"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Qual atitude ajuda mais a manter uma conversa interessante?",
+      "en": "Which approach best helps keep a conversation interesting?"
+    },
+    "options": [
+      {
+        "pt": "Fazer perguntas abertas",
+        "en": "Ask open questions"
+      },
+      {
+        "pt": "Partilhar experiências",
+        "en": "Share experiences"
+      },
+      {
+        "pt": "Explorar temas novos",
+        "en": "Explore new topics"
+      },
+      {
+        "pt": "Ouvir e dar continuidade",
+        "en": "Listen and build on ideas"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "O que prefere quando alguém não consegue responder de imediato?",
+      "en": "What do you prefer when someone cannot reply immediately?"
+    },
+    "options": [
+      {
+        "pt": "Que avise se puder",
+        "en": "That they let me know if possible"
+      },
+      {
+        "pt": "Que responda quando estiver disponível",
+        "en": "That they respond when available"
+      },
+      {
+        "pt": "Que combinemos horários",
+        "en": "That we agree on times"
+      },
+      {
+        "pt": "Não tenho preferência",
+        "en": "I have no preference"
+      }
+    ]
+  },
+  {
+    "theme": "Comunicação",
+    "question": {
+      "pt": "Qual é a sua forma preferida de partilhar boas notícias?",
+      "en": "What is your favourite way to share good news?"
+    },
+    "options": [
+      {
+        "pt": "Pessoalmente",
+        "en": "In person"
+      },
+      {
+        "pt": "Por chamada",
+        "en": "By phone"
+      },
+      {
+        "pt": "Por mensagem",
+        "en": "By message"
+      },
+      {
+        "pt": "Durante uma celebração",
+        "en": "During a celebration"
+      }
+    ]
+  },
+  {
+    "theme": "Limites",
+    "question": {
+      "pt": "Que aspecto da sua privacidade considera mais importante numa relação?",
+      "en": "Which aspect of privacy matters most to you in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Conversas pessoais",
+        "en": "Personal conversations"
+      },
+      {
+        "pt": "Tempo individual",
+        "en": "Personal time"
+      },
+      {
+        "pt": "Informações financeiras",
+        "en": "Financial information"
+      },
+      {
+        "pt": "Decisões sobre redes sociais",
+        "en": "Social media decisions"
+      }
+    ]
+  },
+  {
+    "theme": "Limites",
+    "question": {
+      "pt": "Como gostaria de combinar a publicação de fotografias a dois nas redes sociais?",
+      "en": "How would you like to agree on posting couple photos on social media?"
+    },
+    "options": [
+      {
+        "pt": "Pedir autorização antes de publicar",
+        "en": "Ask before posting"
+      },
+      {
+        "pt": "Definir limites em conjunto",
+        "en": "Set boundaries together"
+      },
+      {
+        "pt": "Manter a relação mais privada",
+        "en": "Keep the relationship more private"
+      },
+      {
+        "pt": "Decidir conforme a ocasião",
+        "en": "Decide depending on the occasion"
+      }
+    ]
+  },
+  {
+    "theme": "Limites",
+    "question": {
+      "pt": "O que considera essencial para respeitar o espaço pessoal de alguém?",
+      "en": "What is essential to respecting someone's personal space?"
+    },
+    "options": [
+      {
+        "pt": "Aceitar um não",
+        "en": "Accepting a no"
+      },
+      {
+        "pt": "Não exigir explicações constantes",
+        "en": "Not demanding constant explanations"
+      },
+      {
+        "pt": "Respeitar horários",
+        "en": "Respecting schedules"
+      },
+      {
+        "pt": "Permitir interesses próprios",
+        "en": "Allowing individual interests"
+      }
+    ]
+  },
+  {
+    "theme": "Limites",
+    "question": {
+      "pt": "Como prefere reagir quando uma brincadeira ultrapassa os seus limites?",
+      "en": "How do you prefer to respond when a joke crosses your boundaries?"
+    },
+    "options": [
+      {
+        "pt": "Dizer que me incomodou",
+        "en": "Say it bothered me"
+      },
+      {
+        "pt": "Explicar o meu limite",
+        "en": "Explain my boundary"
+      },
+      {
+        "pt": "Pedir que não se repita",
+        "en": "Ask that it not happen again"
+      },
+      {
+        "pt": "Conversar num momento privado",
+        "en": "Discuss it privately"
+      }
+    ]
+  },
+  {
+    "theme": "Compatibilidade",
+    "question": {
+      "pt": "Que diferença de hábitos exigiria mais diálogo numa relação?",
+      "en": "Which difference in habits would require the most dialogue in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Gestão de dinheiro",
+        "en": "Money management"
+      },
+      {
+        "pt": "Horários de descanso",
+        "en": "Rest schedules"
+      },
+      {
+        "pt": "Organização da casa",
+        "en": "Home organisation"
+      },
+      {
+        "pt": "Vida social",
+        "en": "Social life"
+      }
+    ]
+  },
+  {
+    "theme": "Compatibilidade",
+    "question": {
+      "pt": "Quanto importa partilhar o mesmo sentido de humor?",
+      "en": "How important is sharing the same sense of humour?"
+    },
+    "options": [
+      {
+        "pt": "Muito importante",
+        "en": "Very important"
+      },
+      {
+        "pt": "Importante, mas não essencial",
+        "en": "Important but not essential"
+      },
+      {
+        "pt": "Pouco importante",
+        "en": "Not very important"
+      },
+      {
+        "pt": "Depende da convivência",
+        "en": "It depends on living together"
+      }
+    ]
+  },
+  {
+    "theme": "Compatibilidade",
+    "question": {
+      "pt": "Que tipo de equilíbrio entre carreira e vida pessoal prefere?",
+      "en": "What balance between career and personal life do you prefer?"
+    },
+    "options": [
+      {
+        "pt": "Horários bem definidos",
+        "en": "Clearly defined hours"
+      },
+      {
+        "pt": "Flexibilidade conforme o momento",
+        "en": "Flexibility depending on the moment"
+      },
+      {
+        "pt": "Mais tempo para a família",
+        "en": "More time for family"
+      },
+      {
+        "pt": "Espaço para projectos individuais",
+        "en": "Room for individual projects"
+      }
+    ]
+  },
+  {
+    "theme": "Compatibilidade",
+    "question": {
+      "pt": "Como prefere organizar as tarefas domésticas numa relação?",
+      "en": "How do you prefer to organise household chores in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Dividir igualmente",
+        "en": "Divide equally"
+      },
+      {
+        "pt": "Distribuir por disponibilidade",
+        "en": "Share according to availability"
+      },
+      {
+        "pt": "Escolher segundo preferências",
+        "en": "Choose according to preferences"
+      },
+      {
+        "pt": "Alternar as tarefas",
+        "en": "Rotate chores"
+      }
+    ]
+  },
+  {
+    "theme": "Compatibilidade",
+    "question": {
+      "pt": "Que ritmo prefere ao conhecer alguém novo?",
+      "en": "What pace do you prefer when getting to know someone new?"
+    },
+    "options": [
+      {
+        "pt": "Conversas regulares e tranquilas",
+        "en": "Regular relaxed conversations"
+      },
+      {
+        "pt": "Encontros frequentes",
+        "en": "Frequent dates"
+      },
+      {
+        "pt": "Avançar conforme a conexão",
+        "en": "Progress as the connection develops"
+      },
+      {
+        "pt": "Sem calendário definido",
+        "en": "No fixed timeline"
+      }
+    ]
+  },
+  {
+    "theme": "Romance",
+    "question": {
+      "pt": "Acredita mais em amor à primeira vista ou em amor construído com o tempo?",
+      "en": "Do you believe more in love at first sight or love built over time?"
+    },
+    "options": [
+      {
+        "pt": "À primeira vista",
+        "en": "At first sight"
+      },
+      {
+        "pt": "Construído com o tempo",
+        "en": "Built over time"
+      },
+      {
+        "pt": "Ambas as possibilidades",
+        "en": "Both possibilities"
+      },
+      {
+        "pt": "Ainda estou a descobrir",
+        "en": "I am still figuring it out"
+      }
+    ]
+  },
+  {
+    "theme": "Romance",
+    "question": {
+      "pt": "Que gesto simples pode transformar um dia normal num dia especial?",
+      "en": "What simple gesture can turn an ordinary day into a special one?"
+    },
+    "options": [
+      {
+        "pt": "Uma chamada inesperada",
+        "en": "An unexpected call"
+      },
+      {
+        "pt": "Uma nota carinhosa",
+        "en": "A loving note"
+      },
+      {
+        "pt": "Uma visita combinada",
+        "en": "An arranged visit"
+      },
+      {
+        "pt": "Preparar algo de que gosto",
+        "en": "Preparing something I enjoy"
+      }
+    ]
+  },
+  {
+    "theme": "Romance",
+    "question": {
+      "pt": "Que tipo de encontro o faria sair da rotina?",
+      "en": "What kind of date would take you out of your routine?"
+    },
+    "options": [
+      {
+        "pt": "Uma aula de dança",
+        "en": "A dance lesson"
+      },
+      {
+        "pt": "Um passeio fotográfico",
+        "en": "A photography walk"
+      },
+      {
+        "pt": "Uma experiência culinária",
+        "en": "A cooking experience"
+      },
+      {
+        "pt": "Uma actividade voluntária",
+        "en": "A volunteering activity"
+      },
+      {
+        "pt": "Uma noite de jogos",
+        "en": "A game night"
+      }
+    ]
+  },
+  {
+    "theme": "Romance",
+    "question": {
+      "pt": "Se pudesse dedicar uma noite inteira a uma conversa a dois, onde escolheria estar?",
+      "en": "If you could spend an entire evening talking together, where would you choose to be?"
+    },
+    "options": [
+      {
+        "pt": "Numa varanda tranquila",
+        "en": "On a quiet balcony"
+      },
+      {
+        "pt": "Num café acolhedor",
+        "en": "In a cosy cafe"
+      },
+      {
+        "pt": "Junto ao mar",
+        "en": "By the sea"
+      },
+      {
+        "pt": "Em casa",
+        "en": "At home"
+      }
+    ]
+  },
+  {
+    "theme": "Romance",
+    "question": {
+      "pt": "O que prefere celebrar numa relação além dos aniversários?",
+      "en": "What do you prefer celebrating in a relationship besides anniversaries?"
+    },
+    "options": [
+      {
+        "pt": "Pequenas conquistas",
+        "en": "Small achievements"
+      },
+      {
+        "pt": "Momentos de superação",
+        "en": "Overcoming challenges"
+      },
+      {
+        "pt": "Novas experiências",
+        "en": "New experiences"
+      },
+      {
+        "pt": "Dias comuns vividos juntos",
+        "en": "Ordinary days together"
+      }
+    ]
+  },
+  {
+    "theme": "Crescimento",
+    "question": {
+      "pt": "Que hábito gostaria de melhorar numa relação futura?",
+      "en": "Which habit would you like to improve in a future relationship?"
+    },
+    "options": [
+      {
+        "pt": "Escutar com mais atenção",
+        "en": "Listen more attentively"
+      },
+      {
+        "pt": "Expressar sentimentos",
+        "en": "Express feelings"
+      },
+      {
+        "pt": "Organizar melhor o tempo",
+        "en": "Manage time better"
+      },
+      {
+        "pt": "Pedir ajuda quando preciso",
+        "en": "Ask for help when needed"
+      }
+    ]
+  },
+  {
+    "theme": "Crescimento",
+    "question": {
+      "pt": "O que gostaria de aprender com uma experiência amorosa anterior?",
+      "en": "What would you like to learn from a past romantic experience?"
+    },
+    "options": [
+      {
+        "pt": "Conhecer melhor os meus limites",
+        "en": "Understand my boundaries better"
+      },
+      {
+        "pt": "Comunicar expectativas",
+        "en": "Communicate expectations"
+      },
+      {
+        "pt": "Valorizar o presente",
+        "en": "Value the present"
+      },
+      {
+        "pt": "Reconhecer a compatibilidade",
+        "en": "Recognise compatibility"
+      }
+    ]
+  },
+  {
+    "theme": "Crescimento",
+    "question": {
+      "pt": "Qual desafio gostaria de enfrentar acompanhado por alguém especial?",
+      "en": "Which challenge would you like to face with someone special?"
+    },
+    "options": [
+      {
+        "pt": "Aprender uma nova habilidade",
+        "en": "Learn a new skill"
+      },
+      {
+        "pt": "Adoptar hábitos saudáveis",
+        "en": "Adopt healthy habits"
+      },
+      {
+        "pt": "Realizar um projecto criativo",
+        "en": "Complete a creative project"
+      },
+      {
+        "pt": "Explorar um lugar desconhecido",
+        "en": "Explore an unfamiliar place"
+      }
+    ]
+  },
+  {
+    "theme": "Crescimento",
+    "question": {
+      "pt": "Como prefere receber incentivo para alcançar um objectivo?",
+      "en": "How do you prefer receiving encouragement to reach a goal?"
+    },
+    "options": [
+      {
+        "pt": "Palavras motivadoras",
+        "en": "Encouraging words"
+      },
+      {
+        "pt": "Ajuda a organizar um plano",
+        "en": "Help organising a plan"
+      },
+      {
+        "pt": "Companhia durante o processo",
+        "en": "Company during the process"
+      },
+      {
+        "pt": "Reconhecimento dos pequenos avanços",
+        "en": "Recognition of small steps"
+      }
+    ]
+  },
+  {
+    "theme": "Crescimento",
+    "question": {
+      "pt": "Quando alcança uma meta, o que costuma fazer a seguir?",
+      "en": "When you reach a goal, what do you usually do next?"
+    },
+    "options": [
+      {
+        "pt": "Celebro o momento",
+        "en": "Celebrate the moment"
+      },
+      {
+        "pt": "Reflecto sobre o percurso",
+        "en": "Reflect on the journey"
+      },
+      {
+        "pt": "Descanso antes de avançar",
+        "en": "Rest before moving forward"
+      },
+      {
+        "pt": "Defino um novo objectivo",
+        "en": "Set a new goal"
+      }
+    ]
+  },
+  {
+    "theme": "Sociedade",
+    "question": {
+      "pt": "Que actividade escolheria para contribuir para a sua comunidade?",
+      "en": "Which activity would you choose to contribute to your community?"
+    },
+    "options": [
+      {
+        "pt": "Apoiar a educação",
+        "en": "Support education"
+      },
+      {
+        "pt": "Proteger o ambiente",
+        "en": "Protect the environment"
+      },
+      {
+        "pt": "Ajudar pessoas vulneráveis",
+        "en": "Help vulnerable people"
+      },
+      {
+        "pt": "Promover actividades culturais",
+        "en": "Promote cultural activities"
+      }
+    ]
+  },
+  {
+    "theme": "Sociedade",
+    "question": {
+      "pt": "O que considera mais importante no convívio entre pessoas de culturas diferentes?",
+      "en": "What matters most when people from different cultures interact?"
+    },
+    "options": [
+      {
+        "pt": "Curiosidade respeitosa",
+        "en": "Respectful curiosity"
+      },
+      {
+        "pt": "Abertura para aprender",
+        "en": "Openness to learning"
+      },
+      {
+        "pt": "Respeito pelos costumes",
+        "en": "Respect for customs"
+      },
+      {
+        "pt": "Comunicação clara",
+        "en": "Clear communication"
+      }
+    ]
+  },
+  {
+    "theme": "Futuro",
+    "question": {
+      "pt": "Se tivesse um mês livre para realizar um sonho, o que escolheria?",
+      "en": "If you had a free month to pursue a dream, what would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Conhecer um novo país",
+        "en": "Visit a new country"
+      },
+      {
+        "pt": "Aprender algo intensivamente",
+        "en": "Learn something intensively"
+      },
+      {
+        "pt": "Criar um projecto pessoal",
+        "en": "Create a personal project"
+      },
+      {
+        "pt": "Passar tempo com pessoas queridas",
+        "en": "Spend time with loved ones"
+      }
+    ]
   }
 ]
