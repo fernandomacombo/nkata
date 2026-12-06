@@ -156,8 +156,13 @@ class ConversationTests(TestCase):
         self.a.pedido.save()
         self.assertEqual(self.client.get(root).status_code, 200)
 
-    def test_unverified_member_can_send_but_not_to_blocked_or_inactive_profile(self):
+    def test_unverified_member_cannot_initiate_conversation_requests(self):
+        from .models import PedidoConversa
         self.a.pedido.verificacao_apos_entrada = True
+        self.a.pedido.save()
+        self.assertEqual(self.ask(self.a, self.b).status_code, 403)
+        self.assertFalse(PedidoConversa.objects.filter(remetente=self.a, destinatario=self.b).exists())
+        self.a.pedido.verificacao_apos_entrada = False
         self.a.pedido.save()
         self.assertEqual(self.ask(self.a, self.b).status_code, 201)
         AcaoPerfil.objects.create(usuario=self.c.usuario, perfil=self.a, tipo="BLOQUEIO")
