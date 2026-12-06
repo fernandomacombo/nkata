@@ -3112,5 +3112,1287 @@
         "en": "Spend time with loved ones"
       }
     ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Se a tua vida fosse um filme, qual seria o género?",
+      "en": "If your life were a movie, what genre would it be?"
+    },
+    "options": [
+      {
+        "pt": "Comédia",
+        "en": "Comedy"
+      },
+      {
+        "pt": "Romance",
+        "en": "Romance"
+      },
+      {
+        "pt": "Aventura",
+        "en": "Adventure"
+      },
+      {
+        "pt": "Drama",
+        "en": "Drama"
+      },
+      {
+        "pt": "Documentário",
+        "en": "Documentary"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Qual seria o teu superpoder ideal?",
+      "en": "What would your ideal superpower be?"
+    },
+    "options": [
+      {
+        "pt": "Voar",
+        "en": "Flying"
+      },
+      {
+        "pt": "Teletransportar-me",
+        "en": "Teleportation"
+      },
+      {
+        "pt": "Respirar debaixo de água",
+        "en": "Breathing underwater"
+      },
+      {
+        "pt": "Falar todas as línguas",
+        "en": "Speaking every language"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Que desafio aceitarias num encontro divertido?",
+      "en": "Which challenge would you accept on a fun date?"
+    },
+    "options": [
+      {
+        "pt": "Karaoke",
+        "en": "Karaoke"
+      },
+      {
+        "pt": "Concurso de culinária",
+        "en": "Cooking contest"
+      },
+      {
+        "pt": "Caça ao tesouro",
+        "en": "Treasure hunt"
+      },
+      {
+        "pt": "Quiz de conhecimentos",
+        "en": "Trivia quiz"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Se ganhasses dois bilhetes para um espectáculo, quem convidarias primeiro?",
+      "en": "If you won two tickets to a show, whom would you invite first?"
+    },
+    "options": [
+      {
+        "pt": "Uma pessoa especial",
+        "en": "Someone special"
+      },
+      {
+        "pt": "Um amigo",
+        "en": "A friend"
+      },
+      {
+        "pt": "Um familiar",
+        "en": "A family member"
+      },
+      {
+        "pt": "Dependeria do espectáculo",
+        "en": "It would depend on the show"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Qual destas pequenas aventuras aceitarias hoje?",
+      "en": "Which of these little adventures would you accept today?"
+    },
+    "options": [
+      {
+        "pt": "Provar um prato desconhecido",
+        "en": "Try an unfamiliar dish"
+      },
+      {
+        "pt": "Visitar um bairro novo",
+        "en": "Visit a new neighbourhood"
+      },
+      {
+        "pt": "Aprender uma dança",
+        "en": "Learn a dance"
+      },
+      {
+        "pt": "Participar num jogo de equipa",
+        "en": "Join a team game"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Que nome darias a uma playlist para um encontro?",
+      "en": "What would you name a playlist for a date?"
+    },
+    "options": [
+      {
+        "pt": "Boa energia",
+        "en": "Good vibes"
+      },
+      {
+        "pt": "Só nós dois",
+        "en": "Just the two of us"
+      },
+      {
+        "pt": "Sem pressa",
+        "en": "No rush"
+      },
+      {
+        "pt": "Deixa acontecer",
+        "en": "Let it happen"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Qual seria o teu papel numa equipa de amigos que organiza uma festa?",
+      "en": "What would your role be in a group of friends organising a party?"
+    },
+    "options": [
+      {
+        "pt": "Escolher a música",
+        "en": "Choose the music"
+      },
+      {
+        "pt": "Preparar a comida",
+        "en": "Prepare the food"
+      },
+      {
+        "pt": "Organizar os convidados",
+        "en": "Organise the guests"
+      },
+      {
+        "pt": "Animar a festa",
+        "en": "Keep the party lively"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Se pudesses trocar de profissão por um dia, qual escolherias?",
+      "en": "If you could change careers for one day, which would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Chef",
+        "en": "Chef"
+      },
+      {
+        "pt": "Piloto",
+        "en": "Pilot"
+      },
+      {
+        "pt": "Fotógrafo",
+        "en": "Photographer"
+      },
+      {
+        "pt": "Apresentador",
+        "en": "Presenter"
+      },
+      {
+        "pt": "Artista",
+        "en": "Artist"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Qual destes jogos preferes numa noite em grupo?",
+      "en": "Which of these games do you prefer on a group night?"
+    },
+    "options": [
+      {
+        "pt": "Cartas",
+        "en": "Cards"
+      },
+      {
+        "pt": "Mímica",
+        "en": "Charades"
+      },
+      {
+        "pt": "Perguntas e respostas",
+        "en": "Trivia"
+      },
+      {
+        "pt": "Dominó",
+        "en": "Dominoes"
+      },
+      {
+        "pt": "Jogos de vídeo",
+        "en": "Video games"
+      }
+    ]
+  },
+  {
+    "theme": "Diversão",
+    "question": {
+      "pt": "Se tivesses de cantar uma música num encontro, como reagirias?",
+      "en": "If you had to sing a song on a date, how would you react?"
+    },
+    "options": [
+      {
+        "pt": "Cantaria sem vergonha",
+        "en": "Sing without embarrassment"
+      },
+      {
+        "pt": "Escolheria um dueto",
+        "en": "Choose a duet"
+      },
+      {
+        "pt": "Riria e tentaria",
+        "en": "Laugh and try"
+      },
+      {
+        "pt": "Preferiria ouvir",
+        "en": "Prefer to listen"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Que coisa nunca esqueces quando sais de casa?",
+      "en": "What do you never forget when leaving home?"
+    },
+    "options": [
+      {
+        "pt": "Telemóvel",
+        "en": "Phone"
+      },
+      {
+        "pt": "Chaves",
+        "en": "Keys"
+      },
+      {
+        "pt": "Água",
+        "en": "Water"
+      },
+      {
+        "pt": "Carteira",
+        "en": "Wallet"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Como escolherias a sobremesa para partilhar a dois?",
+      "en": "How would you choose a dessert to share?"
+    },
+    "options": [
+      {
+        "pt": "Gelado",
+        "en": "Ice cream"
+      },
+      {
+        "pt": "Bolo",
+        "en": "Cake"
+      },
+      {
+        "pt": "Fruta",
+        "en": "Fruit"
+      },
+      {
+        "pt": "Chocolate",
+        "en": "Chocolate"
+      },
+      {
+        "pt": "Deixaria a outra pessoa escolher",
+        "en": "Let the other person choose"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Qual tarefa doméstica menos te incomoda?",
+      "en": "Which household chore bothers you least?"
+    },
+    "options": [
+      {
+        "pt": "Lavar a loiça",
+        "en": "Washing dishes"
+      },
+      {
+        "pt": "Cozinhar",
+        "en": "Cooking"
+      },
+      {
+        "pt": "Arrumar a casa",
+        "en": "Tidying up"
+      },
+      {
+        "pt": "Lavar roupa",
+        "en": "Doing laundry"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "O que mais gostas de fazer enquanto cozinhas?",
+      "en": "What do you most enjoy doing while cooking?"
+    },
+    "options": [
+      {
+        "pt": "Ouvir música",
+        "en": "Listen to music"
+      },
+      {
+        "pt": "Conversar",
+        "en": "Talk"
+      },
+      {
+        "pt": "Experimentar temperos",
+        "en": "Try seasonings"
+      },
+      {
+        "pt": "Cozinhar em silêncio",
+        "en": "Cook in silence"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Que pequeno luxo escolherias para tornar o dia melhor?",
+      "en": "What little luxury would you choose to improve your day?"
+    },
+    "options": [
+      {
+        "pt": "Um bom café",
+        "en": "A good coffee"
+      },
+      {
+        "pt": "Uma massagem",
+        "en": "A massage"
+      },
+      {
+        "pt": "Uma refeição especial",
+        "en": "A special meal"
+      },
+      {
+        "pt": "Uma hora de descanso",
+        "en": "An hour of rest"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Que tipo de mensagem te faz sorrir de manhã?",
+      "en": "What kind of message makes you smile in the morning?"
+    },
+    "options": [
+      {
+        "pt": "Uma piada",
+        "en": "A joke"
+      },
+      {
+        "pt": "Um elogio",
+        "en": "A compliment"
+      },
+      {
+        "pt": "Um desejo de bom dia",
+        "en": "A good morning wish"
+      },
+      {
+        "pt": "Uma fotografia engraçada",
+        "en": "A funny photo"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Se faltasse energia durante uma noite, como passarias o tempo?",
+      "en": "If the power went out for an evening, how would you spend the time?"
+    },
+    "options": [
+      {
+        "pt": "Contaria histórias",
+        "en": "Tell stories"
+      },
+      {
+        "pt": "Jogaria cartas",
+        "en": "Play cards"
+      },
+      {
+        "pt": "Conversaria à luz de velas",
+        "en": "Talk by candlelight"
+      },
+      {
+        "pt": "Descansaria cedo",
+        "en": "Rest early"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Que aroma te faz sentir imediatamente em casa?",
+      "en": "What scent instantly makes you feel at home?"
+    },
+    "options": [
+      {
+        "pt": "Pão acabado de fazer",
+        "en": "Fresh bread"
+      },
+      {
+        "pt": "Café",
+        "en": "Coffee"
+      },
+      {
+        "pt": "Chuva na terra",
+        "en": "Rain on soil"
+      },
+      {
+        "pt": "Comida caseira",
+        "en": "Home cooking"
+      },
+      {
+        "pt": "Flores",
+        "en": "Flowers"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Que momento preferes partilhar sem usar o telemóvel?",
+      "en": "Which moment do you prefer sharing without using a phone?"
+    },
+    "options": [
+      {
+        "pt": "Refeições",
+        "en": "Meals"
+      },
+      {
+        "pt": "Passeios",
+        "en": "Walks"
+      },
+      {
+        "pt": "Conversas importantes",
+        "en": "Important conversations"
+      },
+      {
+        "pt": "Momentos de descanso",
+        "en": "Relaxing moments"
+      }
+    ]
+  },
+  {
+    "theme": "Quotidiano",
+    "question": {
+      "pt": "Como escolhes a roupa para uma ocasião especial?",
+      "en": "How do you choose your outfit for a special occasion?"
+    },
+    "options": [
+      {
+        "pt": "Planeio com antecedência",
+        "en": "Plan ahead"
+      },
+      {
+        "pt": "Escolho na hora",
+        "en": "Choose on the spot"
+      },
+      {
+        "pt": "Peço uma opinião",
+        "en": "Ask for an opinion"
+      },
+      {
+        "pt": "Privilegio o conforto",
+        "en": "Prioritise comfort"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Qual destes convites aceitarias mais facilmente?",
+      "en": "Which of these invitations would you most readily accept?"
+    },
+    "options": [
+      {
+        "pt": "Um passeio de barco",
+        "en": "A boat trip"
+      },
+      {
+        "pt": "Uma visita a uma exposição",
+        "en": "An exhibition visit"
+      },
+      {
+        "pt": "Um almoço tradicional",
+        "en": "A traditional lunch"
+      },
+      {
+        "pt": "Uma aula de dança",
+        "en": "A dance class"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Se pudesses receber um destes presentes todos os meses, qual escolherias?",
+      "en": "If you could receive one of these gifts every month, which would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Um livro",
+        "en": "A book"
+      },
+      {
+        "pt": "Flores",
+        "en": "Flowers"
+      },
+      {
+        "pt": "Um bilhete para um evento",
+        "en": "An event ticket"
+      },
+      {
+        "pt": "Uma experiência surpresa",
+        "en": "A surprise experience"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Preferes uma fotografia espontânea ou uma cuidadosamente preparada?",
+      "en": "Do you prefer a candid photo or a carefully planned one?"
+    },
+    "options": [
+      {
+        "pt": "Espontânea",
+        "en": "Candid"
+      },
+      {
+        "pt": "Preparada",
+        "en": "Planned"
+      },
+      {
+        "pt": "Depende da ocasião",
+        "en": "Depends on the occasion"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Se tivesses um dia inteiro sem obrigações, onde gostarias de acordar?",
+      "en": "If you had a whole day free of obligations, where would you like to wake up?"
+    },
+    "options": [
+      {
+        "pt": "Numa casa junto à praia",
+        "en": "In a beach house"
+      },
+      {
+        "pt": "Numa cabana no campo",
+        "en": "In a countryside cabin"
+      },
+      {
+        "pt": "Num hotel na cidade",
+        "en": "In a city hotel"
+      },
+      {
+        "pt": "Na minha própria casa",
+        "en": "In my own home"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Que experiência escolherias para comemorar uma amizade?",
+      "en": "Which experience would you choose to celebrate a friendship?"
+    },
+    "options": [
+      {
+        "pt": "Uma sessão de fotografias",
+        "en": "A photo session"
+      },
+      {
+        "pt": "Um jantar em grupo",
+        "en": "A group dinner"
+      },
+      {
+        "pt": "Uma viagem curta",
+        "en": "A short trip"
+      },
+      {
+        "pt": "Um dia de actividades",
+        "en": "A day of activities"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Preferes descobrir um restaurante novo ou voltar ao teu favorito?",
+      "en": "Do you prefer discovering a new restaurant or returning to your favourite?"
+    },
+    "options": [
+      {
+        "pt": "Descobrir um novo",
+        "en": "Discover a new one"
+      },
+      {
+        "pt": "Voltar ao favorito",
+        "en": "Return to my favourite"
+      },
+      {
+        "pt": "Alternar entre os dois",
+        "en": "Alternate between both"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Se pudesses guardar uma recordação de infância, qual seria?",
+      "en": "If you could keep one childhood memory, which would it be?"
+    },
+    "options": [
+      {
+        "pt": "Uma brincadeira",
+        "en": "A game"
+      },
+      {
+        "pt": "Uma reunião familiar",
+        "en": "A family gathering"
+      },
+      {
+        "pt": "Uma viagem",
+        "en": "A trip"
+      },
+      {
+        "pt": "Uma conquista na escola",
+        "en": "A school achievement"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Qual destas paisagens escolherias como fundo de uma fotografia especial?",
+      "en": "Which landscape would you choose as the background for a special photo?"
+    },
+    "options": [
+      {
+        "pt": "O oceano",
+        "en": "The ocean"
+      },
+      {
+        "pt": "Uma rua histórica",
+        "en": "A historic street"
+      },
+      {
+        "pt": "Um campo de flores",
+        "en": "A field of flowers"
+      },
+      {
+        "pt": "Um céu estrelado",
+        "en": "A starry sky"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Qual destas experiências preferes oferecer a alguém?",
+      "en": "Which of these experiences would you prefer to give someone?"
+    },
+    "options": [
+      {
+        "pt": "Uma aula criativa",
+        "en": "A creative class"
+      },
+      {
+        "pt": "Um dia de relaxamento",
+        "en": "A relaxing day"
+      },
+      {
+        "pt": "Um passeio cultural",
+        "en": "A cultural outing"
+      },
+      {
+        "pt": "Uma refeição preparada por mim",
+        "en": "A meal I prepared"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas",
+    "question": {
+      "pt": "Se pudesses dominar instantaneamente uma actividade artística, qual seria?",
+      "en": "If you could instantly master one artistic activity, which would it be?"
+    },
+    "options": [
+      {
+        "pt": "Pintura",
+        "en": "Painting"
+      },
+      {
+        "pt": "Dança",
+        "en": "Dance"
+      },
+      {
+        "pt": "Canto",
+        "en": "Singing"
+      },
+      {
+        "pt": "Fotografia",
+        "en": "Photography"
+      },
+      {
+        "pt": "Escrita",
+        "en": "Writing"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Qual destino moçambicano escolherias para um fim de semana a dois?",
+      "en": "Which Mozambican destination would you choose for a weekend together?"
+    },
+    "options": [
+      {
+        "pt": "Vilankulo",
+        "en": "Vilankulo"
+      },
+      {
+        "pt": "Tofo",
+        "en": "Tofo"
+      },
+      {
+        "pt": "Ilha de Moçambique",
+        "en": "Island of Mozambique"
+      },
+      {
+        "pt": "Ponta do Ouro",
+        "en": "Ponta do Ouro"
+      },
+      {
+        "pt": "Gorongosa",
+        "en": "Gorongosa"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que prato moçambicano gostarias de partilhar num encontro?",
+      "en": "Which Mozambican dish would you like to share on a date?"
+    },
+    "options": [
+      {
+        "pt": "Matapa",
+        "en": "Matapa"
+      },
+      {
+        "pt": "Frango à zambeziana",
+        "en": "Zambezi-style chicken"
+      },
+      {
+        "pt": "Caril de amendoim",
+        "en": "Peanut curry"
+      },
+      {
+        "pt": "Peixe grelhado",
+        "en": "Grilled fish"
+      },
+      {
+        "pt": "Xima com caril",
+        "en": "Xima with curry"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que tipo de evento local mais gostas de frequentar?",
+      "en": "What type of local event do you most enjoy attending?"
+    },
+    "options": [
+      {
+        "pt": "Feira de artesanato",
+        "en": "Craft fair"
+      },
+      {
+        "pt": "Festival de música",
+        "en": "Music festival"
+      },
+      {
+        "pt": "Feira gastronómica",
+        "en": "Food fair"
+      },
+      {
+        "pt": "Evento desportivo",
+        "en": "Sports event"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Qual destes géneros musicais escolherias para dançar?",
+      "en": "Which of these music genres would you choose to dance to?"
+    },
+    "options": [
+      {
+        "pt": "Marrabenta",
+        "en": "Marrabenta"
+      },
+      {
+        "pt": "Pandza",
+        "en": "Pandza"
+      },
+      {
+        "pt": "Kizomba",
+        "en": "Kizomba"
+      },
+      {
+        "pt": "Afro-house",
+        "en": "Afro-house"
+      },
+      {
+        "pt": "Outro género",
+        "en": "Another genre"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que actividade escolherias para conhecer melhor uma cidade moçambicana?",
+      "en": "Which activity would you choose to get to know a Mozambican city better?"
+    },
+    "options": [
+      {
+        "pt": "Visitar mercados",
+        "en": "Visit markets"
+      },
+      {
+        "pt": "Explorar a história local",
+        "en": "Explore local history"
+      },
+      {
+        "pt": "Provar a gastronomia",
+        "en": "Try the food"
+      },
+      {
+        "pt": "Conversar com moradores",
+        "en": "Talk to residents"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Qual seria o melhor programa numa tarde de calor?",
+      "en": "What would be the best plan on a hot afternoon?"
+    },
+    "options": [
+      {
+        "pt": "Ir à praia",
+        "en": "Go to the beach"
+      },
+      {
+        "pt": "Beber sumo à sombra",
+        "en": "Drink juice in the shade"
+      },
+      {
+        "pt": "Nadar numa piscina",
+        "en": "Swim in a pool"
+      },
+      {
+        "pt": "Descansar num lugar fresco",
+        "en": "Rest somewhere cool"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que tipo de artesanato gostarias de aprender a fazer?",
+      "en": "What type of craft would you like to learn?"
+    },
+    "options": [
+      {
+        "pt": "Cestaria",
+        "en": "Basket weaving"
+      },
+      {
+        "pt": "Escultura em madeira",
+        "en": "Wood carving"
+      },
+      {
+        "pt": "Pintura em tecido",
+        "en": "Fabric painting"
+      },
+      {
+        "pt": "Cerâmica",
+        "en": "Ceramics"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "O que gostarias de mostrar primeiro a alguém que visita a tua cidade?",
+      "en": "What would you first show someone visiting your city?"
+    },
+    "options": [
+      {
+        "pt": "A gastronomia",
+        "en": "The food"
+      },
+      {
+        "pt": "As paisagens",
+        "en": "The scenery"
+      },
+      {
+        "pt": "Os lugares históricos",
+        "en": "Historic places"
+      },
+      {
+        "pt": "A vida cultural",
+        "en": "Cultural life"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que ambiente escolherias para um almoço de domingo?",
+      "en": "Which setting would you choose for Sunday lunch?"
+    },
+    "options": [
+      {
+        "pt": "Quintal em família",
+        "en": "Family backyard"
+      },
+      {
+        "pt": "Restaurante à beira-mar",
+        "en": "Seaside restaurant"
+      },
+      {
+        "pt": "Piquenique num jardim",
+        "en": "Picnic in a garden"
+      },
+      {
+        "pt": "Pequeno restaurante local",
+        "en": "Small local restaurant"
+      }
+    ]
+  },
+  {
+    "theme": "Moçambique",
+    "question": {
+      "pt": "Que bebida escolherias para acompanhar uma conversa numa tarde quente?",
+      "en": "Which drink would you choose for a conversation on a hot afternoon?"
+    },
+    "options": [
+      {
+        "pt": "Sumo de maracujá",
+        "en": "Passion fruit juice"
+      },
+      {
+        "pt": "Água de coco",
+        "en": "Coconut water"
+      },
+      {
+        "pt": "Limonada",
+        "en": "Lemonade"
+      },
+      {
+        "pt": "Água fresca",
+        "en": "Cold water"
+      },
+      {
+        "pt": "Chá gelado",
+        "en": "Iced tea"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Uma boa conversa consegue conquistar-te mais do que uma boa aparência?",
+      "en": "Can a good conversation win you over more than good looks?"
+    },
+    "options": [
+      {
+        "pt": "Sim",
+        "en": "Yes"
+      },
+      {
+        "pt": "Não necessariamente",
+        "en": "Not necessarily"
+      },
+      {
+        "pt": "As duas importam",
+        "en": "Both matter"
+      },
+      {
+        "pt": "Depende da conexão",
+        "en": "Depends on the connection"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Quem deve tomar a iniciativa de marcar o segundo encontro?",
+      "en": "Who should take the initiative to arrange a second date?"
+    },
+    "options": [
+      {
+        "pt": "Quem sentir vontade",
+        "en": "Whoever feels like it"
+      },
+      {
+        "pt": "Quem marcou o primeiro",
+        "en": "Whoever arranged the first"
+      },
+      {
+        "pt": "A outra pessoa",
+        "en": "The other person"
+      },
+      {
+        "pt": "Ambos",
+        "en": "Both"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Um encontro perfeito precisa de custar muito dinheiro?",
+      "en": "Does a perfect date need to cost a lot of money?"
+    },
+    "options": [
+      {
+        "pt": "Não, a companhia é o essencial",
+        "en": "No, company matters most"
+      },
+      {
+        "pt": "Depende do programa",
+        "en": "Depends on the plan"
+      },
+      {
+        "pt": "Prefiro experiências simples",
+        "en": "I prefer simple experiences"
+      },
+      {
+        "pt": "Gosto de investir em ocasiões especiais",
+        "en": "I like spending on special occasions"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Preferes receber um elogio à aparência ou à personalidade?",
+      "en": "Do you prefer a compliment about your looks or your personality?"
+    },
+    "options": [
+      {
+        "pt": "À aparência",
+        "en": "Looks"
+      },
+      {
+        "pt": "À personalidade",
+        "en": "Personality"
+      },
+      {
+        "pt": "Aos meus talentos",
+        "en": "My talents"
+      },
+      {
+        "pt": "Qualquer elogio sincero",
+        "en": "Any sincere compliment"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "O silêncio confortável entre duas pessoas é um sinal de conexão?",
+      "en": "Is comfortable silence between two people a sign of connection?"
+    },
+    "options": [
+      {
+        "pt": "Sim",
+        "en": "Yes"
+      },
+      {
+        "pt": "Às vezes",
+        "en": "Sometimes"
+      },
+      {
+        "pt": "Prefiro conversar",
+        "en": "I prefer talking"
+      },
+      {
+        "pt": "Depende do momento",
+        "en": "Depends on the moment"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Preferes conquistar alguém com humor ou com romantismo?",
+      "en": "Do you prefer winning someone over with humour or romance?"
+    },
+    "options": [
+      {
+        "pt": "Humor",
+        "en": "Humour"
+      },
+      {
+        "pt": "Romantismo",
+        "en": "Romance"
+      },
+      {
+        "pt": "Com os dois",
+        "en": "Both"
+      },
+      {
+        "pt": "Sendo simplesmente eu",
+        "en": "Simply being myself"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Uma pessoa tímida pode surpreender-te num encontro?",
+      "en": "Can a shy person surprise you on a date?"
+    },
+    "options": [
+      {
+        "pt": "Claro que sim",
+        "en": "Absolutely"
+      },
+      {
+        "pt": "Depende da química",
+        "en": "Depends on the chemistry"
+      },
+      {
+        "pt": "Prefiro pessoas comunicativas",
+        "en": "I prefer outgoing people"
+      },
+      {
+        "pt": "Gosto de conhecer sem expectativas",
+        "en": "I like meeting without expectations"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Qual é mais interessante num perfil, uma boa fotografia ou uma boa apresentação escrita?",
+      "en": "Which is more interesting in a profile, a good photo or a good written introduction?"
+    },
+    "options": [
+      {
+        "pt": "Fotografia",
+        "en": "Photo"
+      },
+      {
+        "pt": "Apresentação escrita",
+        "en": "Written introduction"
+      },
+      {
+        "pt": "Ambas",
+        "en": "Both"
+      },
+      {
+        "pt": "As conversas dizem mais",
+        "en": "Conversations reveal more"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "O que mais te faria querer conhecer alguém pessoalmente?",
+      "en": "What would most make you want to meet someone in person?"
+    },
+    "options": [
+      {
+        "pt": "Curiosidade mútua",
+        "en": "Mutual curiosity"
+      },
+      {
+        "pt": "Conversas divertidas",
+        "en": "Fun conversations"
+      },
+      {
+        "pt": "Interesses em comum",
+        "en": "Shared interests"
+      },
+      {
+        "pt": "Sentir confiança",
+        "en": "Feeling trust"
+      }
+    ]
+  },
+  {
+    "theme": "Provocação",
+    "question": {
+      "pt": "Se alguém te convidasse para um encontro sem revelar o programa, aceitarias?",
+      "en": "If someone invited you on a date without revealing the plan, would you accept?"
+    },
+    "options": [
+      {
+        "pt": "Sim, se confiasse na pessoa",
+        "en": "Yes, if I trusted them"
+      },
+      {
+        "pt": "Pediria alguns detalhes",
+        "en": "Ask for some details"
+      },
+      {
+        "pt": "Preferiria planear em conjunto",
+        "en": "Prefer to plan together"
+      },
+      {
+        "pt": "Dependeria do local",
+        "en": "Depends on the location"
+      }
+    ]
   }
 ]
