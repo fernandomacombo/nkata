@@ -1,5 +1,5 @@
 import unicodedata
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from heapq import nlargest
 from zoneinfo import ZoneInfo
 
@@ -158,6 +158,8 @@ def api_daily_question(request):
     ).order_by("nome_publico", "pk")
     return private_response({
         "date": today.isoformat(),
+        "next_refresh_at": datetime.combine(today + timedelta(days=1), time.min, tzinfo=ZoneInfo("Africa/Maputo")).isoformat(),
+        "server_time": timezone.now().isoformat(),
         "question": dict(zip(("pt", "en"), question)),
         "options": [dict(zip(("pt", "en"), option)) for option in options],
         "choice": choice,
