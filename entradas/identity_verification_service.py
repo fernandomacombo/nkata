@@ -9,11 +9,7 @@ from django.utils import timezone
 from .identity_models import VerificacaoIdentidadeNKATA
 
 
-CAPTURE_ORDER = (
-    "bi_frente",
-    "bi_verso",
-    "selfie_ao_vivo",
-)
+CAPTURE_ORDER = VerificacaoIdentidadeNKATA.CAPTURE_FIELDS
 
 CAPTURE_LABELS = {
     "bi_frente": "BI — frente",
@@ -245,7 +241,7 @@ def inspect_identity_capture(upload, capture_type):
     if not checks["sharpness"]:
         messages.append("Mantenha o telefone firme; a imagem está desfocada.")
     if not checks["glare"]:
-        messages.append("Incline ligeiramente o documento para retirar os reflexos.")
+        messages.append("Evite reflexos e luz directa sobre o rosto.")
     if is_selfie and faces != 1:
         messages.append(
             "Mantenha apenas um rosto, completamente visível, dentro da moldura."
