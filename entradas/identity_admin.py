@@ -1,11 +1,8 @@
 from django.contrib import admin
-from django.db import transaction
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.html import format_html
 
-from .identity_models import VerificacaoIdentidadeNKATA, nkata_id_expires_at
-from .models import PedidoEntrada
+from .identity_models import VerificacaoIdentidadeNKATA
 
 
 @admin.register(VerificacaoIdentidadeNKATA)
@@ -45,19 +42,24 @@ class VerificacaoIdentidadeNKATAAdmin(admin.ModelAdmin):
         "atualizado_em",
         "consentido_em",
     )
-    actions = (
-        "aprovar_verificacoes",
-        "pedir_nova_captura",
-        "rejeitar_verificacoes",
-    )
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        # Decisions are centralized in the existing member moderation panel.
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
     fieldsets = (
-        ("Sessão NKATA ID", {"fields": (
+        ("Verificação de perfil", {"fields": (
             "token", "pedido", "status", "etapa_atual", "expira_em",
-            "aceita_biometria", "usar_foto_verificada",
+            "aceita_biometria",
         )}),
         ("Evidências privadas", {"fields": (
-            "bi_frente_preview", "bi_verso_preview",
-            "selfie_ao_vivo_preview", "selfie_desafio_preview",
+            "selfie_ao_vivo_preview",
         )}),
         ("Análise automática", {"fields": (
             "risco", "pontuacao_risco", "provedor_biometrico",
@@ -104,50 +106,3 @@ class VerificacaoIdentidadeNKATAAdmin(admin.ModelAdmin):
     def selfie_desafio_preview(self, obj):
         return self._preview(obj, "selfie_desafio")
 
-    @admin.action(description="Aprovar identidade selecionada")
-    def aprovar_verificacoes(self, request, queryset):
-        queryset.update(
-            status="APROVADA",
-            risco="BAIXO",
-            decisao_origem="HUMANA",
-            analisado_por=request.user,
-            analisado_em=timezone.now(),
-        )
-
-    @admin.action(description="Pedir nova captura")
-    def pedir_nova_captura(self, request, queryset):
-        for verification in queryset:
-            for field_name in verification.CAPTURE_FIELDS:
-                field = getattr(verification, field_name)
-                if field:
-                    field.delete(save=False)
-            verification.status = "REPETIR"
-            verification.risco = "INDEFINIDO"
-            verification.pontuacao_risco = 0
-            verification.etapa_atual = "bi_frente"
-            verification.verificacoes_imagem = {}
-            verification.sinais_risco = {}
-            verification.documento_sha256 = ""
-            verification.selfie_sha256 = ""
-            verification.provedor_biometrico = "qualidade_local"
-            verification.correspondencia_facial = None
-            verification.vivacidade_confirmada = False
-            verification.decisao_origem = "HUMANA"
-            verification.analisado_por = request.user
-            verification.analisado_em = timezone.now()
-            verification.expira_em = nkata_id_expires_at()
-            verification.save()
-
-    @admin.action(description="Rejeitar identidade selecionada")
-    @transaction.atomic
-    def rejeitar_verificacoes(self, request, queryset):
-        PedidoEntrada.objects.filter(
-            status="APROVADO", pk__in=queryset.values("pedido_id"),
-        ).update(documento_confirmado=False, verificacao_apos_entrada=True)
-        queryset.update(
-            status="REJEITADA",
-            risco="ALTO",
-            decisao_origem="HUMANA",
-            analisado_por=request.user,
-            analisado_em=timezone.now(),
-        )
