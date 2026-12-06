@@ -39,7 +39,7 @@ class VerificacaoIdentidadeNKATA(models.Model):
         ("INICIADA", "Iniciada"),
         ("EM_CAPTURA", "Em captura"),
         ("A_ANALISAR", "A analisar"),
-        ("APROVADA", "Aprovada automaticamente"),
+        ("APROVADA", "Aprovada"),
         ("REVISAO", "Revisão humana necessária"),
         ("REPETIR", "Nova captura necessária"),
         ("REJEITADA", "Rejeitada"),
@@ -82,7 +82,7 @@ class VerificacaoIdentidadeNKATA(models.Model):
         db_index=True,
     )
     pontuacao_risco = models.PositiveSmallIntegerField(default=0)
-    etapa_atual = models.CharField(max_length=24, default="bi_frente")
+    etapa_atual = models.CharField(max_length=24, default="selfie_ao_vivo")
     desafio_selfie = models.CharField(max_length=120)
     aceita_biometria = models.BooleanField(default=False)
     usar_foto_verificada = models.BooleanField(default=False)
