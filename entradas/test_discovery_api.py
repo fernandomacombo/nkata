@@ -1,9 +1,14 @@
-from datetime import timedelta
+from datetime import date, datetime, timedelta, timezone as utc_timezone
+from unittest.mock import patch
+from io import StringIO
+from django.core.management import call_command
+from django.core.management.base import CommandError
 
 from django.test import TestCase
 from django.utils import timezone
 
-from .models import AcaoPerfil, QuestionarioEntrada
+from .models import AcaoPerfil, QuestionarioEntrada, PerguntaDiariaNKATA, VotoPerguntaDiaria
+from .discovery_api import QUESTIONS, maputo_today, question_on
 from .test_governance_rules import create_member
 
 
@@ -34,7 +39,7 @@ class DiscoveryTests(TestCase):
 
     def test_poll_only_shows_totals_after_vote_and_keeps_first_choice(self):
         url = "/api/descoberta/pergunta/"
-        today = timezone.localdate()
+        today = maputo_today()
         response = self.client.get(url)
         self.assertIsNone(response.json()["counts"])
         stale = self.client.post(url, {"date": (today - timedelta(days=1)).isoformat(), "option": 1}, content_type="application/json")
@@ -53,7 +58,7 @@ class DiscoveryTests(TestCase):
     def test_shared_question_and_participant_privacy(self):
         voter, voter_profile = create_member("visible-voter@example.test")
         url = "/api/descoberta/pergunta/"
-        day = timezone.localdate().isoformat()
+        day = maputo_today().isoformat()
         self.client.force_login(voter)
         vote = self.client.post(url, {"date": day, "option": 0, "show_participation": True}, content_type="application/json")
         self.assertEqual(vote.status_code, 200)
@@ -71,3 +76,69 @@ class DiscoveryTests(TestCase):
         shared = self.client.get(f"/pergunta-do-dia/{day}/")
         self.assertContains(shared, data["question"]["pt"])
         self.assertNotContains(shared, "visible-voter@example.test")
+
+    def schedule(self, day, title):
+        return PerguntaDiariaNKATA.objects.create(
+            data=day, pergunta_pt=title, pergunta_en="EN " + title,
+            opcoes=[{"pt": f"Opção {i}", "en": f"Option {i}"} for i in range(6)],
+        )
+
+    def test_six_options_and_invalid_vote(self):
+        day = maputo_today()
+        self.schedule(day, "Pergunta programada")
+        url = "/api/descoberta/pergunta/"
+        self.assertEqual(len(self.client.get(url).json()["options"]), 6)
+        for invalid in (-1, 6, True, "5"):
+            response = self.client.post(url, {"date": day.isoformat(), "option": invalid}, content_type="application/json")
+            self.assertEqual(response.status_code, 400)
+        for choice in (5, 0):
+            response = self.client.post(url, {"date": day.isoformat(), "option": choice}, content_type="application/json")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["choice"], 5)
+            self.assertEqual(response.json()["counts"], [0, 0, 0, 0, 0, 1])
+        self.assertEqual(VotoPerguntaDiaria.objects.filter(data=day, usuario=self.member).count(), 1)
+
+    def test_maputo_midnight_switch_and_preserve_previous_vote(self):
+        first = date(2027, 1, 1)
+        second = first + timedelta(days=1)
+        self.schedule(first, "Primeira pergunta")
+        self.schedule(second, "Segunda pergunta")
+        url = "/api/descoberta/pergunta/"
+        with patch("entradas.discovery_api.timezone.now", return_value=datetime(2027, 1, 1, 21, 59, 59, tzinfo=utc_timezone.utc)):
+            before = self.client.get(url).json()
+            self.assertEqual(before["date"], first.isoformat())
+            self.assertEqual(before["next_refresh_at"], "2027-01-02T00:00:00+02:00")
+            self.assertEqual(self.client.post(url, {"date": first.isoformat(), "option": 5}, content_type="application/json").status_code, 200)
+        with patch("entradas.discovery_api.timezone.now", return_value=datetime(2027, 1, 1, 22, 0, 0, tzinfo=utc_timezone.utc)):
+            after = self.client.get(url).json()
+            self.assertEqual(after["date"], second.isoformat())
+            self.assertEqual(after["question"]["pt"], "Segunda pergunta")
+            self.assertIsNone(after["choice"])
+            self.assertIsNone(after["counts"])
+            self.assertEqual(self.client.post(url, {"date": first.isoformat(), "option": 0}, content_type="application/json").status_code, 409)
+            self.assertEqual(VotoPerguntaDiaria.objects.get(data=first, usuario=self.member).opcao, 5)
+
+    def test_historical_fallback_unchanged(self):
+        day = date(2026, 11, 23)
+        VotoPerguntaDiaria.objects.create(data=day, usuario=self.member, opcao=1)
+        self.assertEqual(question_on(day), QUESTIONS[2])
+        self.assertEqual(VotoPerguntaDiaria.objects.get(data=day, usuario=self.member).opcao, 1)
+
+    def test_import_dry_run_and_idempotency(self):
+        start = maputo_today() + timedelta(days=1)
+        out = StringIO()
+        call_command("importar_perguntas_diarias", start=start.isoformat(), stdout=out)
+        self.assertEqual(PerguntaDiariaNKATA.objects.count(), 0)
+        call_command("importar_perguntas_diarias", start=start.isoformat(), apply=True, stdout=out)
+        self.assertEqual(PerguntaDiariaNKATA.objects.count(), 365)
+        call_command("importar_perguntas_diarias", start=start.isoformat(), apply=True, stdout=out)
+        self.assertEqual(PerguntaDiariaNKATA.objects.count(), 365)
+        with self.assertRaises(CommandError):
+            call_command("importar_perguntas_diarias", start=maputo_today().isoformat(), apply=True, stdout=out)
+
+    def test_import_rejects_conflict_without_partial_writes(self):
+        start = maputo_today() + timedelta(days=1)
+        self.schedule(start + timedelta(days=2), "Pergunta existente")
+        with self.assertRaises(CommandError):
+            call_command("importar_perguntas_diarias", start=start.isoformat(), apply=True, stdout=StringIO())
+        self.assertEqual(PerguntaDiariaNKATA.objects.count(), 1)
