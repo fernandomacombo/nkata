@@ -29,7 +29,6 @@ const initialValues = {
   nome_completo: "",
   email: "",
   telefone: "",
-  numero_bi: "",
   idade: "",
   cidade: "",
   genero: "",
@@ -149,7 +148,6 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
       if (values.nome_completo.trim().length < 3) nextErrors.nome_completo = "Escreva o seu nome completo.";
       if (!/^\S+@\S+\.\S+$/.test(values.email)) nextErrors.email = "Informe um email válido.";
       if (values.telefone.replace(/\D/g, "").length < 8) nextErrors.telefone = "Informe um número de telefone válido.";
-      if (!/^[0-9]{12}[A-Z]$/.test(values.numero_bi.toUpperCase().replace(/[\s.-]/g, ""))) nextErrors.numero_bi = "O BI deve ter 12 algarismos e uma letra final de A a Z.";
       if (!values.idade || Number(values.idade) < 18) nextErrors.idade = "O NKATA é apenas para maiores de 18 anos.";
       if (values.cidade.trim().length < 2) nextErrors.cidade = "Informe a sua cidade.";
       if (!values.genero) nextErrors.genero = "Escolha uma opção.";
@@ -275,7 +273,7 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
           <aside>
             <LockKeyhole size={19} />
             <span>
-              <strong>Verifique a identidade depois de entrar.</strong>
+              <strong>Verifique o perfil depois de entrar.</strong>
               <small>O NKATA ID desbloqueia o chat após a aprovação.</small>
             </span>
           </aside>
@@ -291,7 +289,7 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
               <div className="nk-access-step nk-access-step--details nk-soft-enter">
                 <header>
                   <h2>Conte-nos quem é.</h2>
-                  <p>Use os seus dados reais, conforme constam no BI.</p>
+                  <p>Use os seus dados reais. Não precisa de apresentar documentos.</p>
                 </header>
 
                 <div className="nk-access-fields nk-access-fields--grouped">
@@ -300,12 +298,6 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
                     <span>Nome completo</span>
                     <input value={values.nome_completo} onChange={(event) => updateValue("nome_completo", event.target.value)} autoComplete="name" placeholder="O seu nome completo" />
                     {fieldError(errors, "nome_completo") && <em>{fieldError(errors, "nome_completo")}</em>}
-                  </label>
-                  <label className="is-wide">
-                    <span>Número do BI</span>
-                    <input value={values.numero_bi} onChange={(event) => updateValue("numero_bi", event.target.value)} maxLength={40} autoComplete="off" />
-                    <small>12 algarismos e uma letra final. Só a equipa faz a conferência.</small>
-                    {fieldError(errors, "numero_bi") && <em>{fieldError(errors, "numero_bi")}</em>}
                   </label>
                   <h3><Mail size={17} aria-hidden="true" /> Contactos privados</h3>
                   <label>
@@ -391,7 +383,7 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
                 <label className={`nk-access-consent ${fieldError(errors, "aceita_verificacao") ? "has-error" : ""}`}>
                   <input type="checkbox" checked={values.aceita_verificacao} onChange={(event) => updateValue("aceita_verificacao", event.target.checked)} />
                   <span>
-                    <strong>Aceito verificar a minha identidade para usar o chat.</strong>
+                    <strong>Aceito verificar o meu perfil com uma selfie para usar o chat.</strong>
                     <small>O NKATA ID estará disponível depois de a conta ser aceite.</small>
                     {fieldError(errors, "aceita_verificacao") && <em>{fieldError(errors, "aceita_verificacao")}</em>}
                   </span>
@@ -426,7 +418,7 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
             <ul>
               <li><Check size={15} /> Confirmar que é uma pessoa adulta e real</li>
               <li><Check size={15} /> Reduzir perfis falsos e fotografias enganosas</li>
-              <li><Check size={15} /> Proteger os contactos e documentos enviados</li>
+              <li><Check size={15} /> Proteger os contactos e as fotografias privadas</li>
             </ul>
             <small>JPG, PNG ou WEBP · máximo de 6 MB por imagem</small>
           </aside>
