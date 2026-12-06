@@ -442,6 +442,22 @@ class PedidoPagamentoNKATA(models.Model):
         ]
 
 
+class PerguntaDiariaNKATA(models.Model):
+    """A scheduled bilingual question; the date fixes the meaning of votes."""
+    data = models.DateField(unique=True)
+    pergunta_pt = models.CharField(max_length=300)
+    pergunta_en = models.CharField(max_length=300)
+    opcoes = models.JSONField(default=list)
+
+    class Meta:
+        ordering = ["data"]
+        verbose_name = "Pergunta do dia"
+        verbose_name_plural = "Perguntas do dia"
+
+    def __str__(self):
+        return f"{self.data}: {self.pergunta_pt}"
+
+
 class VotoPerguntaDiaria(models.Model):
     mostrar_participacao = models.BooleanField(default=False)
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
@@ -451,7 +467,7 @@ class VotoPerguntaDiaria(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["data", "usuario"], name="nkata_um_voto_por_dia"),
-            models.CheckConstraint(condition=models.Q(opcao__in=[0, 1]), name="nkata_voto_diario_valido"),
+            models.CheckConstraint(condition=models.Q(opcao__gte=0, opcao__lte=5), name="nkata_voto_diario_valido"),
         ]
 
 
