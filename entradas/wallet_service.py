@@ -6,6 +6,8 @@ from django.utils import timezone
 from django.contrib.auth import get_user_model
 from django.db import transaction, IntegrityError
 from django.db.models import Sum
+from django.utils.crypto import salted_hmac
+from .account_limits import normalize_phone
 
 from .credit_catalog import WELCOME_CREDITS, CHAT_24H_CREDITS
 from .identity_models import pedido_tem_identidade_verificada
@@ -55,6 +57,19 @@ def record_movement(user, *, key, kind, amount, reference, reason):
     return movement
 
 
+def _welcome_identity_key(pedido):
+    # Preserve existing document-based awards; new profiles use the unique
+    # normalized contact as an anti-repeat boundary, not civil identity proof.
+    if pedido.documento_chave and pedido.documento_confirmado:
+        return pedido.documento_chave
+    phone = normalize_phone(pedido.telefone)
+    if not phone:
+        return ""
+    return salted_hmac("nkata.welcome.phone.v1", phone,
+                       secret=getattr(settings, "NKATA_IDENTITY_HASH_KEY", "") or settings.SECRET_KEY,
+                       algorithm="sha256").hexdigest()
+
+
 def welcome_blocker(profile):
     if not profile or profile.status != "ATIVO" or not profile.usuario_id:
         return "ACCOUNT_INACTIVE"
@@ -64,7 +79,7 @@ def welcome_blocker(profile):
     if pedido.status != "APROVADO" or getattr(pedido, "identidade_revogada", False):
         return "IDENTITY_REQUIRED"
     verification = getattr(pedido, "verificacao_identidade", None)
-    if not pedido.documento_chave or not pedido.documento_confirmado or not verification or verification.status != "APROVADA" or not pedido_tem_identidade_verificada(pedido):
+    if not _welcome_identity_key(pedido) or not verification or verification.status != "APROVADA" or not pedido_tem_identidade_verificada(pedido):
         return "IDENTITY_REQUIRED"
     return None
 
@@ -75,20 +90,20 @@ def welcome_eligible(profile):
 
 @transaction.atomic
 def grant_welcome_credits(user):
-    # Keep the account and the document as independent idempotency boundaries.
+    # Keep the account and the legacy document or normalized contact as idempotency boundaries.
     locked = get_user_model().objects.select_for_update().get(pk=user.pk)
     profile = PerfilNKATA.objects.filter(usuario=locked).select_related("usuario", "pedido", "pedido__verificacao_identidade").first()
     if not welcome_eligible(profile):
-        raise WalletError("Verificação de identidade obrigatória.")
+        raise WalletError("Verificação de perfil obrigatória.")
     prior = MovimentoCreditoNKATA.objects.filter(carteira__usuario=locked, chave="welcome:v1").first()
     if not prior:
-        if BonusIdentidadeCreditoNKATA.objects.filter(documento_chave=profile.pedido.documento_chave).exists():
+        if BonusIdentidadeCreditoNKATA.objects.filter(documento_chave=_welcome_identity_key(profile.pedido)).exists():
             raise WalletError("Esta identidade já recebeu o bónus de boas-vindas.")
         try:
             with transaction.atomic():
                 prior = record_movement(locked, key="welcome:v1", kind="BONUS", amount=WELCOME_CREDITS,
                                            reference="welcome:v1", reason="Bónus de boas-vindas após verificação")
-                BonusIdentidadeCreditoNKATA.objects.create(documento_chave=profile.pedido.documento_chave, movimento=prior)
+                BonusIdentidadeCreditoNKATA.objects.create(documento_chave=_welcome_identity_key(profile.pedido), movimento=prior)
         except IntegrityError:
             raise WalletError("Não foi possível atribuir o bónus; requer revisão.") from None
     return prior
@@ -99,7 +114,7 @@ def welcome_status(user):
     granted = MovimentoCreditoNKATA.objects.filter(carteira__usuario=user, chave="welcome:v1").exists()
     blocker = welcome_blocker(profile)
     eligible = blocker is None
-    if eligible and not granted and BonusIdentidadeCreditoNKATA.objects.filter(documento_chave=profile.pedido.documento_chave).exists():
+    if eligible and not granted and BonusIdentidadeCreditoNKATA.objects.filter(documento_chave=_welcome_identity_key(profile.pedido)).exists():
         eligible = False
         blocker = "IDENTITY_ALREADY_AWARDED"
     return {"enabled": settings.NKATA_CREDIT_TRANSITION_ENABLED, "eligible": eligible, "blocker": blocker,
