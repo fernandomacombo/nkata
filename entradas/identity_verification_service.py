@@ -321,76 +321,20 @@ def finalize_identity_analysis(session):
         session.save(update_fields=["etapa_atual", "status", "atualizado_em"])
         return session
 
-    session.status = "A_ANALISAR"
+    # A photograph does not establish civil identity, age or liveness.
+    # Every new submission requires a human decision.
     checks = session.verificacoes_imagem or {}
-    front = checks.get("bi_frente", {})
-    neutral = checks.get("selfie_ao_vivo", {})
-    challenge = checks.get("selfie_desafio", {})
-    session.documento_sha256 = front.get("sha256", "")
-    session.selfie_sha256 = neutral.get("sha256", "")
-
-    duplicate_document = bool(
-        session.documento_sha256
-        and VerificacaoIdentidadeNKATA.objects.exclude(pk=session.pk).filter(
-            documento_sha256=session.documento_sha256,
-            status__in={"APROVADA", "REVISAO", "A_ANALISAR"},
-        ).exists()
-    )
-    different_selfies = bool(
-        neutral.get("sha256")
-        and challenge.get("sha256")
-        and neutral.get("sha256") != challenge.get("sha256")
-    )
-    # Uma selfie isolada não prova vivacidade: manter revisão humana.
-    # Registos antigos com desafio continuam a preservar a evidência anterior.
-    # Neither a single selfie nor two different photographs demonstrate liveness.
-    # Until a real liveness provider is integrated, every result requires review.
+    session.selfie_sha256 = checks.get("selfie_ao_vivo", {}).get("sha256", "")
     session.vivacidade_confirmada = False
-
-    face_similarity = _aws_face_similarity(session)
-    session.correspondencia_facial = face_similarity
-    if face_similarity is not None:
-        session.provedor_biometrico = "aws_rekognition"
-
-    threshold = Decimal(
-        str(getattr(settings, "NKATA_ID_FACE_MATCH_THRESHOLD", 90.0))
-    )
-    risk_score = 0
-    signals = dict(session.sinais_risco or {})
-    signals.update({
-        "documento_reutilizado": duplicate_document,
-        "selfies_diferentes": different_selfies,
-        "sequencia_ao_vivo": session.vivacidade_confirmada,
-        "comparacao_facial_disponivel": face_similarity is not None,
-    })
-
-    if duplicate_document:
-        risk_score += 70
-    if not session.vivacidade_confirmada:
-        risk_score += 35
-    if face_similarity is not None and face_similarity < threshold:
-        risk_score += 60
-
-    session.pontuacao_risco = min(risk_score, 100)
-    session.sinais_risco = signals
+    session.correspondencia_facial = None
+    session.provedor_biometrico = "qualidade_local"
+    session.sinais_risco = {"revisao_humana_obrigatoria": True}
+    session.pontuacao_risco = 35
+    session.risco = "MEDIO"
+    session.status = "REVISAO"
     session.etapa_atual = "concluida"
-
-    if duplicate_document or (face_similarity is not None and face_similarity < threshold):
-        session.status = "REVISAO"
-        session.risco = "ALTO"
-    elif (
-        face_similarity is not None
-        and face_similarity >= threshold
-        and session.vivacidade_confirmada
-        and not any(item.get("assisted") for item in checks.values())
-    ):
-        session.status = "APROVADA"
-        session.risco = "BAIXO"
-        session.decisao_origem = "AUTOMATICA"
-        session.analisado_em = timezone.now()
-    else:
-        session.status = "REVISAO"
-        session.risco = "MEDIO" if not session.vivacidade_confirmada else "BAIXO"
-
+    session.decisao_origem = ""
+    session.analisado_por = None
+    session.analisado_em = None
     session.save()
     return session
