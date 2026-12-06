@@ -4394,5 +4394,1259 @@
         "en": "Depends on the location"
       }
     ]
+  },
+  {
+    "theme": "Compromisso",
+    "question": {
+      "pt": "Em que momento sentes que uma relação se torna séria?",
+      "en": "At what point do you feel a relationship becomes serious?"
+    },
+    "options": [
+      {
+        "pt": "Quando existe exclusividade acordada",
+        "en": "When exclusivity is agreed"
+      },
+      {
+        "pt": "Quando fazemos planos em conjunto",
+        "en": "When we make plans together"
+      },
+      {
+        "pt": "Quando enfrentamos dificuldades juntos",
+        "en": "When we face difficulties together"
+      },
+      {
+        "pt": "Quando ambos assumimos o compromisso",
+        "en": "When we both commit"
+      }
+    ]
+  },
+  {
+    "theme": "Compromisso",
+    "question": {
+      "pt": "Que assunto gostarias de discutir antes de viver com alguém?",
+      "en": "Which subject would you like to discuss before living with someone?"
+    },
+    "options": [
+      {
+        "pt": "Despesas da casa",
+        "en": "Household expenses"
+      },
+      {
+        "pt": "Hábitos e rotinas",
+        "en": "Habits and routines"
+      },
+      {
+        "pt": "Divisão de responsabilidades",
+        "en": "Sharing responsibilities"
+      },
+      {
+        "pt": "Planos familiares",
+        "en": "Family plans"
+      },
+      {
+        "pt": "Espaço pessoal",
+        "en": "Personal space"
+      }
+    ]
+  },
+  {
+    "theme": "Compromisso",
+    "question": {
+      "pt": "O que te faria sentir preparado para dar o próximo passo numa relação?",
+      "en": "What would make you feel ready to take the next step in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Estabilidade emocional",
+        "en": "Emotional stability"
+      },
+      {
+        "pt": "Confiança construída",
+        "en": "Established trust"
+      },
+      {
+        "pt": "Objectivos compatíveis",
+        "en": "Compatible goals"
+      },
+      {
+        "pt": "Uma decisão livre de ambos",
+        "en": "A mutual decision freely made"
+      }
+    ]
+  },
+  {
+    "theme": "Compromisso",
+    "question": {
+      "pt": "Preferes celebrar o compromisso com uma grande festa ou uma cerimónia íntima?",
+      "en": "Would you rather celebrate your commitment with a big party or an intimate ceremony?"
+    },
+    "options": [
+      {
+        "pt": "Uma grande festa",
+        "en": "A big party"
+      },
+      {
+        "pt": "Uma cerimónia íntima",
+        "en": "An intimate ceremony"
+      },
+      {
+        "pt": "Uma celebração simples em família",
+        "en": "A simple family celebration"
+      },
+      {
+        "pt": "Não preciso de uma cerimónia",
+        "en": "I do not need a ceremony"
+      }
+    ]
+  },
+  {
+    "theme": "Compromisso",
+    "question": {
+      "pt": "Achas importante definir objectivos anuais em casal?",
+      "en": "Do you think setting annual goals as a couple is important?"
+    },
+    "options": [
+      {
+        "pt": "Sim, gosto de planear",
+        "en": "Yes, I like planning"
+      },
+      {
+        "pt": "Prefiro objectivos flexíveis",
+        "en": "I prefer flexible goals"
+      },
+      {
+        "pt": "Prefiro viver um dia de cada vez",
+        "en": "I prefer taking one day at a time"
+      }
+    ]
+  },
+  {
+    "theme": "Casamento",
+    "question": {
+      "pt": "Qual destas conversas consideras mais importante antes do casamento?",
+      "en": "Which of these conversations matters most before marriage?"
+    },
+    "options": [
+      {
+        "pt": "Filhos e parentalidade",
+        "en": "Children and parenting"
+      },
+      {
+        "pt": "Dinheiro e património",
+        "en": "Money and assets"
+      },
+      {
+        "pt": "Valores e crenças",
+        "en": "Values and beliefs"
+      },
+      {
+        "pt": "Carreira e residência",
+        "en": "Career and residence"
+      },
+      {
+        "pt": "Responsabilidades familiares",
+        "en": "Family responsibilities"
+      }
+    ]
+  },
+  {
+    "theme": "Casamento",
+    "question": {
+      "pt": "O que esperas que permaneça igual depois do casamento?",
+      "en": "What do you hope stays the same after marriage?"
+    },
+    "options": [
+      {
+        "pt": "A amizade",
+        "en": "The friendship"
+      },
+      {
+        "pt": "A liberdade individual",
+        "en": "Individual freedom"
+      },
+      {
+        "pt": "O romantismo",
+        "en": "The romance"
+      },
+      {
+        "pt": "O sentido de humor",
+        "en": "The sense of humour"
+      }
+    ]
+  },
+  {
+    "theme": "Casamento",
+    "question": {
+      "pt": "Como imaginas a participação das famílias nas decisões do casal?",
+      "en": "How do you imagine families participating in a couple's decisions?"
+    },
+    "options": [
+      {
+        "pt": "Opiniões quando solicitadas",
+        "en": "Advice when requested"
+      },
+      {
+        "pt": "Participação em assuntos familiares",
+        "en": "Involvement in family matters"
+      },
+      {
+        "pt": "Decisões reservadas ao casal",
+        "en": "Decisions reserved for the couple"
+      },
+      {
+        "pt": "Limites definidos em conjunto",
+        "en": "Boundaries agreed together"
+      }
+    ]
+  },
+  {
+    "theme": "Casamento",
+    "question": {
+      "pt": "Que tradição de casamento tem mais significado para ti?",
+      "en": "Which wedding tradition means the most to you?"
+    },
+    "options": [
+      {
+        "pt": "Troca de votos",
+        "en": "Exchanging vows"
+      },
+      {
+        "pt": "Bênção familiar",
+        "en": "Family blessing"
+      },
+      {
+        "pt": "Celebração comunitária",
+        "en": "Community celebration"
+      },
+      {
+        "pt": "Criar uma tradição própria",
+        "en": "Creating our own tradition"
+      },
+      {
+        "pt": "Nenhuma em particular",
+        "en": "None in particular"
+      }
+    ]
+  },
+  {
+    "theme": "Casamento",
+    "question": {
+      "pt": "Que importância atribuis ao casamento legal numa relação duradoura?",
+      "en": "How important is legal marriage to you in a lasting relationship?"
+    },
+    "options": [
+      {
+        "pt": "É essencial para mim",
+        "en": "It is essential to me"
+      },
+      {
+        "pt": "É desejável, mas não obrigatório",
+        "en": "It is desirable but not essential"
+      },
+      {
+        "pt": "Depende das circunstâncias",
+        "en": "It depends on circumstances"
+      },
+      {
+        "pt": "Não faz parte dos meus planos",
+        "en": "It is not part of my plans"
+      }
+    ]
+  },
+  {
+    "theme": "Fidelidade",
+    "question": {
+      "pt": "Como preferes definir a exclusividade numa relação?",
+      "en": "How do you prefer to define exclusivity in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Com uma conversa explícita",
+        "en": "Through an explicit conversation"
+      },
+      {
+        "pt": "Com acordos sobre limites",
+        "en": "Through agreements on boundaries"
+      },
+      {
+        "pt": "Quando ambos estiverem preparados",
+        "en": "When both are ready"
+      }
+    ]
+  },
+  {
+    "theme": "Fidelidade",
+    "question": {
+      "pt": "Que atitude te ajudaria a esclarecer uma dúvida sobre fidelidade?",
+      "en": "What approach would help you clarify a concern about fidelity?"
+    },
+    "options": [
+      {
+        "pt": "Fazer uma pergunta directa",
+        "en": "Ask a direct question"
+      },
+      {
+        "pt": "Explicar a minha preocupação",
+        "en": "Explain my concern"
+      },
+      {
+        "pt": "Escolher um momento calmo",
+        "en": "Choose a calm moment"
+      },
+      {
+        "pt": "Rever os acordos em conjunto",
+        "en": "Review our agreements together"
+      }
+    ]
+  },
+  {
+    "theme": "Fidelidade",
+    "question": {
+      "pt": "É possível manter amizades com antigos parceiros sem prejudicar uma nova relação?",
+      "en": "Can friendships with former partners be maintained without harming a new relationship?"
+    },
+    "options": [
+      {
+        "pt": "Sim, com limites claros",
+        "en": "Yes, with clear boundaries"
+      },
+      {
+        "pt": "Depende da história e do contexto",
+        "en": "Depends on the history and context"
+      },
+      {
+        "pt": "Prefiro manter distância",
+        "en": "I prefer keeping my distance"
+      }
+    ]
+  },
+  {
+    "theme": "Fidelidade",
+    "question": {
+      "pt": "O que consideras mais importante depois de uma quebra de confiança?",
+      "en": "What matters most after a breach of trust?"
+    },
+    "options": [
+      {
+        "pt": "Assumir responsabilidade",
+        "en": "Taking responsibility"
+      },
+      {
+        "pt": "Respeitar a decisão da outra pessoa",
+        "en": "Respecting the other person's decision"
+      },
+      {
+        "pt": "Demonstrar mudança com o tempo",
+        "en": "Showing change over time"
+      },
+      {
+        "pt": "Avaliar se quero continuar",
+        "en": "Assessing whether I want to continue"
+      }
+    ]
+  },
+  {
+    "theme": "Fidelidade",
+    "question": {
+      "pt": "Achas que a transparência numa relação deve incluir acesso ao telemóvel da outra pessoa?",
+      "en": "Do you think transparency in a relationship should include access to the other person's phone?"
+    },
+    "options": [
+      {
+        "pt": "Não, a privacidade é importante",
+        "en": "No, privacy matters"
+      },
+      {
+        "pt": "Só se ambos quiserem livremente",
+        "en": "Only if both freely want to"
+      },
+      {
+        "pt": "Prefiro conversar sem partilhar palavras-passe",
+        "en": "I prefer talking without sharing passwords"
+      }
+    ]
+  },
+  {
+    "theme": "Recomeços",
+    "question": {
+      "pt": "O que procuras primeiro quando decides voltar a conhecer alguém depois de uma separação?",
+      "en": "What do you look for first when you decide to date again after a breakup?"
+    },
+    "options": [
+      {
+        "pt": "Tranquilidade",
+        "en": "Peace"
+      },
+      {
+        "pt": "Conversas sem pressão",
+        "en": "Conversations without pressure"
+      },
+      {
+        "pt": "Novas experiências",
+        "en": "New experiences"
+      },
+      {
+        "pt": "Uma ligação emocional",
+        "en": "An emotional connection"
+      }
+    ]
+  },
+  {
+    "theme": "Recomeços",
+    "question": {
+      "pt": "Como percebes que estás preparado para uma nova relação?",
+      "en": "How do you know you are ready for a new relationship?"
+    },
+    "options": [
+      {
+        "pt": "Sinto vontade genuína de conhecer alguém",
+        "en": "I genuinely want to meet someone"
+      },
+      {
+        "pt": "Consigo estar bem sozinho",
+        "en": "I feel comfortable on my own"
+      },
+      {
+        "pt": "Tenho clareza sobre o que procuro",
+        "en": "I know what I am looking for"
+      },
+      {
+        "pt": "Já não comparo constantemente",
+        "en": "I no longer constantly compare"
+      }
+    ]
+  },
+  {
+    "theme": "Recomeços",
+    "question": {
+      "pt": "O que achas mais útil ao aprender com uma relação que terminou?",
+      "en": "What do you find most useful when learning from a relationship that ended?"
+    },
+    "options": [
+      {
+        "pt": "Reconhecer os meus padrões",
+        "en": "Recognising my patterns"
+      },
+      {
+        "pt": "Compreender as incompatibilidades",
+        "en": "Understanding incompatibilities"
+      },
+      {
+        "pt": "Aceitar o que não posso mudar",
+        "en": "Accepting what I cannot change"
+      },
+      {
+        "pt": "Definir novos limites",
+        "en": "Setting new boundaries"
+      }
+    ]
+  },
+  {
+    "theme": "Recomeços",
+    "question": {
+      "pt": "Preferes falar sobre relações anteriores logo no início ou quando surgir confiança?",
+      "en": "Do you prefer discussing past relationships early on or once trust develops?"
+    },
+    "options": [
+      {
+        "pt": "Logo no início, se for relevante",
+        "en": "Early on, if relevant"
+      },
+      {
+        "pt": "Quando houver confiança",
+        "en": "Once there is trust"
+      },
+      {
+        "pt": "Apenas quando me perguntarem",
+        "en": "Only when asked"
+      },
+      {
+        "pt": "Sem entrar em muitos detalhes",
+        "en": "Without going into much detail"
+      }
+    ]
+  },
+  {
+    "theme": "Recomeços",
+    "question": {
+      "pt": "Se uma pessoa do teu passado voltasse a procurar-te, o que pesaria mais na tua decisão?",
+      "en": "If someone from your past contacted you again, what would matter most in your decision?"
+    },
+    "options": [
+      {
+        "pt": "O motivo da separação",
+        "en": "The reason for the separation"
+      },
+      {
+        "pt": "As mudanças demonstradas",
+        "en": "Changes demonstrated"
+      },
+      {
+        "pt": "A minha situação actual",
+        "en": "My current situation"
+      },
+      {
+        "pt": "O que sinto agora",
+        "en": "How I feel now"
+      }
+    ]
+  },
+  {
+    "theme": "Distância",
+    "question": {
+      "pt": "Que frequência de contacto consideras ideal numa relação à distância?",
+      "en": "What frequency of contact feels ideal in a long-distance relationship?"
+    },
+    "options": [
+      {
+        "pt": "Todos os dias",
+        "en": "Every day"
+      },
+      {
+        "pt": "Algumas vezes por semana",
+        "en": "A few times a week"
+      },
+      {
+        "pt": "Conforme a disponibilidade",
+        "en": "Depending on availability"
+      },
+      {
+        "pt": "Com horários combinados",
+        "en": "At agreed times"
+      }
+    ]
+  },
+  {
+    "theme": "Distância",
+    "question": {
+      "pt": "Qual seria o teu maior desafio numa relação à distância?",
+      "en": "What would be your biggest challenge in a long-distance relationship?"
+    },
+    "options": [
+      {
+        "pt": "Saudades",
+        "en": "Missing each other"
+      },
+      {
+        "pt": "Organizar visitas",
+        "en": "Arranging visits"
+      },
+      {
+        "pt": "Diferenças de horários",
+        "en": "Different schedules"
+      },
+      {
+        "pt": "Custos de deslocação",
+        "en": "Travel costs"
+      },
+      {
+        "pt": "Incerteza sobre o futuro",
+        "en": "Uncertainty about the future"
+      }
+    ]
+  },
+  {
+    "theme": "Distância",
+    "question": {
+      "pt": "Que actividade gostarias de fazer a dois mesmo estando em cidades diferentes?",
+      "en": "Which activity would you enjoy together while living in different cities?"
+    },
+    "options": [
+      {
+        "pt": "Ver um filme simultaneamente",
+        "en": "Watch a movie at the same time"
+      },
+      {
+        "pt": "Cozinhar a mesma receita",
+        "en": "Cook the same recipe"
+      },
+      {
+        "pt": "Jogar online",
+        "en": "Play online games"
+      },
+      {
+        "pt": "Ler o mesmo livro",
+        "en": "Read the same book"
+      }
+    ]
+  },
+  {
+    "theme": "Distância",
+    "question": {
+      "pt": "Como preferes organizar visitas numa relação à distância?",
+      "en": "How do you prefer organising visits in a long-distance relationship?"
+    },
+    "options": [
+      {
+        "pt": "Alternar quem viaja",
+        "en": "Alternate who travels"
+      },
+      {
+        "pt": "Encontrar-nos a meio caminho",
+        "en": "Meet halfway"
+      },
+      {
+        "pt": "Planear conforme o orçamento",
+        "en": "Plan according to budget"
+      },
+      {
+        "pt": "Adaptar às férias e folgas",
+        "en": "Work around holidays and days off"
+      }
+    ]
+  },
+  {
+    "theme": "Distância",
+    "question": {
+      "pt": "Consideras essencial ter um plano para acabar com a distância geográfica?",
+      "en": "Do you consider a plan to end geographical distance essential?"
+    },
+    "options": [
+      {
+        "pt": "Sim, desde o início",
+        "en": "Yes, from the beginning"
+      },
+      {
+        "pt": "Sim, quando a relação amadurecer",
+        "en": "Yes, as the relationship matures"
+      },
+      {
+        "pt": "Prefiro avaliar com o tempo",
+        "en": "I prefer to assess over time"
+      }
+    ]
+  },
+  {
+    "theme": "Expectativas",
+    "question": {
+      "pt": "O que te ajuda a perceber se duas pessoas procuram a mesma coisa?",
+      "en": "What helps you understand whether two people want the same thing?"
+    },
+    "options": [
+      {
+        "pt": "Conversar sobre intenções",
+        "en": "Discussing intentions"
+      },
+      {
+        "pt": "Observar comportamentos",
+        "en": "Observing behaviour"
+      },
+      {
+        "pt": "Perguntar sobre o futuro",
+        "en": "Asking about the future"
+      },
+      {
+        "pt": "Conhecer os valores de cada um",
+        "en": "Learning each other's values"
+      }
+    ]
+  },
+  {
+    "theme": "Expectativas",
+    "question": {
+      "pt": "Como preferes que alguém demonstre interesse durante a fase de conquista?",
+      "en": "How do you prefer someone to show interest while getting to know you romantically?"
+    },
+    "options": [
+      {
+        "pt": "Convida-me para sair",
+        "en": "Invites me out"
+      },
+      {
+        "pt": "Mantém conversas regulares",
+        "en": "Keeps in touch regularly"
+      },
+      {
+        "pt": "Faz perguntas sobre mim",
+        "en": "Asks about me"
+      },
+      {
+        "pt": "Diz claramente o que sente",
+        "en": "Clearly expresses their feelings"
+      }
+    ]
+  },
+  {
+    "theme": "Expectativas",
+    "question": {
+      "pt": "Que diferença entre palavras e acções mais te preocupa no início de uma relação?",
+      "en": "Which mismatch between words and actions concerns you most early in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Prometer encontros e não aparecer",
+        "en": "Promising dates and not showing up"
+      },
+      {
+        "pt": "Dizer que escuta mas interromper",
+        "en": "Claiming to listen but interrupting"
+      },
+      {
+        "pt": "Prometer mudanças sem agir",
+        "en": "Promising changes without acting"
+      },
+      {
+        "pt": "Demonstrar interesse apenas ocasionalmente",
+        "en": "Showing interest only occasionally"
+      }
+    ]
+  },
+  {
+    "theme": "Expectativas",
+    "question": {
+      "pt": "Preferes conhecer as intenções de alguém antes do primeiro encontro?",
+      "en": "Do you prefer knowing someone's intentions before the first date?"
+    },
+    "options": [
+      {
+        "pt": "Sim, evita mal-entendidos",
+        "en": "Yes, it avoids misunderstandings"
+      },
+      {
+        "pt": "Prefiro descobrir durante o encontro",
+        "en": "I prefer discovering during the date"
+      },
+      {
+        "pt": "Basta conhecer as intenções gerais",
+        "en": "General intentions are enough"
+      }
+    ]
+  },
+  {
+    "theme": "Expectativas",
+    "question": {
+      "pt": "Que sinal te indicaria que precisas de abrandar o ritmo de uma relação?",
+      "en": "What sign would tell you to slow down a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Sinto pressão para decidir",
+        "en": "I feel pressured to decide"
+      },
+      {
+        "pt": "Estou a negligenciar outras áreas da vida",
+        "en": "I am neglecting other areas of life"
+      },
+      {
+        "pt": "Ainda tenho dúvidas importantes",
+        "en": "I still have important doubts"
+      },
+      {
+        "pt": "Preciso de conhecer melhor a pessoa",
+        "en": "I need to know the person better"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas de vida",
+    "question": {
+      "pt": "Se recebesses uma bolsa de estudos no estrangeiro durante uma relação, o que priorizarias?",
+      "en": "If you received a scholarship abroad while in a relationship, what would you prioritise?"
+    },
+    "options": [
+      {
+        "pt": "Conversar sobre opções em conjunto",
+        "en": "Discuss options together"
+      },
+      {
+        "pt": "Aceitar e planear a distância",
+        "en": "Accept and plan for distance"
+      },
+      {
+        "pt": "Avaliar o impacto na carreira",
+        "en": "Assess the career impact"
+      },
+      {
+        "pt": "Considerar outras oportunidades",
+        "en": "Consider other opportunities"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas de vida",
+    "question": {
+      "pt": "Preferes construir uma vida num lugar familiar ou começar num lugar novo?",
+      "en": "Would you rather build a life somewhere familiar or start somewhere new?"
+    },
+    "options": [
+      {
+        "pt": "Num lugar familiar",
+        "en": "Somewhere familiar"
+      },
+      {
+        "pt": "Num lugar novo",
+        "en": "Somewhere new"
+      },
+      {
+        "pt": "Depende das oportunidades",
+        "en": "Depends on opportunities"
+      },
+      {
+        "pt": "Depende dos planos do casal",
+        "en": "Depends on the couple's plans"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas de vida",
+    "question": {
+      "pt": "Que critério consideras mais importante ao escolher uma cidade para viver?",
+      "en": "Which criterion matters most when choosing a city to live in?"
+    },
+    "options": [
+      {
+        "pt": "Oportunidades profissionais",
+        "en": "Career opportunities"
+      },
+      {
+        "pt": "Custo de vida",
+        "en": "Cost of living"
+      },
+      {
+        "pt": "Proximidade da família",
+        "en": "Proximity to family"
+      },
+      {
+        "pt": "Qualidade dos serviços",
+        "en": "Quality of services"
+      },
+      {
+        "pt": "Tranquilidade",
+        "en": "Peacefulness"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas de vida",
+    "question": {
+      "pt": "Se pudesses reduzir uma preocupação da tua vida, qual escolherias?",
+      "en": "If you could reduce one worry in your life, which would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Incerteza profissional",
+        "en": "Career uncertainty"
+      },
+      {
+        "pt": "Pressão financeira",
+        "en": "Financial pressure"
+      },
+      {
+        "pt": "Falta de tempo",
+        "en": "Lack of time"
+      },
+      {
+        "pt": "Expectativas sociais",
+        "en": "Social expectations"
+      }
+    ]
+  },
+  {
+    "theme": "Escolhas de vida",
+    "question": {
+      "pt": "Que tipo de apoio gostarias de receber ao iniciar um negócio?",
+      "en": "What type of support would you like when starting a business?"
+    },
+    "options": [
+      {
+        "pt": "Ideias e opiniões",
+        "en": "Ideas and feedback"
+      },
+      {
+        "pt": "Incentivo emocional",
+        "en": "Emotional encouragement"
+      },
+      {
+        "pt": "Ajuda prática",
+        "en": "Practical help"
+      },
+      {
+        "pt": "Respeito pela minha autonomia",
+        "en": "Respect for my autonomy"
+      }
+    ]
+  },
+  {
+    "theme": "Família",
+    "question": {
+      "pt": "Como gostarias de discutir a possibilidade de ter filhos numa relação?",
+      "en": "How would you like to discuss the possibility of having children in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Desde cedo, com sinceridade",
+        "en": "Early on, honestly"
+      },
+      {
+        "pt": "Quando houver compromisso",
+        "en": "Once there is commitment"
+      },
+      {
+        "pt": "Ao planear o futuro em conjunto",
+        "en": "When planning the future together"
+      },
+      {
+        "pt": "Quando o assunto surgir naturalmente",
+        "en": "When the topic comes up naturally"
+      }
+    ]
+  },
+  {
+    "theme": "Família",
+    "question": {
+      "pt": "Que qualidade gostarias de transmitir às próximas gerações?",
+      "en": "Which quality would you like to pass on to future generations?"
+    },
+    "options": [
+      {
+        "pt": "Respeito",
+        "en": "Respect"
+      },
+      {
+        "pt": "Curiosidade",
+        "en": "Curiosity"
+      },
+      {
+        "pt": "Responsabilidade",
+        "en": "Responsibility"
+      },
+      {
+        "pt": "Generosidade",
+        "en": "Generosity"
+      },
+      {
+        "pt": "Coragem",
+        "en": "Courage"
+      }
+    ]
+  },
+  {
+    "theme": "Família",
+    "question": {
+      "pt": "Como preferes dividir o tempo entre as duas famílias em épocas festivas?",
+      "en": "How do you prefer sharing time between two families during holidays?"
+    },
+    "options": [
+      {
+        "pt": "Alternar os anos",
+        "en": "Alternate years"
+      },
+      {
+        "pt": "Dividir os dias",
+        "en": "Split the days"
+      },
+      {
+        "pt": "Reunir ambas as famílias",
+        "en": "Bring both families together"
+      },
+      {
+        "pt": "Adaptar conforme as circunstâncias",
+        "en": "Adapt to circumstances"
+      }
+    ]
+  },
+  {
+    "theme": "Família",
+    "question": {
+      "pt": "O que consideras essencial quando alguém começa uma relação com uma pessoa que tem filhos?",
+      "en": "What do you consider essential when someone begins dating a person who has children?"
+    },
+    "options": [
+      {
+        "pt": "Respeitar o ritmo das crianças",
+        "en": "Respecting the children's pace"
+      },
+      {
+        "pt": "Conversar sobre responsabilidades",
+        "en": "Discussing responsibilities"
+      },
+      {
+        "pt": "Aceitar os limites familiares",
+        "en": "Accepting family boundaries"
+      },
+      {
+        "pt": "Construir confiança gradualmente",
+        "en": "Building trust gradually"
+      }
+    ]
+  },
+  {
+    "theme": "Família",
+    "question": {
+      "pt": "Que decisão familiar consideras importante que seja tomada em conjunto?",
+      "en": "Which family decision do you think should be made together?"
+    },
+    "options": [
+      {
+        "pt": "Onde viver",
+        "en": "Where to live"
+      },
+      {
+        "pt": "Como organizar o orçamento",
+        "en": "How to organise the budget"
+      },
+      {
+        "pt": "Como gerir responsabilidades",
+        "en": "How to manage responsibilities"
+      },
+      {
+        "pt": "Como educar os filhos, se houver",
+        "en": "How to raise children, if any"
+      }
+    ]
+  },
+  {
+    "theme": "Finanças",
+    "question": {
+      "pt": "Como gostarias de conversar sobre dívidas antes de assumir compromissos financeiros conjuntos?",
+      "en": "How would you like to discuss debts before taking on joint financial commitments?"
+    },
+    "options": [
+      {
+        "pt": "Com total sinceridade",
+        "en": "With complete honesty"
+      },
+      {
+        "pt": "Definindo um plano realista",
+        "en": "By setting a realistic plan"
+      },
+      {
+        "pt": "Com ajuda profissional se necessário",
+        "en": "With professional help if needed"
+      },
+      {
+        "pt": "Antes de assumir novas despesas",
+        "en": "Before taking on new expenses"
+      }
+    ]
+  },
+  {
+    "theme": "Finanças",
+    "question": {
+      "pt": "Qual prioridade financeira escolherias para um projecto em casal?",
+      "en": "Which financial priority would you choose for a shared project?"
+    },
+    "options": [
+      {
+        "pt": "Fundo de emergência",
+        "en": "Emergency fund"
+      },
+      {
+        "pt": "Habitação",
+        "en": "Housing"
+      },
+      {
+        "pt": "Formação",
+        "en": "Education"
+      },
+      {
+        "pt": "Negócio",
+        "en": "Business"
+      },
+      {
+        "pt": "Viagens",
+        "en": "Travel"
+      }
+    ]
+  },
+  {
+    "theme": "Finanças",
+    "question": {
+      "pt": "Como preferes lidar com diferenças de rendimento numa relação?",
+      "en": "How do you prefer handling differences in income in a relationship?"
+    },
+    "options": [
+      {
+        "pt": "Contribuições proporcionais",
+        "en": "Proportional contributions"
+      },
+      {
+        "pt": "Acordos adaptados às possibilidades",
+        "en": "Agreements adapted to each person's means"
+      },
+      {
+        "pt": "Despesas individuais e comuns separadas",
+        "en": "Separate personal and shared expenses"
+      },
+      {
+        "pt": "Revisões periódicas do orçamento",
+        "en": "Regular budget reviews"
+      }
+    ]
+  },
+  {
+    "theme": "Finanças",
+    "question": {
+      "pt": "Que regra escolherias para empréstimos de dinheiro entre parceiros?",
+      "en": "Which rule would you choose for loans between partners?"
+    },
+    "options": [
+      {
+        "pt": "Acordar condições antes",
+        "en": "Agree on terms beforehand"
+      },
+      {
+        "pt": "Emprestar apenas o que posso dispensar",
+        "en": "Lend only what I can afford"
+      },
+      {
+        "pt": "Evitar empréstimos dentro da relação",
+        "en": "Avoid loans within the relationship"
+      },
+      {
+        "pt": "Decidir caso a caso",
+        "en": "Decide case by case"
+      }
+    ]
+  },
+  {
+    "theme": "Finanças",
+    "question": {
+      "pt": "O que te dá mais tranquilidade ao organizar as finanças pessoais?",
+      "en": "What gives you the most peace of mind when managing personal finances?"
+    },
+    "options": [
+      {
+        "pt": "Ter poupanças",
+        "en": "Having savings"
+      },
+      {
+        "pt": "Conhecer todas as despesas",
+        "en": "Knowing all expenses"
+      },
+      {
+        "pt": "Não acumular dívidas",
+        "en": "Avoiding accumulating debt"
+      },
+      {
+        "pt": "Ter objectivos definidos",
+        "en": "Having clear goals"
+      }
+    ]
+  },
+  {
+    "theme": "Valores",
+    "question": {
+      "pt": "Que atitude revela maturidade quando alguém recebe uma resposta negativa?",
+      "en": "Which behaviour shows maturity when someone receives a negative answer?"
+    },
+    "options": [
+      {
+        "pt": "Aceitar sem pressionar",
+        "en": "Accept without pressure"
+      },
+      {
+        "pt": "Agradecer a sinceridade",
+        "en": "Thank them for their honesty"
+      },
+      {
+        "pt": "Respeitar o espaço da pessoa",
+        "en": "Respect their space"
+      },
+      {
+        "pt": "Seguir em frente com respeito",
+        "en": "Move on respectfully"
+      }
+    ]
+  },
+  {
+    "theme": "Valores",
+    "question": {
+      "pt": "O que consideras mais importante ao fazer uma promessa difícil de cumprir?",
+      "en": "What matters most when making a promise that may be difficult to keep?"
+    },
+    "options": [
+      {
+        "pt": "Ser honesto sobre as limitações",
+        "en": "Be honest about limitations"
+      },
+      {
+        "pt": "Não prometer sem capacidade",
+        "en": "Avoid promising beyond my ability"
+      },
+      {
+        "pt": "Avisar se algo mudar",
+        "en": "Give notice if something changes"
+      },
+      {
+        "pt": "Procurar um acordo realista",
+        "en": "Seek a realistic agreement"
+      }
+    ]
+  },
+  {
+    "theme": "Valores",
+    "question": {
+      "pt": "Quando uma pessoa muda de opinião sobre um assunto importante, o que valorizas?",
+      "en": "When someone changes their mind about an important issue, what do you value?"
+    },
+    "options": [
+      {
+        "pt": "Que explique as razões",
+        "en": "That they explain why"
+      },
+      {
+        "pt": "Que reconheça o que aprendeu",
+        "en": "That they acknowledge what they learned"
+      },
+      {
+        "pt": "Que respeite outras opiniões",
+        "en": "That they respect other opinions"
+      },
+      {
+        "pt": "Que seja livre para mudar",
+        "en": "That they are free to change"
+      }
+    ]
+  },
+  {
+    "theme": "Valores",
+    "question": {
+      "pt": "Qual é a melhor forma de demonstrar consideração por alguém que tem menos disponibilidade?",
+      "en": "What is the best way to show consideration for someone with less availability?"
+    },
+    "options": [
+      {
+        "pt": "Combinar horários",
+        "en": "Agree on times"
+      },
+      {
+        "pt": "Evitar cobranças constantes",
+        "en": "Avoid constant demands"
+      },
+      {
+        "pt": "Aceitar imprevistos",
+        "en": "Accept unexpected events"
+      },
+      {
+        "pt": "Valorizar o tempo disponível",
+        "en": "Value the available time"
+      }
+    ]
+  },
+  {
+    "theme": "Valores",
+    "question": {
+      "pt": "O que te inspira a acreditar que uma relação pode durar muitos anos?",
+      "en": "What inspires you to believe a relationship can last many years?"
+    },
+    "options": [
+      {
+        "pt": "Capacidade de crescer juntos",
+        "en": "Ability to grow together"
+      },
+      {
+        "pt": "Escolhas conscientes de ambos",
+        "en": "Conscious choices by both"
+      },
+      {
+        "pt": "Respeito nas dificuldades",
+        "en": "Respect during difficulties"
+      },
+      {
+        "pt": "Alegria na convivência",
+        "en": "Joy in everyday life"
+      }
+    ]
   }
 ]
