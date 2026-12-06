@@ -60,11 +60,13 @@ def save_limited_request(form):
     phone = normalize_phone(item.telefone)
     if not phone:
         raise ValidationError("Informe um telefone válido, incluindo o indicativo se não for de Moçambique.")
-    document = document_key(form.cleaned_data["numero_bi"])
-    _lock_keys(["phone:" + phone, "bi:" + document])
-    _check_capacity(phone, document)
+    email = item.email.strip().lower()
+    _lock_keys(["phone:" + phone, "email:" + email])
+    _check_capacity(phone, None, exclude_pk=item.pk)
+    from .models import PedidoEntrada
+    if PedidoEntrada.objects.filter(email__iexact=email).exclude(pk=item.pk).exists():
+        raise ValidationError("Já existe um pedido associado a este email.")
     item.telefone_normalizado = phone
-    item.documento_chave = document
     item.save()
     return item
 
