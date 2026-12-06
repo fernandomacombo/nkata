@@ -23,11 +23,11 @@ class AccountLimitsTests(TestCase):
                 save_limited_request(request_form("other@example.test", phone, "110100000002B"))
         self.assertEqual(PedidoEntrada.objects.count(), 1)
 
-    def test_bi_cannot_be_reused_with_another_email_and_phone(self):
+    def test_new_registration_ignores_legacy_bi_input(self):
         save_limited_request(request_form("first@example.test", "840000001", "110100000001A"))
-        with self.assertRaisesMessage(ValidationError, "BI"):
-            save_limited_request(request_form("other@example.test", "850000001", "1101 0000-0001.a"))
-        self.assertEqual(PedidoEntrada.objects.count(), 1)
+        other = save_limited_request(request_form("other@example.test", "850000001", "1101 0000-0001.a"))
+        self.assertFalse(other.documento_confirmado)
+        self.assertEqual(PedidoEntrada.objects.count(), 2)
 
     def test_reviewer_cannot_approve_second_account_under_false_bi_declaration(self):
         first = save_limited_request(request_form("first@example.test", "840000001", "110100000001A"))
@@ -38,12 +38,12 @@ class AccountLimitsTests(TestCase):
         other.refresh_from_db()
         self.assertFalse(other.documento_confirmado)
 
-    def test_rejected_request_does_not_allow_identity_reuse(self):
+    def test_rejected_request_does_not_allow_phone_reuse(self):
         first = save_limited_request(request_form("first@example.test", "840000001", "110100000001A"))
         first.status = "RECUSADO"
         first.save(update_fields=["status"])
-        with self.assertRaisesMessage(ValidationError, "BI"):
-            save_limited_request(request_form("other@example.test", "850000001", "110100000001A"))
+        with self.assertRaisesMessage(ValidationError, "telefone"):
+            save_limited_request(request_form("other@example.test", "840000001", ""))
 
     def test_confirmation_preserves_slot_and_stores_no_raw_bi(self):
         item = save_limited_request(request_form("one@example.test", "840000001", "110100000001A"))
@@ -54,10 +54,11 @@ class AccountLimitsTests(TestCase):
         self.assertEqual(item.documento_chave, document_key("110100000001A"))
         self.assertNotIn("110100000001A", item.documento_chave)
 
-    def test_new_access_form_requires_bi_number(self):
+    def test_new_access_form_does_not_require_bi_number(self):
         form = PedidoEntradaForm(data={})
         self.assertFalse(form.is_valid())
-        self.assertIn("numero_bi", form.errors)
+        self.assertNotIn("numero_bi", form.fields)
+        self.assertNotIn("numero_bi", form.errors)
 
     def test_email_is_case_insensitive_and_remains_unique(self):
         save_limited_request(request_form("member@example.test", "840000001", "110100000001A"))
@@ -77,7 +78,8 @@ class AccountLimitsTests(TestCase):
                 document_key(invalid)
 
     def test_existing_account_can_confirm_its_own_bi_with_a_legacy_phone_conflict(self):
-        save_limited_request(request_form("other@example.test", "840000001", "110100000001A"))
+        previous = save_limited_request(request_form("other@example.test", "840000001", "110100000001A"))
+        confirm_document(previous, "110100000001A")
         member = request_form("member@example.test", "840000001", "110100000002B").save()
         member.save()
         user = User.objects.create_user("existing-member", password="local-test-password")
