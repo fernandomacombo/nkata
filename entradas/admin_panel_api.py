@@ -998,27 +998,17 @@ def _action_access(request, object_id, action):
             else "PRECISA_CORRIGIR"
         )
         if verification:
-            for field_name in verification.CAPTURE_FIELDS:
-                field = getattr(verification, field_name)
-                if field:
-                    field.delete(save=False)
-            verification.status = "REPETIR"
-            verification.risco = "INDEFINIDO"
-            verification.pontuacao_risco = 0
-            verification.etapa_atual = "selfie_ao_vivo"
-            verification.verificacoes_imagem = {}
-            verification.sinais_risco = {}
-            verification.documento_sha256 = ""
-            verification.selfie_sha256 = ""
-            verification.provedor_biometrico = "qualidade_local"
-            verification.correspondencia_facial = None
-            verification.vivacidade_confirmada = False
+            # Retain the previous private evidence and invalidate its public token.
+            verification.status = "REJEITADA"
+            verification.token = uuid.uuid4()
             verification.decisao_origem = "HUMANA"
             verification.nota_interna = note
             verification.analisado_por = request.user
             verification.analisado_em = timezone.now()
-            verification.expira_em = nkata_id_expires_at()
-            verification.save()
+            verification.save(update_fields=[
+                "status", "token", "decisao_origem", "nota_interna",
+                "analisado_por", "analisado_em", "atualizado_em",
+            ])
     elif action == "reject":
         profile = getattr(item, "perfil", None)
         if profile and profile.usuario and profile.usuario.has_usable_password():
