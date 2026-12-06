@@ -539,10 +539,7 @@ function AccessReviewDialog({ selection, detail, loading, error, onClose, onRetr
   const item = detail || selection.item;
   const identity = detail?.identity;
   const entryPending = detail?.verify_after_entry && ["PENDENTE", "EM_ANALISE", "PRECISA_CORRIGIR"].includes(detail.status);
-  const identityPending = detail?.status === "APROVADO" && (
-    identity?.status === "REVISAO"
-    || (detail?.verify_after_entry && !detail.document_confirmed && identity?.status === "APROVADA")
-  );
+  const identityPending = detail?.status === "APROVADO" && identity?.status === "REVISAO";
   const canDecide = detail && selection.stage !== "id_capture" && (
     !["APROVADO", "RECUSADO", "BLOQUEADO"].includes(detail.status) || (selection.section === "identity" && (identityPending || (identity?.mode === "LEGACY" && identity.status === "REJEITADA")))
   );
@@ -560,12 +557,12 @@ function AccessReviewDialog({ selection, detail, loading, error, onClose, onRetr
     section: "access",
     item,
     action: entryPending ? "approve_entry" : "approve",
-    label: entryPending ? "Aprovar entrada" : (identityPending || detail?.has_password) ? "Confirmar identidade" : "Aprovar identidade e pedido",
+    label: entryPending ? "Aprovar entrada" : (identityPending || detail?.has_password) ? "Aprovar perfil" : "Aprovar perfil",
     description: entryPending
       ? `Aceitar a entrada de ${item.name} e libertar o questionário. O chat ficará bloqueado até à verificação.`
       : (identityPending || detail?.has_password)
-        ? `Confirmar o BI de ${item.name} e permitir o acesso ao chat.`
-        : `Confirmar que os documentos e as fotografias de ${item.name} correspondem e libertar o questionário.`,
+        ? `Confirmar a correspondência visual da selfie de ${item.name} com as fotografias do perfil.`
+        : `Confirmar a correspondência visual da selfie com as fotografias de ${item.name}.`,
     icon: UserCheck,
   };
   const correction = {
@@ -582,7 +579,7 @@ function AccessReviewDialog({ selection, detail, loading, error, onClose, onRetr
     section: "access",
     item,
     action: reviewIdentityOnly ? "reject_identity" : "reject",
-    label: reviewIdentityOnly ? "Rejeitar identidade" : "Recusar pedido",
+    label: reviewIdentityOnly ? "Rejeitar verificação" : "Recusar pedido",
     description: reviewIdentityOnly ? "Solicitar uma nova verificação. A conta e o perfil mantêm o seu estado. O chat e as chamadas ficam bloqueados até à aprovação." : `Encerrar o pedido de ${item.name}. Esta decisão deve ter um motivo interno.`,
     acceptsNote: true,
     noteRequired: true,
@@ -595,7 +592,7 @@ function AccessReviewDialog({ selection, detail, loading, error, onClose, onRetr
       <section className="nk-admin-review" role="dialog" aria-modal="true" aria-labelledby="admin-review-title">
         <header>
           <div>
-            <small>{selection.stage === "id_capture" ? "Progresso da verificação" : selection.section === "identity" ? "Revisão de identidade" : "Revisão do pedido"}</small>
+            <small>{selection.stage === "id_capture" ? "Progresso da verificação" : selection.section === "identity" ? "Revisão de perfil" : "Revisão do pedido"}</small>
             <h2 id="admin-review-title">{item.name}</h2>
             <span>{item.email} · recebido {formatDate(item.created_at)}</span>
           </div>
@@ -614,18 +611,18 @@ function AccessReviewDialog({ selection, detail, loading, error, onClose, onRetr
             <div className="nk-admin-review__evidence">
               <EvidenceGroup title="Fotografias do perfil" items={detail.profile_media} onPreview={setPreview} />
               {detail.identity_media.length > 0 && (
-                <EvidenceGroup title="Capturas de identidade" items={detail.identity_media} onPreview={setPreview} />
+                <EvidenceGroup title="Selfie de verificação" items={detail.identity_media} onPreview={setPreview} />
               )}
             </div>
 
             <aside className="nk-admin-review__summary">
               <section>
                 <header><h3>Verificação</h3><StatusBadge status={identity.status} label={identity.status === "REVISAO" && identity.captures_complete ? "Capturas concluídas · decisão administrativa pendente" : identity.status_label} /></header>
-                {identity.status === "REVISAO" && identity.captures_complete && <p className="nk-admin-review__decision-notice">As capturas estão concluídas. Confirme cuidadosamente o BI, a selfie e a correspondência dos dados e utilize «Confirmar identidade» para concluir a revisão. A qualidade automática não equivale à aprovação humana.</p>}
+                {identity.status === "REVISAO" && identity.captures_complete && <p className="nk-admin-review__decision-notice">Compare cuidadosamente a selfie com as fotografias do perfil antes de aprovar. A qualidade da imagem não equivale à aprovação humana.</p>}
                 <ul className="nk-admin-review__checks">
                   <li className={identity.captures_complete ? "is-ok" : "is-alert"}>
                     {identity.captures_complete ? <CheckCircle2 size={17} /> : <CircleAlert size={17} />}
-                    <span><strong>Capturas obrigatórias</strong><small>{identity.mode === "PENDING" ? "Por iniciar" : identity.captures_complete ? "Completas" : "Incompletas"}</small></span>
+                    <span><strong>Selfie de verificação</strong><small>{identity.mode === "PENDING" ? "Por iniciar" : identity.captures_complete ? "Completas" : "Incompletas"}</small></span>
                   </li>
                   {identity.mode === "NKATA_ID" && (
                     <>
@@ -745,11 +742,8 @@ function EmptyState({ loading, error, onRetry }) {
 
 function ActionDialog({ pending, busy, error, onClose, onConfirm }) {
   const [note, setNote] = useState("");
-  const [documentNumber, setDocumentNumber] = useState("");
-  useEffect(() => { setNote(""); setDocumentNumber(""); }, [pending]);
+  useEffect(() => { setNote(""); }, [pending]);
   if (!pending) return null;
-  const needsDocument = pending.section === "access" && pending.action === "approve";
-  const validDocument = /^[0-9]{12}[A-Z]$/.test(documentNumber);
   return (
     <AdminDialogLayer onClose={onClose} confirmation>
       <section className="nk-admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-action-title">
@@ -763,13 +757,6 @@ function ActionDialog({ pending, busy, error, onClose, onConfirm }) {
           <small>Confirmar ação administrativa</small>
           <h2 id="admin-action-title">{pending.label}</h2>
           <p>{pending.description}</p>
-          {needsDocument && (
-            <label>
-              <span>Número do BI conferido no documento</span>
-              <input value={documentNumber} onChange={(event) => setDocumentNumber(event.target.value.toUpperCase().replace(/[\s.-]/g, ""))} maxLength={13} autoComplete="off" />
-              <small>Introduza os 12 algarismos e a letra final tal como aparecem no BI.</small>
-            </label>
-          )}
           {error && <p role="alert" className="nk-admin-action-error">{error}</p>}
           {pending.acceptsNote && (
             <label>
@@ -789,8 +776,8 @@ function ActionDialog({ pending, busy, error, onClose, onConfirm }) {
           <button
             type="button"
             className={`nk-admin-button ${pending.danger ? "is-danger" : "is-primary"}`}
-            onClick={() => onConfirm(note, documentNumber)}
-            disabled={busy || (pending.noteRequired && !note.trim()) || (needsDocument && !validDocument)}
+            onClick={() => onConfirm(note)}
+            disabled={busy || (pending.noteRequired && !note.trim())}
           >
             {busy ? <Loader2 className="nk-spin" size={17} /> : <Check size={17} />}
             Confirmar
@@ -1228,7 +1215,7 @@ export default function AdminPanelPage({ session }) {
     }
   };
 
-  const confirmAction = async (note, documentNumber = "") => {
+  const confirmAction = async (note) => {
     if (!pendingAction) return;
     const { section, item, action } = pendingAction;
     const resourceMap = {
@@ -1246,7 +1233,6 @@ export default function AdminPanelPage({ session }) {
         action,
         id: item.id,
         note: note.trim(),
-        ...(section === "access" && action === "approve" ? { document_number: documentNumber } : {}),
         content_type: item.content_type,
         report_type: item.report_type,
       });
