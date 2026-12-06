@@ -19,7 +19,13 @@ def pedido_tem_identidade_verificada(pedido):
         return False
     if getattr(pedido, "verificacao_apos_entrada", False):
         verification = getattr(pedido, "verificacao_identidade", None)
-        return bool(pedido.documento_confirmado and verification and verification.status == "APROVADA")
+        return bool(
+            verification and verification.status == "APROVADA"
+            and (pedido.documento_confirmado or (
+                verification.decisao_origem == "HUMANA"
+                and bool(verification.selfie_ao_vivo)
+            ))
+        )
     if getattr(pedido, "documento_chave", "") and not pedido.documento_confirmado:
         return False
     verification = getattr(pedido, "verificacao_identidade", None)
