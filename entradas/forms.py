@@ -4,14 +4,6 @@ from .models import PedidoEntrada, QuestionarioEntrada, PerfilNKATA
 
 
 class PedidoEntradaForm(forms.ModelForm):
-    numero_bi = forms.CharField(max_length=40, label="Número do BI")
-
-    def clean_numero_bi(self):
-        from .account_limits import document_key
-        value = self.cleaned_data["numero_bi"]
-        document_key(value)
-        return value
-
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
         if PedidoEntrada.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
@@ -33,9 +25,6 @@ class PedidoEntradaForm(forms.ModelForm):
             "foto_extra_1",
             "foto_extra_2",
             "foto_extra_3",
-            "bi_frente",
-            "bi_verso",
-            "selfie_com_bi",
         ]
 
         widgets = {
@@ -71,24 +60,10 @@ class PedidoEntradaForm(forms.ModelForm):
             "foto_extra_3": forms.FileInput(attrs={
                 "accept": "image/*",
             }),
-            "bi_frente": forms.FileInput(attrs={
-                "accept": "image/*",
-            }),
-            "bi_verso": forms.FileInput(attrs={
-                "accept": "image/*",
-            }),
-            "selfie_com_bi": forms.FileInput(attrs={
-                "accept": "image/*",
-            }),
         }
 
     def __init__(self, *args, two_profile_photos=False, **kwargs):
         super().__init__(*args, **kwargs)
-
-        # O novo frontend entrega estes ficheiros através da sessão NKATA ID.
-        # Permanecem opcionais aqui para compatibilidade com pedidos antigos.
-        for field_name in ("bi_frente", "bi_verso", "selfie_com_bi"):
-            self.fields[field_name].required = False
 
         if two_profile_photos:
             self.fields["foto_extra_2"].required = False
