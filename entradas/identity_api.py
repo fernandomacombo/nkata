@@ -22,7 +22,7 @@ from rest_framework.decorators import (
 from rest_framework.response import Response
 
 from .access_api import _validar_imagem
-from .identity_models import VerificacaoIdentidadeNKATA, nkata_id_expires_at
+from .identity_models import VerificacaoIdentidadeNKATA, nkata_id_expires_at, pedido_tem_identidade_verificada
 from .models import PedidoEntrada
 from .user_roles import member_profile_for_user
 from .identity_verification_service import (
@@ -61,7 +61,7 @@ def identity_email_hash(email):
 
 
 def _expire_if_needed(session):
-    if session.status == "REVISAO" and session.pedido_id and session.pedido.verificacao_apos_entrada:
+    if session.status == "REVISAO" and session.pedido_id and session.capturas_completas:
         return False
     if session.expirada and session.status not in {"APROVADA", "REJEITADA", "EXPIRADA"}:
         session.status = "EXPIRADA"
@@ -70,7 +70,9 @@ def _expire_if_needed(session):
 
 
 def _needs_capture_restart(session):
-    return session.status in {"REVISAO", "APROVADA"} and not session.capturas_completas
+    return (session.status in {"REVISAO", "APROVADA"}
+            and not session.capturas_completas
+            and not (session.pedido_id and pedido_tem_identidade_verificada(session.pedido)))
 
 
 def serialize_identity_session(session):
@@ -230,13 +232,16 @@ def api_sessao_identidade_do_membro(request):
             "status": "EM_CAPTURA",
         },
     )
-    if _needs_capture_restart(session) or (
-        session.expirada and session.status in {"EM_CAPTURA", "REPETIR", "EXPIRADA"}
+    if not pedido_tem_identidade_verificada(pedido) and (
+        _needs_capture_restart(session) or (
+            session.expirada and session.status in {"INICIADA", "EM_CAPTURA", "REPETIR", "EXPIRADA"}
+        )
     ):
         session.token = uuid.uuid4()
         session.expira_em = nkata_id_expires_at()
         session.status = "EM_CAPTURA"
-        session.save(update_fields=["token", "expira_em", "status", "atualizado_em"])
+        session.etapa_atual = next_capture(session)
+        session.save(update_fields=["token", "expira_em", "status", "etapa_atual", "atualizado_em"])
     return Response(serialize_identity_session(session), status=201 if created else 200)
 
 
