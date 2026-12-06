@@ -5648,5 +5648,1251 @@
         "en": "Joy in everyday life"
       }
     ]
+  },
+  {
+    "theme": "Atracção",
+    "question": {
+      "pt": "Que detalhe costuma despertar primeiro a tua curiosidade por alguém?",
+      "en": "What detail usually sparks your curiosity about someone first?"
+    },
+    "options": [
+      {
+        "pt": "A maneira de falar",
+        "en": "Their way of speaking"
+      },
+      {
+        "pt": "O estilo pessoal",
+        "en": "Their personal style"
+      },
+      {
+        "pt": "A energia que transmite",
+        "en": "The energy they give off"
+      },
+      {
+        "pt": "A forma como trata os outros",
+        "en": "How they treat others"
+      }
+    ]
+  },
+  {
+    "theme": "Atracção",
+    "question": {
+      "pt": "Qual destas características te surpreende mais pela positiva?",
+      "en": "Which of these traits surprises you most in a positive way?"
+    },
+    "options": [
+      {
+        "pt": "Modéstia",
+        "en": "Modesty"
+      },
+      {
+        "pt": "Criatividade",
+        "en": "Creativity"
+      },
+      {
+        "pt": "Coragem para admitir erros",
+        "en": "Courage to admit mistakes"
+      },
+      {
+        "pt": "Curiosidade intelectual",
+        "en": "Intellectual curiosity"
+      }
+    ]
+  },
+  {
+    "theme": "Atracção",
+    "question": {
+      "pt": "O que te chama mais a atenção numa conversa em grupo?",
+      "en": "What catches your attention most in a group conversation?"
+    },
+    "options": [
+      {
+        "pt": "Quem inclui os mais calados",
+        "en": "Someone who includes quieter people"
+      },
+      {
+        "pt": "Quem conta boas histórias",
+        "en": "Someone who tells good stories"
+      },
+      {
+        "pt": "Quem faz perguntas interessantes",
+        "en": "Someone who asks interesting questions"
+      },
+      {
+        "pt": "Quem sabe discordar com respeito",
+        "en": "Someone who disagrees respectfully"
+      }
+    ]
+  },
+  {
+    "theme": "Atracção",
+    "question": {
+      "pt": "Qual destas formas de demonstrar confiança te parece mais atractiva?",
+      "en": "Which of these ways of showing confidence seems most attractive to you?"
+    },
+    "options": [
+      {
+        "pt": "Ser capaz de dizer não sei",
+        "en": "Being able to say I do not know"
+      },
+      {
+        "pt": "Falar com naturalidade",
+        "en": "Speaking naturally"
+      },
+      {
+        "pt": "Defender uma opinião com respeito",
+        "en": "Defending an opinion respectfully"
+      },
+      {
+        "pt": "Aceitar um elogio sem arrogância",
+        "en": "Accepting praise without arrogance"
+      }
+    ]
+  },
+  {
+    "theme": "Atracção",
+    "question": {
+      "pt": "O que te faria mudar uma primeira impressão negativa sobre alguém?",
+      "en": "What would make you change a negative first impression of someone?"
+    },
+    "options": [
+      {
+        "pt": "Conhecer melhor o contexto",
+        "en": "Understanding the context better"
+      },
+      {
+        "pt": "Descobrir uma qualidade inesperada",
+        "en": "Discovering an unexpected quality"
+      },
+      {
+        "pt": "Ter uma conversa mais profunda",
+        "en": "Having a deeper conversation"
+      },
+      {
+        "pt": "Observar atitudes diferentes",
+        "en": "Observing different behaviour"
+      }
+    ]
+  },
+  {
+    "theme": "Primeiras impressões",
+    "question": {
+      "pt": "Qual seria a tua primeira pergunta a alguém que adora viajar?",
+      "en": "What would be your first question to someone who loves travelling?"
+    },
+    "options": [
+      {
+        "pt": "Qual foi a tua maior aventura?",
+        "en": "What was your greatest adventure?"
+      },
+      {
+        "pt": "Que lugar queres visitar novamente?",
+        "en": "Where do you want to return?"
+      },
+      {
+        "pt": "O que aprendeste nas viagens?",
+        "en": "What have you learned from travelling?"
+      },
+      {
+        "pt": "Preferes viajar acompanhado?",
+        "en": "Do you prefer travelling with company?"
+      }
+    ]
+  },
+  {
+    "theme": "Primeiras impressões",
+    "question": {
+      "pt": "O que te deixa mais à vontade quando conheces alguém presencialmente?",
+      "en": "What makes you feel most comfortable when meeting someone in person?"
+    },
+    "options": [
+      {
+        "pt": "Um lugar público e tranquilo",
+        "en": "A quiet public place"
+      },
+      {
+        "pt": "Uma conversa sem pressa",
+        "en": "An unhurried conversation"
+      },
+      {
+        "pt": "Uma actividade em comum",
+        "en": "A shared activity"
+      },
+      {
+        "pt": "Uma apresentação espontânea",
+        "en": "A natural introduction"
+      }
+    ]
+  },
+  {
+    "theme": "Primeiras impressões",
+    "question": {
+      "pt": "Que assunto preferes evitar no primeiro encontro?",
+      "en": "Which subject would you rather avoid on a first date?"
+    },
+    "options": [
+      {
+        "pt": "Discussões sobre antigos parceiros",
+        "en": "Arguments about former partners"
+      },
+      {
+        "pt": "Perguntas demasiado pessoais",
+        "en": "Overly personal questions"
+      },
+      {
+        "pt": "Comparações financeiras",
+        "en": "Financial comparisons"
+      },
+      {
+        "pt": "Não tenho assuntos específicos",
+        "en": "I have no specific topics"
+      }
+    ]
+  },
+  {
+    "theme": "Primeiras impressões",
+    "question": {
+      "pt": "Se a conversa ficar momentaneamente em silêncio, o que farias?",
+      "en": "If a conversation briefly fell silent, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Faria uma nova pergunta",
+        "en": "Ask a new question"
+      },
+      {
+        "pt": "Comentaria algo à nossa volta",
+        "en": "Comment on our surroundings"
+      },
+      {
+        "pt": "Deixaria o silêncio acontecer",
+        "en": "Allow the silence"
+      },
+      {
+        "pt": "Sugeriria uma actividade",
+        "en": "Suggest an activity"
+      }
+    ]
+  },
+  {
+    "theme": "Primeiras impressões",
+    "question": {
+      "pt": "Quanto valor atribuis à pontualidade no primeiro encontro?",
+      "en": "How much do you value punctuality on a first date?"
+    },
+    "options": [
+      {
+        "pt": "É muito importante",
+        "en": "It is very important"
+      },
+      {
+        "pt": "Importa mais receber um aviso",
+        "en": "Receiving notice matters more"
+      },
+      {
+        "pt": "Sou flexível com pequenos atrasos",
+        "en": "I am flexible with minor delays"
+      }
+    ]
+  },
+  {
+    "theme": "Conquista",
+    "question": {
+      "pt": "Qual seria uma forma criativa de convidar alguém para sair?",
+      "en": "What would be a creative way to ask someone out?"
+    },
+    "options": [
+      {
+        "pt": "Propor uma experiência nova",
+        "en": "Suggest a new experience"
+      },
+      {
+        "pt": "Enviar um convite personalizado",
+        "en": "Send a personalised invitation"
+      },
+      {
+        "pt": "Criar duas opções de programa",
+        "en": "Offer two possible plans"
+      },
+      {
+        "pt": "Fazer um convite simples e directo",
+        "en": "Make a simple direct invitation"
+      }
+    ]
+  },
+  {
+    "theme": "Conquista",
+    "question": {
+      "pt": "Que sinal te faria perceber que alguém está genuinamente interessado em conhecer-te?",
+      "en": "What would show you that someone is genuinely interested in getting to know you?"
+    },
+    "options": [
+      {
+        "pt": "Recorda o que partilhei",
+        "en": "They remember what I shared"
+      },
+      {
+        "pt": "Respeita as minhas respostas",
+        "en": "They respect my answers"
+      },
+      {
+        "pt": "Tem iniciativa sem pressionar",
+        "en": "They take initiative without pressure"
+      },
+      {
+        "pt": "Dedica tempo à conversa",
+        "en": "They make time to talk"
+      }
+    ]
+  },
+  {
+    "theme": "Conquista",
+    "question": {
+      "pt": "Preferes elogios espontâneos ou mensagens cuidadosamente escritas?",
+      "en": "Do you prefer spontaneous compliments or carefully written messages?"
+    },
+    "options": [
+      {
+        "pt": "Espontâneos",
+        "en": "Spontaneous"
+      },
+      {
+        "pt": "Cuidadosamente escritos",
+        "en": "Carefully written"
+      },
+      {
+        "pt": "Ambos, se forem sinceros",
+        "en": "Both, if sincere"
+      }
+    ]
+  },
+  {
+    "theme": "Conquista",
+    "question": {
+      "pt": "Como demonstrarias interesse por alguém que tem uma agenda ocupada?",
+      "en": "How would you show interest in someone with a busy schedule?"
+    },
+    "options": [
+      {
+        "pt": "Perguntaria quando está disponível",
+        "en": "Ask when they are available"
+      },
+      {
+        "pt": "Proporia um programa curto",
+        "en": "Suggest a short activity"
+      },
+      {
+        "pt": "Manteria contacto sem pressão",
+        "en": "Stay in touch without pressure"
+      },
+      {
+        "pt": "Esperaria pela iniciativa da pessoa",
+        "en": "Wait for them to take initiative"
+      }
+    ]
+  },
+  {
+    "theme": "Conquista",
+    "question": {
+      "pt": "Que tipo de mensagem preferes receber depois de um bom encontro?",
+      "en": "What kind of message do you prefer receiving after a good date?"
+    },
+    "options": [
+      {
+        "pt": "Gostei muito de estar contigo",
+        "en": "I really enjoyed being with you"
+      },
+      {
+        "pt": "Chegaste bem a casa?",
+        "en": "Did you get home safely?"
+      },
+      {
+        "pt": "Gostaria de voltar a ver-te",
+        "en": "I would like to see you again"
+      },
+      {
+        "pt": "Uma referência a algo engraçado do encontro",
+        "en": "A reference to something funny from the date"
+      }
+    ]
+  },
+  {
+    "theme": "Curiosidades",
+    "question": {
+      "pt": "Qual destas coisas gostarias que alguém descobrisse sobre ti?",
+      "en": "Which of these things would you like someone to discover about you?"
+    },
+    "options": [
+      {
+        "pt": "Um talento escondido",
+        "en": "A hidden talent"
+      },
+      {
+        "pt": "Uma história engraçada",
+        "en": "A funny story"
+      },
+      {
+        "pt": "Um sonho antigo",
+        "en": "An old dream"
+      },
+      {
+        "pt": "Uma paixão pouco conhecida",
+        "en": "A lesser-known passion"
+      }
+    ]
+  },
+  {
+    "theme": "Curiosidades",
+    "question": {
+      "pt": "Se pudesses fazer uma pergunta ao teu eu de daqui a dez anos, qual seria?",
+      "en": "If you could ask your future self one question ten years from now, what would it be?"
+    },
+    "options": [
+      {
+        "pt": "És feliz?",
+        "en": "Are you happy?"
+      },
+      {
+        "pt": "Realizaste os teus sonhos?",
+        "en": "Did you achieve your dreams?"
+      },
+      {
+        "pt": "O que aprendeste sobre o amor?",
+        "en": "What did you learn about love?"
+      },
+      {
+        "pt": "Que decisão mudarias?",
+        "en": "Which decision would you change?"
+      }
+    ]
+  },
+  {
+    "theme": "Curiosidades",
+    "question": {
+      "pt": "Qual destas experiências nunca tiveste mas gostarias de experimentar?",
+      "en": "Which of these experiences would you like to try for the first time?"
+    },
+    "options": [
+      {
+        "pt": "Aprender a navegar",
+        "en": "Learn to sail"
+      },
+      {
+        "pt": "Participar numa peça de teatro",
+        "en": "Act in a play"
+      },
+      {
+        "pt": "Fazer uma viagem de comboio longa",
+        "en": "Take a long train journey"
+      },
+      {
+        "pt": "Participar numa exposição artística",
+        "en": "Take part in an art exhibition"
+      }
+    ]
+  },
+  {
+    "theme": "Curiosidades",
+    "question": {
+      "pt": "Que tipo de história gostas mais de ouvir de uma pessoa que acabaste de conhecer?",
+      "en": "Which kind of story do you most enjoy hearing from someone you just met?"
+    },
+    "options": [
+      {
+        "pt": "Uma aventura inesperada",
+        "en": "An unexpected adventure"
+      },
+      {
+        "pt": "Uma superação pessoal",
+        "en": "A personal triumph"
+      },
+      {
+        "pt": "Uma memória engraçada",
+        "en": "A funny memory"
+      },
+      {
+        "pt": "Uma descoberta cultural",
+        "en": "A cultural discovery"
+      }
+    ]
+  },
+  {
+    "theme": "Curiosidades",
+    "question": {
+      "pt": "Se pudesses visitar uma época histórica por um dia, o que procurarias conhecer?",
+      "en": "If you could visit a historical era for a day, what would you want to discover?"
+    },
+    "options": [
+      {
+        "pt": "A vida quotidiana",
+        "en": "Everyday life"
+      },
+      {
+        "pt": "A música e a arte",
+        "en": "Music and art"
+      },
+      {
+        "pt": "As invenções",
+        "en": "Inventions"
+      },
+      {
+        "pt": "A forma como as pessoas se relacionavam",
+        "en": "How people related to each other"
+      }
+    ]
+  },
+  {
+    "theme": "Decisões inesperadas",
+    "question": {
+      "pt": "Se chegasses a um encontro e descobrisses que a pessoa escolheu um lugar de que não gostas, o que farias?",
+      "en": "If you arrived at a date and discovered your companion chose a place you dislike, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Explicaria e sugeriria outro",
+        "en": "Explain and suggest another place"
+      },
+      {
+        "pt": "Experimentaria se me sentisse confortável",
+        "en": "Give it a try if comfortable"
+      },
+      {
+        "pt": "Proporia ficar pouco tempo",
+        "en": "Suggest staying briefly"
+      },
+      {
+        "pt": "Deixaria para outro dia",
+        "en": "Postpone until another day"
+      }
+    ]
+  },
+  {
+    "theme": "Decisões inesperadas",
+    "question": {
+      "pt": "Se uma conversa online fosse excelente mas o encontro presencial não tivesse química, como agirias?",
+      "en": "If an online conversation were excellent but there was no chemistry in person, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Seria sincero com gentileza",
+        "en": "Be honest with kindness"
+      },
+      {
+        "pt": "Daria tempo para conhecer melhor",
+        "en": "Allow more time to get acquainted"
+      },
+      {
+        "pt": "Sugeriria amizade se fosse mútuo",
+        "en": "Suggest friendship if mutual"
+      },
+      {
+        "pt": "Terminaria o encontro com respeito",
+        "en": "End the date respectfully"
+      }
+    ]
+  },
+  {
+    "theme": "Decisões inesperadas",
+    "question": {
+      "pt": "Se alguém te convidasse para uma actividade em que não tens experiência, como reagirias?",
+      "en": "If someone invited you to an activity you have no experience in, how would you react?"
+    },
+    "options": [
+      {
+        "pt": "Aceitaria com curiosidade",
+        "en": "Accept with curiosity"
+      },
+      {
+        "pt": "Pediria uma explicação primeiro",
+        "en": "Ask for an explanation first"
+      },
+      {
+        "pt": "Sugeriria experimentar juntos",
+        "en": "Suggest learning together"
+      },
+      {
+        "pt": "Proporia uma alternativa",
+        "en": "Suggest an alternative"
+      }
+    ]
+  },
+  {
+    "theme": "Decisões inesperadas",
+    "question": {
+      "pt": "Se um desconhecido te elogiasse respeitosamente num café, o que farias?",
+      "en": "If a stranger respectfully complimented you at a cafe, what would you do?"
+    },
+    "options": [
+      {
+        "pt": "Agradeceria e continuaria o meu dia",
+        "en": "Thank them and continue my day"
+      },
+      {
+        "pt": "Iniciaria uma conversa se quisesse",
+        "en": "Start a conversation if interested"
+      },
+      {
+        "pt": "Sorriria e agradeceria",
+        "en": "Smile and say thanks"
+      },
+      {
+        "pt": "Dependeria de como me sentisse",
+        "en": "Depend on how I felt"
+      }
+    ]
+  },
+  {
+    "theme": "Decisões inesperadas",
+    "question": {
+      "pt": "Se os teus planos para o fim de semana fossem cancelados à última hora, o que escolherias?",
+      "en": "If your weekend plans were cancelled at the last minute, what would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Descansar em casa",
+        "en": "Rest at home"
+      },
+      {
+        "pt": "Convidar um amigo para sair",
+        "en": "Invite a friend out"
+      },
+      {
+        "pt": "Explorar um lugar sozinho",
+        "en": "Explore somewhere alone"
+      },
+      {
+        "pt": "Começar um projecto pessoal",
+        "en": "Start a personal project"
+      }
+    ]
+  },
+  {
+    "theme": "Debate",
+    "question": {
+      "pt": "É mais importante partilhar valores ou ter objectivos semelhantes?",
+      "en": "Is sharing values or having similar goals more important?"
+    },
+    "options": [
+      {
+        "pt": "Partilhar valores",
+        "en": "Sharing values"
+      },
+      {
+        "pt": "Ter objectivos semelhantes",
+        "en": "Having similar goals"
+      },
+      {
+        "pt": "Equilibrar os dois",
+        "en": "Balancing both"
+      },
+      {
+        "pt": "Depende da fase de vida",
+        "en": "Depends on the stage of life"
+      }
+    ]
+  },
+  {
+    "theme": "Debate",
+    "question": {
+      "pt": "Achas que duas pessoas podem ter uma boa relação sem gostar das mesmas actividades?",
+      "en": "Do you think two people can have a good relationship without enjoying the same activities?"
+    },
+    "options": [
+      {
+        "pt": "Sim, podem respeitar os interesses individuais",
+        "en": "Yes, they can respect individual interests"
+      },
+      {
+        "pt": "Sim, se descobrirem actividades em comum",
+        "en": "Yes, if they discover shared activities"
+      },
+      {
+        "pt": "Prefiro ter vários interesses em comum",
+        "en": "I prefer having several shared interests"
+      }
+    ]
+  },
+  {
+    "theme": "Debate",
+    "question": {
+      "pt": "O que pesa mais na decisão de dar uma segunda oportunidade a alguém?",
+      "en": "What matters most when deciding whether to give someone a second chance?"
+    },
+    "options": [
+      {
+        "pt": "A gravidade do que aconteceu",
+        "en": "The seriousness of what happened"
+      },
+      {
+        "pt": "A responsabilidade assumida",
+        "en": "The responsibility taken"
+      },
+      {
+        "pt": "As mudanças ao longo do tempo",
+        "en": "Changes over time"
+      },
+      {
+        "pt": "Os meus limites pessoais",
+        "en": "My personal boundaries"
+      }
+    ]
+  },
+  {
+    "theme": "Debate",
+    "question": {
+      "pt": "Consideras importante que um casal tenha amigos em comum?",
+      "en": "Do you think it is important for a couple to have mutual friends?"
+    },
+    "options": [
+      {
+        "pt": "Sim, enriquece o convívio",
+        "en": "Yes, it enriches social life"
+      },
+      {
+        "pt": "É bom, mas não obrigatório",
+        "en": "It is nice but not essential"
+      },
+      {
+        "pt": "Prefiro manter círculos independentes",
+        "en": "I prefer keeping independent circles"
+      }
+    ]
+  },
+  {
+    "theme": "Debate",
+    "question": {
+      "pt": "É melhor dizer uma verdade difícil imediatamente ou escolher um momento adequado?",
+      "en": "Is it better to tell a difficult truth immediately or choose an appropriate moment?"
+    },
+    "options": [
+      {
+        "pt": "Dizer imediatamente",
+        "en": "Say it immediately"
+      },
+      {
+        "pt": "Escolher um momento adequado",
+        "en": "Choose an appropriate moment"
+      },
+      {
+        "pt": "Depende da urgência",
+        "en": "Depends on urgency"
+      }
+    ]
+  },
+  {
+    "theme": "Autoconhecimento",
+    "question": {
+      "pt": "Qual destes elogios te deixaria mais orgulhoso?",
+      "en": "Which of these compliments would make you feel most proud?"
+    },
+    "options": [
+      {
+        "pt": "És uma pessoa de confiança",
+        "en": "You are trustworthy"
+      },
+      {
+        "pt": "Tens uma excelente criatividade",
+        "en": "You are wonderfully creative"
+      },
+      {
+        "pt": "Sabes apoiar os outros",
+        "en": "You know how to support others"
+      },
+      {
+        "pt": "Tens coragem para aprender",
+        "en": "You have the courage to learn"
+      }
+    ]
+  },
+  {
+    "theme": "Autoconhecimento",
+    "question": {
+      "pt": "O que mais gostarias de compreender sobre ti próprio?",
+      "en": "What would you most like to understand about yourself?"
+    },
+    "options": [
+      {
+        "pt": "As minhas reacções emocionais",
+        "en": "My emotional reactions"
+      },
+      {
+        "pt": "O que me motiva",
+        "en": "What motivates me"
+      },
+      {
+        "pt": "Os meus limites",
+        "en": "My boundaries"
+      },
+      {
+        "pt": "As minhas prioridades",
+        "en": "My priorities"
+      }
+    ]
+  },
+  {
+    "theme": "Autoconhecimento",
+    "question": {
+      "pt": "Quando tens de fazer uma escolha difícil, em que te apoias mais?",
+      "en": "When making a difficult choice, what do you rely on most?"
+    },
+    "options": [
+      {
+        "pt": "Nos meus valores",
+        "en": "My values"
+      },
+      {
+        "pt": "Em informações concretas",
+        "en": "Concrete information"
+      },
+      {
+        "pt": "Na experiência anterior",
+        "en": "Past experience"
+      },
+      {
+        "pt": "Em conselhos de pessoas de confiança",
+        "en": "Advice from trusted people"
+      }
+    ]
+  },
+  {
+    "theme": "Autoconhecimento",
+    "question": {
+      "pt": "Qual destas coisas te faz sentir mais autêntico?",
+      "en": "Which of these things makes you feel most authentic?"
+    },
+    "options": [
+      {
+        "pt": "Expressar as minhas ideias",
+        "en": "Expressing my ideas"
+      },
+      {
+        "pt": "Vestir-me à minha maneira",
+        "en": "Dressing my own way"
+      },
+      {
+        "pt": "Escolher os meus projectos",
+        "en": "Choosing my own projects"
+      },
+      {
+        "pt": "Conviver com quem me aceita",
+        "en": "Being with people who accept me"
+      }
+    ]
+  },
+  {
+    "theme": "Autoconhecimento",
+    "question": {
+      "pt": "Que aspecto da tua vida gostarias de dedicar mais tempo a cultivar?",
+      "en": "Which aspect of your life would you like to spend more time nurturing?"
+    },
+    "options": [
+      {
+        "pt": "Saúde e bem-estar",
+        "en": "Health and wellbeing"
+      },
+      {
+        "pt": "Amizades",
+        "en": "Friendships"
+      },
+      {
+        "pt": "Criatividade",
+        "en": "Creativity"
+      },
+      {
+        "pt": "Conhecimento",
+        "en": "Knowledge"
+      },
+      {
+        "pt": "Descanso",
+        "en": "Rest"
+      }
+    ]
+  },
+  {
+    "theme": "Aventura",
+    "question": {
+      "pt": "Se organizasses uma viagem surpresa para alguém especial, que elemento escolherias primeiro?",
+      "en": "If you organised a surprise trip for someone special, which element would you choose first?"
+    },
+    "options": [
+      {
+        "pt": "O destino",
+        "en": "The destination"
+      },
+      {
+        "pt": "Uma actividade memorável",
+        "en": "A memorable activity"
+      },
+      {
+        "pt": "Um alojamento acolhedor",
+        "en": "Cosy accommodation"
+      },
+      {
+        "pt": "Uma refeição especial",
+        "en": "A special meal"
+      }
+    ]
+  },
+  {
+    "theme": "Aventura",
+    "question": {
+      "pt": "Qual seria a tua primeira escolha para uma actividade de férias em grupo?",
+      "en": "What would be your first choice for a group holiday activity?"
+    },
+    "options": [
+      {
+        "pt": "Passeio pela natureza",
+        "en": "Nature walk"
+      },
+      {
+        "pt": "Visita guiada",
+        "en": "Guided tour"
+      },
+      {
+        "pt": "Desporto recreativo",
+        "en": "Recreational sport"
+      },
+      {
+        "pt": "Oficina criativa",
+        "en": "Creative workshop"
+      }
+    ]
+  },
+  {
+    "theme": "Aventura",
+    "question": {
+      "pt": "Se tivesses de planear um encontro com um orçamento limitado, o que escolherias?",
+      "en": "If you had to plan a date on a limited budget, what would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Um passeio com lanche caseiro",
+        "en": "A walk with homemade snacks"
+      },
+      {
+        "pt": "Uma exposição gratuita",
+        "en": "A free exhibition"
+      },
+      {
+        "pt": "Um jogo de perguntas num jardim",
+        "en": "A question game in a garden"
+      },
+      {
+        "pt": "Cozinhar algo juntos",
+        "en": "Cook something together"
+      }
+    ]
+  },
+  {
+    "theme": "Aventura",
+    "question": {
+      "pt": "Qual destas experiências escolherias para sair da zona de conforto?",
+      "en": "Which of these experiences would you choose to step outside your comfort zone?"
+    },
+    "options": [
+      {
+        "pt": "Falar em público",
+        "en": "Speak in public"
+      },
+      {
+        "pt": "Aprender uma dança nova",
+        "en": "Learn a new dance"
+      },
+      {
+        "pt": "Participar numa caminhada em grupo",
+        "en": "Join a group hike"
+      },
+      {
+        "pt": "Mostrar uma criação minha",
+        "en": "Show something I created"
+      }
+    ]
+  },
+  {
+    "theme": "Aventura",
+    "question": {
+      "pt": "Que tipo de recordação gostarias de criar com alguém durante as férias?",
+      "en": "What kind of memory would you like to create with someone during a holiday?"
+    },
+    "options": [
+      {
+        "pt": "Uma tradição nova",
+        "en": "A new tradition"
+      },
+      {
+        "pt": "Uma fotografia inesquecível",
+        "en": "An unforgettable photograph"
+      },
+      {
+        "pt": "Uma descoberta inesperada",
+        "en": "An unexpected discovery"
+      },
+      {
+        "pt": "Uma história engraçada",
+        "en": "A funny story"
+      }
+    ]
+  },
+  {
+    "theme": "Convivência",
+    "question": {
+      "pt": "Que momento de uma refeição em grupo mais aprecias?",
+      "en": "What part of a group meal do you enjoy most?"
+    },
+    "options": [
+      {
+        "pt": "Preparar a mesa",
+        "en": "Setting the table"
+      },
+      {
+        "pt": "Partilhar os pratos",
+        "en": "Sharing food"
+      },
+      {
+        "pt": "Ouvir histórias",
+        "en": "Listening to stories"
+      },
+      {
+        "pt": "Conversar depois da refeição",
+        "en": "Talking after the meal"
+      }
+    ]
+  },
+  {
+    "theme": "Convivência",
+    "question": {
+      "pt": "Quando visitas a casa de alguém pela primeira vez, como gostas de contribuir?",
+      "en": "When visiting someone's home for the first time, how do you like to contribute?"
+    },
+    "options": [
+      {
+        "pt": "Levar algo para partilhar",
+        "en": "Bring something to share"
+      },
+      {
+        "pt": "Oferecer ajuda",
+        "en": "Offer to help"
+      },
+      {
+        "pt": "Agradecer a hospitalidade",
+        "en": "Thank them for their hospitality"
+      },
+      {
+        "pt": "Perguntar o que é adequado levar",
+        "en": "Ask what is appropriate to bring"
+      }
+    ]
+  },
+  {
+    "theme": "Convivência",
+    "question": {
+      "pt": "Qual destes convívios preferes para conhecer novos amigos?",
+      "en": "Which gathering do you prefer for meeting new friends?"
+    },
+    "options": [
+      {
+        "pt": "Um almoço comunitário",
+        "en": "A community lunch"
+      },
+      {
+        "pt": "Um clube de leitura",
+        "en": "A book club"
+      },
+      {
+        "pt": "Um grupo desportivo",
+        "en": "A sports group"
+      },
+      {
+        "pt": "Uma oficina de arte",
+        "en": "An art workshop"
+      }
+    ]
+  },
+  {
+    "theme": "Convivência",
+    "question": {
+      "pt": "Que atitude torna uma pessoa uma boa anfitriã?",
+      "en": "What makes someone a good host?"
+    },
+    "options": [
+      {
+        "pt": "Fazer todos sentirem-se incluídos",
+        "en": "Making everyone feel included"
+      },
+      {
+        "pt": "Respeitar as preferências dos convidados",
+        "en": "Respecting guests' preferences"
+      },
+      {
+        "pt": "Criar um ambiente descontraído",
+        "en": "Creating a relaxed atmosphere"
+      },
+      {
+        "pt": "Estar atento às necessidades dos outros",
+        "en": "Being attentive to others' needs"
+      }
+    ]
+  },
+  {
+    "theme": "Convivência",
+    "question": {
+      "pt": "Se um amigo te convidasse para uma actividade de grupo onde não conheces ninguém, o que te ajudaria a aceitar?",
+      "en": "If a friend invited you to a group activity where you knew nobody, what would help you accept?"
+    },
+    "options": [
+      {
+        "pt": "Conhecer o programa",
+        "en": "Knowing the plan"
+      },
+      {
+        "pt": "Ter alguém de confiança por perto",
+        "en": "Having someone I trust nearby"
+      },
+      {
+        "pt": "Saber que posso sair quando quiser",
+        "en": "Knowing I can leave whenever I want"
+      },
+      {
+        "pt": "A actividade despertar a minha curiosidade",
+        "en": "Being curious about the activity"
+      }
+    ]
+  },
+  {
+    "theme": "Criatividade",
+    "question": {
+      "pt": "Se pudesses criar uma tradição anual com a tua cara-metade, qual seria?",
+      "en": "If you could create an annual tradition with your partner, what would it be?"
+    },
+    "options": [
+      {
+        "pt": "Escrever uma carta sobre o ano",
+        "en": "Write a letter about the year"
+      },
+      {
+        "pt": "Visitar um lugar novo",
+        "en": "Visit a new place"
+      },
+      {
+        "pt": "Fazer um álbum de recordações",
+        "en": "Make a memory album"
+      },
+      {
+        "pt": "Aprender algo novo juntos",
+        "en": "Learn something new together"
+      }
+    ]
+  },
+  {
+    "theme": "Criatividade",
+    "question": {
+      "pt": "Qual destas actividades criativas escolherias para partilhar num encontro?",
+      "en": "Which creative activity would you choose to share on a date?"
+    },
+    "options": [
+      {
+        "pt": "Pintar uma tela",
+        "en": "Paint a canvas"
+      },
+      {
+        "pt": "Criar uma receita",
+        "en": "Create a recipe"
+      },
+      {
+        "pt": "Escrever uma história",
+        "en": "Write a story"
+      },
+      {
+        "pt": "Fazer um pequeno vídeo",
+        "en": "Make a short video"
+      },
+      {
+        "pt": "Criar uma playlist",
+        "en": "Create a playlist"
+      }
+    ]
+  },
+  {
+    "theme": "Criatividade",
+    "question": {
+      "pt": "Se tivesses de descrever a tua personalidade através de uma cor, qual escolherias?",
+      "en": "If you had to describe your personality through a colour, which would you choose?"
+    },
+    "options": [
+      {
+        "pt": "Azul",
+        "en": "Blue"
+      },
+      {
+        "pt": "Verde",
+        "en": "Green"
+      },
+      {
+        "pt": "Vermelho",
+        "en": "Red"
+      },
+      {
+        "pt": "Amarelo",
+        "en": "Yellow"
+      },
+      {
+        "pt": "Roxo",
+        "en": "Purple"
+      },
+      {
+        "pt": "Outra cor",
+        "en": "Another colour"
+      }
+    ]
+  },
+  {
+    "theme": "Criatividade",
+    "question": {
+      "pt": "Que objecto escolherias para representar uma relação que está a começar?",
+      "en": "Which object would you choose to represent a relationship that is beginning?"
+    },
+    "options": [
+      {
+        "pt": "Uma semente",
+        "en": "A seed"
+      },
+      {
+        "pt": "Um mapa",
+        "en": "A map"
+      },
+      {
+        "pt": "Um livro em branco",
+        "en": "A blank book"
+      },
+      {
+        "pt": "Uma ponte",
+        "en": "A bridge"
+      }
+    ]
+  },
+  {
+    "theme": "Criatividade",
+    "question": {
+      "pt": "Se pudesses criar um pequeno desafio para dois desconhecidos se conhecerem melhor, qual seria?",
+      "en": "If you could create a little challenge to help two strangers get to know each other, what would it be?"
+    },
+    "options": [
+      {
+        "pt": "Trocar três perguntas interessantes",
+        "en": "Exchange three interesting questions"
+      },
+      {
+        "pt": "Escolher uma actividade em conjunto",
+        "en": "Choose an activity together"
+      },
+      {
+        "pt": "Partilhar uma história de vida",
+        "en": "Share a life story"
+      },
+      {
+        "pt": "Descobrir três interesses em comum",
+        "en": "Discover three shared interests"
+      }
+    ]
   }
 ]
