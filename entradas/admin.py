@@ -753,3 +753,101 @@ class MensagemMatchAdmin(admin.ModelAdmin):
         self.message_user(request, f"{atualizadas} mensagem(ns) marcada(s) como não lida(s).")
 
     marcar_como_nao_lida.short_description = "Marcar mensagens como não lidas"
+
+
+# Scheduled polls are maintained in the existing Django administration.
+from django import forms
+from django.db.models import Count
+from django.core.exceptions import ValidationError
+from zoneinfo import ZoneInfo
+from django.utils import timezone
+from .models import PerguntaDiariaNKATA, VotoPerguntaDiaria
+
+
+def _poll_today():
+    return timezone.localdate(timezone=ZoneInfo("Africa/Maputo"))
+
+
+def _poll_locked(day):
+    return day <= _poll_today() or VotoPerguntaDiaria.objects.filter(data=day).exists()
+
+
+class PerguntaDiariaAdminForm(forms.ModelForm):
+    class Meta:
+        model = PerguntaDiariaNKATA
+        fields = ("data", "pergunta_pt", "pergunta_en", "opcoes")
+        widgets = {"opcoes": forms.Textarea(attrs={"rows": 10, "cols": 70})}
+        help_texts = {"opcoes": 'Lista JSON com 2 a 6 pares: [{"pt": "Sim", "en": "Yes"}, {"pt": "Não", "en": "No"}]'}
+
+    def clean(self):
+        cleaned = super().clean()
+        day = cleaned.get("data")
+        if day and _poll_locked(day):
+            self.add_error("data", "Escolha uma data futura sem votos.")
+        if self.instance.pk:
+            original = PerguntaDiariaNKATA.objects.get(pk=self.instance.pk)
+            if _poll_locked(original.data):
+                raise ValidationError("Uma pergunta publicada ou com votos não pode ser alterada.")
+        for lang in ("pt", "en"):
+            key = "pergunta_" + lang
+            value = cleaned.get(key, "").strip()
+            if value:
+                cleaned[key] = value
+                if PerguntaDiariaNKATA.objects.filter(**{key + "__iexact": value}).exclude(pk=self.instance.pk).exists():
+                    self.add_error(key, "Já existe uma pergunta com este texto.")
+        choices = cleaned.get("opcoes")
+        if not isinstance(choices, list) or not 2 <= len(choices) <= 6:
+            self.add_error("opcoes", "Introduza entre duas e seis opções.")
+        else:
+            for lang in ("pt", "en"):
+                values = [item.get(lang) if isinstance(item, dict) else None for item in choices]
+                if any(not isinstance(value, str) or not value.strip() for value in values):
+                    self.add_error("opcoes", "Cada opção deve ter texto em português e inglês.")
+                    break
+                if len({value.strip().casefold() for value in values}) != len(values):
+                    self.add_error("opcoes", "Não são permitidas opções duplicadas.")
+                    break
+        return cleaned
+
+
+@admin.register(PerguntaDiariaNKATA)
+class PerguntaDiariaNKATAAdmin(admin.ModelAdmin):
+    form = PerguntaDiariaAdminForm
+    list_display = ("data", "pergunta_pt", "estado_publicacao", "total_votos")
+    search_fields = ("pergunta_pt", "pergunta_en")
+    date_hierarchy = "data"
+    ordering = ("data",)
+    actions = None
+    readonly_fields = ("resumo_votos",)
+    fields = ("data", "pergunta_pt", "pergunta_en", "opcoes", "resumo_votos")
+
+    @admin.display(description="Estado")
+    def estado_publicacao(self, obj):
+        if obj.data == _poll_today():
+            return "Hoje"
+        return "Publicada" if obj.data < _poll_today() else "Programada"
+
+    @admin.display(description="Votos")
+    def total_votos(self, obj):
+        return VotoPerguntaDiaria.objects.filter(data=obj.data).count()
+
+    @admin.display(description="Resultados por opção")
+    def resumo_votos(self, obj):
+        if not obj or not obj.pk:
+            return "Ainda sem resultados."
+        totals = dict(VotoPerguntaDiaria.objects.filter(data=obj.data).values("opcao").annotate(n=Count("pk")).values_list("opcao", "n"))
+        return format_html("{}", " | ".join(f"{option['pt']}: {totals.get(i, 0)}" for i, option in enumerate(obj.opcoes)))
+
+    def has_change_permission(self, request, obj=None):
+        return super().has_change_permission(request, obj) and (obj is None or not _poll_locked(obj.data))
+
+    def has_delete_permission(self, request, obj=None):
+        # Preserve the publication calendar and historical vote meanings.
+        return False
+
+    def save_model(self, request, obj, form, change):
+        if _poll_locked(obj.data):
+            raise ValidationError("A data já está publicada ou possui votos.")
+        if change and _poll_locked(PerguntaDiariaNKATA.objects.get(pk=obj.pk).data):
+            raise ValidationError("A pergunta original já está publicada ou possui votos.")
+        super().save_model(request, obj, form, change)
