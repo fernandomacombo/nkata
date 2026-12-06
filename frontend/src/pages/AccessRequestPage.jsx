@@ -289,7 +289,7 @@ export default function AccessRequestPage({ onBack, onFinish, onTrack }) {
               <div className="nk-access-step nk-access-step--details nk-soft-enter">
                 <header>
                   <h2>Conte-nos quem é.</h2>
-                  <p>Use os seus dados reais. Não precisa de apresentar documentos.</p>
+                  <p>Use os seus dados reais.</p>
                 </header>
 
                 <div className="nk-access-fields nk-access-fields--grouped">
