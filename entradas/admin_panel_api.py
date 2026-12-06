@@ -173,7 +173,7 @@ def _verified_identity(prefix=""):
         return Q(**{f"{prefix}{key}": value for key, value in values.items()})
 
     return fields(identidade_revogada=False) & (
-        fields(verificacao_apos_entrada=True, documento_confirmado=True, verificacao_identidade__status="APROVADA")
+        fields(verificacao_apos_entrada=True, verificacao_identidade__status="APROVADA") & (fields(documento_confirmado=True) | fields(verificacao_identidade__decisao_origem="HUMANA", verificacao_identidade__selfie_ao_vivo__gt=""))
         | (
             fields(verificacao_apos_entrada=False)
             & (fields(documento_chave="") | fields(documento_confirmado=True))
@@ -987,18 +987,13 @@ def _action_access(request, object_id, action):
     elif action == "approve":
         if item.verificacao_apos_entrada and (item.status not in {"APROVADO", "PRECISA_CORRIGIR"} or not verification):
             return None, "Aprove a entrada e aguarde as capturas do NKATA ID.", 400
-        from .account_limits import confirm_document
-        if verification:
-            if not verification.capturas_completas:
-                return None, "A frente, o verso e a selfie do NKATA ID são obrigatórios.", 400
-            if verification.status not in {"REVISAO", "APROVADA"}:
-                return None, "A identidade ainda não está pronta para aprovação.", 400
-        elif not all(bool(getattr(item, name)) for name, _label in LEGACY_IDENTITY_MEDIA_LABELS):
-            return None, "Os documentos de identidade estão incompletos.", 400
-        try:
-            confirm_document(item, request.data.get("document_number", ""))
-        except ValidationError as error:
-            return None, " ".join(error.messages), 400
+        if not verification or not verification.capturas_completas:
+            return None, "A selfie de verificação do perfil é obrigatória.", 400
+        if verification.status not in {"REVISAO", "APROVADA"}:
+            return None, "O perfil ainda não está pronto para aprovação.", 400
+        item.identidade_revogada = False
+        item.verificacao_apos_entrada = True
+        item.save(update_fields=["identidade_revogada", "verificacao_apos_entrada"])
         if verification:
             if verification.status == "REVISAO":
                 verification.status = "APROVADA"
@@ -1032,7 +1027,7 @@ def _action_access(request, object_id, action):
             verification.status = "REPETIR"
             verification.risco = "INDEFINIDO"
             verification.pontuacao_risco = 0
-            verification.etapa_atual = "bi_frente"
+            verification.etapa_atual = "selfie_ao_vivo"
             verification.verificacoes_imagem = {}
             verification.sinais_risco = {}
             verification.documento_sha256 = ""
