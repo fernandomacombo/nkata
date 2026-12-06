@@ -50,13 +50,8 @@ class VerificacaoIdentidadeNKATA(models.Model):
         ("AUTOMATICA", "Automática"),
         ("HUMANA", "Humana"),
     ]
-    # O fluxo público pede apenas frente, verso e uma selfie ao vivo.
-    # O campo selfie_desafio continua no modelo para preservar sessões antigas.
-    CAPTURE_FIELDS = (
-        "bi_frente",
-        "bi_verso",
-        "selfie_ao_vivo",
-    )
+    # Campos documentais mantidos apenas para preservar registos antigos.
+    CAPTURE_FIELDS = ("selfie_ao_vivo",)
 
     token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     pedido = models.OneToOneField(
