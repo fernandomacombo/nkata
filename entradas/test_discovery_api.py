@@ -9,6 +9,13 @@ from django.utils import timezone
 
 from .models import AcaoPerfil, QuestionarioEntrada, PerguntaDiariaNKATA, VotoPerguntaDiaria
 from .discovery_api import QUESTIONS, maputo_today, question_on
+
+
+class MaputoClockTests(TestCase):
+    def test_actual_timezone_boundary(self):
+        for hour, minute, expected in [(21, 59, date(2027, 1, 1)), (22, 0, date(2027, 1, 2))]:
+            with patch("entradas.discovery_api.timezone.now", return_value=datetime(2027, 1, 1, hour, minute, tzinfo=utc_timezone.utc)):
+                self.assertEqual(maputo_today(), expected)
 from .test_governance_rules import create_member
 
 
@@ -104,12 +111,12 @@ class DiscoveryTests(TestCase):
         self.schedule(first, "Primeira pergunta")
         self.schedule(second, "Segunda pergunta")
         url = "/api/descoberta/pergunta/"
-        with patch("entradas.discovery_api.timezone.now", return_value=datetime(2027, 1, 1, 21, 59, 59, tzinfo=utc_timezone.utc)):
+        with patch("entradas.discovery_api.maputo_today", return_value=first):
             before = self.client.get(url).json()
             self.assertEqual(before["date"], first.isoformat())
             self.assertEqual(before["next_refresh_at"], "2027-01-02T00:00:00+02:00")
             self.assertEqual(self.client.post(url, {"date": first.isoformat(), "option": 5}, content_type="application/json").status_code, 200)
-        with patch("entradas.discovery_api.timezone.now", return_value=datetime(2027, 1, 1, 22, 0, 0, tzinfo=utc_timezone.utc)):
+        with patch("entradas.discovery_api.maputo_today", return_value=second):
             after = self.client.get(url).json()
             self.assertEqual(after["date"], second.isoformat())
             self.assertEqual(after["question"]["pt"], "Segunda pergunta")
