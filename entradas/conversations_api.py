@@ -51,7 +51,7 @@ def lock_pair(me, other_id, *, for_request=False, for_send=False):
         raise NotFound("Perfil indisponível.")
     other = next(profile for profile in profiles if profile.pk != me.pk)
     current = next(profile for profile in profiles if profile.pk == me.pk)
-    allowed = request_pair_allowed if for_request or (for_send and credit_only_enabled()) else available
+    allowed = request_pair_allowed if for_request or for_send else available
     if not allowed(current, other):
         raise NotFound("Perfil indisponível.")
     if for_send and not pedido_tem_identidade_verificada(current.pedido):
@@ -222,16 +222,8 @@ def inbox(request):
     permitted = [(chat, other) for chat, other in eligible if request_pair_allowed(me, other)]
     consent_states = {chat.pk: conversation_consent_state(chat) for chat, _ in permitted}
     permitted = [(chat, other) for chat, other in permitted if consent_states[chat.pk] != "SEM_PEDIDO"]
-    eligible = permitted if credit_only_enabled() else [(chat, other) for chat, other in permitted if available(me, other)]
-    # Accepted conversations remain visible as metadata only; no message previews,
-    # unread counts, media or thread contents until both identities are verified.
-    open_ids = {chat.pk for chat, _ in eligible}
-    for chat, other in permitted:
-        if chat.pk not in open_ids:
-            chats.append({"id": chat.pk, "nome": other.nome_publico, "perfil": chat_profile(other),
-                          "match_id": None, "ultima_mensagem": None, "nao_lidas": 0,
-                          "textos_nao_lidos": 0, "audios_nao_lidos": 0,
-                          "identity_pending": True, "consent_state": consent_states[chat.pk], "atividade_em": chat.criado_em})
+    # Consent controls reading; only the sender needs verification to send text.
+    eligible = permitted
     native_ids = [chat.pk for chat, _ in eligible if not chat.match_origem_id]
     match_ids = [chat.match_origem_id for chat, _ in eligible if chat.match_origem_id]
     media_ids = [legacy_match_id(chat) for chat, other in eligible if legacy_match_id(chat) and available(me, other)]
@@ -320,8 +312,6 @@ def inbox(request):
 
 
 def readable_thread(request, conversation_id):
-    if not credit_only_enabled():
-        return accessible_thread(request, conversation_id)
     me = member(request, require_identity=False)
     chat = get_object_or_404(participants(me), pk=conversation_id)
     other = peer(chat, me)
@@ -412,7 +402,7 @@ def send_message(request, chat, me, other, thread):
         raise NotFound("Conversa indisponível.")
     me.refresh_from_db()
     other.refresh_from_db()
-    if me.status != "ATIVO" or not pedido_tem_identidade_verificada(me.pedido) or not (request_pair_allowed(me, other) if credit_only_enabled() else available(me, other)):
+    if me.status != "ATIVO" or not pedido_tem_identidade_verificada(me.pedido) or not request_pair_allowed(me, other):
         raise NotFound("Conversa indisponível.")
     text = request.data.get("texto")
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 1200:
