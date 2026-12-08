@@ -73,14 +73,17 @@ class MomentCreditApiTests(TestCase):
         self.assertEqual(MovimentoCreditoNKATA.objects.filter(tipo="CONSUMO").count(), 2)
         self.assertEqual(EnvioMomentoCreditoNKATA.objects.count(), 3)
 
-    def test_unverified_cannot_upload_media_but_can_read(self):
+    def test_unverified_can_upload_media_and_read(self):
         self.member.pedido.identidade_revogada = True
         self.member.pedido.save()
         capabilities = self.client.get(self.url).json()["capabilities"]
-        self.assertFalse(capabilities["media_enabled"])
-        self.assertTrue(capabilities["identity_required"])
-        self.assertEqual(self.submit(0).status_code, 403)
-        self.assertFalse(EnvioMomentoCreditoNKATA.objects.exists())
+        self.assertTrue(capabilities["media_enabled"])
+        self.assertFalse(capabilities["identity_required"])
+        result = self.submit(0)
+        self.assertEqual(result.status_code, 202, result.content)
+        self.assertEqual(result.json()["moment"]["moderation_status"], "PENDENTE")
+        self.assertEqual(EnvioMomentoCreditoNKATA.objects.count(), 1)
+        self.assertEqual(credit_balance(self.user), 0)
 
     def test_text_still_free_and_approved(self):
         result = self.client.post(self.url, {"caption": "DIA_TRANQUILO"})
