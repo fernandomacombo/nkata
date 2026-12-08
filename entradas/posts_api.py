@@ -250,16 +250,16 @@ def _publication_offer(user):
 def _capabilities(user):
     plan = plan_for_user(user)
     credit_mode = credit_only_enabled()
-    profile = _perfil_do_utilizador(user) if credit_mode else None
-    verified = bool(profile and pedido_tem_identidade_verificada(profile.pedido))
+    profile = _perfil_do_utilizador(user)
+    active = bool(profile and profile.status == "ATIVO")
     return {
         "credit_mode": credit_mode,
-        "identity_required": credit_mode and not verified,
+        "identity_required": False,
         "publication_offer": _publication_offer(user) if credit_mode else None,
         "plan": plan["code"],
         "plan_label": plan["label"],
         "view_enabled": bool(plan["features"].get("feed_view", True)),
-        "publish_media_enabled": verified if credit_mode else bool(plan["features"].get("feed_media_publish", False)),
+        "publish_media_enabled": active if credit_mode else bool(plan["features"].get("feed_media_publish", False)),
         "media_requires_moderation": True,
         "free_text_enabled": False,
         "caption_options": [
@@ -288,8 +288,8 @@ def _submit_credit_publication(request, perfil, media, tipo_media, caption, visi
         with transaction.atomic():
             user = get_user_model().objects.select_for_update().get(pk=request.user.pk)
             current = _perfil_do_utilizador(user)
-            if not current or not pedido_tem_identidade_verificada(current.pedido):
-                return Response({"detail": "Verifique a sua identidade para publicar."}, status=403)
+            if not current or current.status != "ATIVO":
+                return Response({"detail": "É necessário um perfil activo para publicar."}, status=403)
             prior = EnvioPublicacaoCreditoNKATA.objects.filter(usuario=user, chave=key).first()
             if prior:
                 if prior.fingerprint != fingerprint or prior.custo != expected:
@@ -380,8 +380,8 @@ def api_publicacoes(request):
     if not capabilities["publish_media_enabled"]:
         return Response(
             {
-                "detail": "Verifique a sua identidade para publicar." if credit_only_enabled() else "Publicar fotografias e vídeos exige NKATA Quinzenal, Essencial ou Premium.",
-                "code": "identity_required_for_publication" if credit_only_enabled() else "paid_plan_required_for_publication",
+                "detail": "É necessário um perfil activo para publicar." if credit_only_enabled() else "Publicar fotografias e vídeos exige NKATA Quinzenal, Essencial ou Premium.",
+                "code": "active_profile_required" if credit_only_enabled() else "paid_plan_required_for_publication",
                 "capabilities": capabilities,
             },
             status=403,
