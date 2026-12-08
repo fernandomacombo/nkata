@@ -107,12 +107,8 @@ def accept(pending, pair, now):
 @permission_classes([IsAuthenticated])
 @transaction.atomic
 def send_request(request, profile_id):
-    me = member(request)
+    me = member(request, require_identity=False)
     other, pair = lock_pair(me, profile_id, for_request=True)
-    # Recheck after acquiring the existing pair locks.
-    me.refresh_from_db()
-    if not pedido_tem_identidade_verificada(me.pedido):
-        raise PermissionDenied("Verifique o seu perfil para enviar pedidos de conversa.")
     if not other.visivel:
         raise NotFound("Perfil indisponível.")
     existing = Conversa.objects.filter(**pair).first()
