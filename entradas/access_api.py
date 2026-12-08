@@ -253,23 +253,14 @@ def _status_payload(pedido):
 @transaction.atomic
 def api_pedir_acesso(request):
     email = str(request.data.get("email", "")).strip().lower()
-    identity_session, identity_error = _resolve_identity_session(
-        request.data.get("nkata_id_token"),
-        email,
-    )
-    uses_legacy_identity = not identity_session and any(
-        request.FILES.get(field) for field in LEGACY_IDENTITY_IMAGE_FIELDS
-    )
-    deferred_identity = not identity_session and not uses_legacy_identity
-    if identity_error:
-        return Response({
-            "detail": identity_error,
-            "errors": {"nkata_id_token": [identity_error]},
-        }, status=400)
-
+    # Novos pedidos não recolhem documentos nem exigem uma sessão de verificação.
+    identity_session = None
+    deferred_identity = True
     image_errors = {}
     safe_files = request.FILES.copy()
-    fields_to_validate = IMAGE_FIELDS if uses_legacy_identity else PROFILE_IMAGE_FIELDS
+    for field in LEGACY_IDENTITY_IMAGE_FIELDS:
+        safe_files.pop(field, None)
+    fields_to_validate = PROFILE_IMAGE_FIELDS
     for field in fields_to_validate:
         if deferred_identity and field in PROFILE_IMAGE_FIELDS[2:] and field not in safe_files:
             continue
@@ -339,10 +330,6 @@ def api_pedir_acesso(request):
         return Response({"detail": " ".join(error.messages), "errors": {"__all__": error.messages}}, status=409)
     except IntegrityError:
         return Response({"detail": "Já existe um pedido com estes dados. Consulte o pedido anterior."}, status=409)
-    if identity_session:
-        identity_session.pedido = pedido
-        identity_session.save(update_fields=["pedido", "atualizado_em"])
-        _copy_verified_profile_photo(pedido, identity_session)
     codigo = str(pedido.token)
 
     return Response({
@@ -350,9 +337,7 @@ def api_pedir_acesso(request):
         "pedido_id": pedido.id,
         "codigo": codigo,
         "email": pedido.email,
-        "nkata_id_status": (
-            identity_session.status if identity_session else ("PENDENTE" if deferred_identity else "LEGADO")
-        ),
+        "nkata_id_status": "PENDENTE",
         "message": (
             "Recebemos o seu pedido. Guarde este código privado para acompanhar "
             f"a análise: {codigo}"

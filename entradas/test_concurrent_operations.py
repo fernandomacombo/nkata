@@ -40,10 +40,10 @@ class ConcurrentOperationsTests(TransactionTestCase):
             futures = [executor.submit(run, index) for index in range(2)]
             return [future.result(timeout=20) for future in futures]
 
-    def test_only_one_concurrent_registration_can_claim_an_identity(self):
+    def test_only_one_concurrent_registration_can_claim_a_phone(self):
         def register(index):
             try:
-                save_limited_request(request_form(f"racer{index}@example.test", f"85000000{index}", "110100000001A"))
+                save_limited_request(request_form(f"racer{index}@example.test", "850000001" if index == 0 else "+258 85 000 0001", ""))
                 return 201
             except ValidationError:
                 return 409

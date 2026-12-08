@@ -22,19 +22,81 @@ export default function DiscoveryPanel({ english, onOpenProfile, onExplore, canP
     request(SUGGESTIONS_URL, { signal })
       .then((data) => setProfiles(data.results.map((profile) => ({ ...normalizeProfile(profile), reasons: profile.reasons }))))
       .catch(() => {});
-    request(QUESTION_URL, { signal })
-      .then(setPoll)
-      .catch(() => {});
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    if (voting) return;
+    const controller = new AbortController();
+    let timer;
+    let loading = false;
+    let active = true;
+
+    function schedule(delay) {
+      window.clearTimeout(timer);
+      if (active) timer = window.setTimeout(refresh, delay);
+    }
+
+    async function refresh() {
+      if (!active || loading) return;
+      loading = true;
+      window.clearTimeout(timer);
+      const started = performance.now();
+      try {
+        const data = await request(QUESTION_URL, { signal: controller.signal });
+        if (!active) return;
+        setPoll(current => {
+          if (current && data.date < current.date) return current;
+          if (current?.date === data.date && current.choice !== null && data.choice === null) return current;
+          return data;
+        });
+        const remaining = Date.parse(data.next_refresh_at) - Date.parse(data.server_time);
+        const delay = Number.isFinite(remaining)
+          ? Math.max(250, remaining - (performance.now() - started) / 2 + 250)
+          : 60000;
+        schedule(delay);
+      } catch {
+        if (active) schedule(15000);
+      } finally {
+        loading = false;
+      }
+    }
+
+    function onVisible() {
+      if (document.visibilityState === "visible") refresh();
+    }
+
+    refresh();
+    window.addEventListener("focus", onVisible);
+    window.addEventListener("online", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", onVisible);
+      window.removeEventListener("online", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [voting]);
+
+  useEffect(() => {
+    setShowParticipation(false);
+    setShowCounts(false);
+    setVoteError("");
+  }, [poll?.date]);
+
   async function vote(option) {
+    if (!poll || voting || poll.choice !== null) return;
     setVoting(true);
     setVoteError("");
     try {
-      setPoll(await request(QUESTION_URL, { method: "POST", body: { date: poll.date, option, show_participation: showParticipation } }));
-    } catch {
-      setVoteError(english ? "Could not vote. Refresh the page and try again." : "Não foi possível votar. Atualize a página e tente novamente.");
+      const data = await request(QUESTION_URL, { method: "POST", body: { date: poll.date, option, show_participation: showParticipation } });
+      setPoll(current => current && current.date > data.date ? current : data);
+    } catch (error) {
+      setVoteError(error?.status === 409
+        ? (english ? "The daily question has changed. Loading the new question." : "A pergunta do dia mudou. A carregar a nova pergunta.")
+        : (english ? "Could not vote. Please try again." : "Não foi possível votar. Tente novamente."));
     } finally {
       setVoting(false);
     }
@@ -65,7 +127,7 @@ export default function DiscoveryPanel({ english, onOpenProfile, onExplore, canP
         </section>
 
       {poll && (
-        <section className="nk-discovery-panel nk-discovery-panel--poll" aria-labelledby="nk-poll-title">
+        <section key={poll.date} className="nk-discovery-panel nk-discovery-panel--poll" aria-labelledby="nk-poll-title">
           <header className="nk-discovery-poll-heading">
             <span aria-hidden="true"><MessageCircle size={17} /></span>
             <span className="nk-poll-label">{english ? "Question of the day" : "Pergunta do dia"}</span>

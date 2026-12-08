@@ -173,7 +173,7 @@ def _verified_identity(prefix=""):
         return Q(**{f"{prefix}{key}": value for key, value in values.items()})
 
     return fields(identidade_revogada=False) & (
-        fields(verificacao_apos_entrada=True, documento_confirmado=True, verificacao_identidade__status="APROVADA")
+        fields(verificacao_apos_entrada=True, verificacao_identidade__status="APROVADA") & (fields(documento_confirmado=True) | fields(verificacao_identidade__decisao_origem="HUMANA", verificacao_identidade__selfie_ao_vivo__gt=""))
         | (
             fields(verificacao_apos_entrada=False)
             & (fields(documento_chave="") | fields(documento_confirmado=True))
@@ -251,14 +251,7 @@ def _member_rows(request, limit):
 
 def _identity_review_queue():
     captures = Q(**{f"verificacao_identidade__{field}__gt": "" for field in VerificacaoIdentidadeNKATA.CAPTURE_FIELDS})
-    return captures & Q(status__in=["APROVADO", "PRECISA_CORRIGIR"]) & (
-        Q(verificacao_identidade__status="REVISAO")
-        | Q(
-            verificacao_apos_entrada=True,
-            documento_confirmado=False,
-            verificacao_identidade__status="APROVADA",
-        )
-    )
+    return captures & Q(status__in=["APROVADO", "PRECISA_CORRIGIR"], verificacao_identidade__status="REVISAO")
 
 
 def _access_rows(request, limit, *, identity=False):
@@ -292,10 +285,7 @@ def _access_rows(request, limit, *, identity=False):
             queryset = queryset.exclude(_identity_review_queue())
     elif identity:
         if status_filter == "VERIFICADAS":
-            queryset = queryset.filter(identidade_revogada=False).filter(
-                Q(verificacao_identidade__status="APROVADA", documento_confirmado=True)
-                | Q(verificacao_identidade__isnull=True, verificacao_apos_entrada=False, status="APROVADO")
-            )
+            queryset = queryset.filter(status="APROVADO").filter(_verified_identity())
         elif status_filter == "EM_CAPTURA":
             queryset = queryset.filter(status="APROVADO", verificacao_identidade__status__in=[
                 "INICIADA", "EM_CAPTURA", "REPETIR", "EXPIRADA",
@@ -314,13 +304,7 @@ def _access_rows(request, limit, *, identity=False):
         profile = getattr(item, "perfil", None)
         verification = getattr(item, "verificacao_identidade", None)
         has_questionnaire = hasattr(item, "questionario")
-        identity_pending = bool(
-            item.status == "APROVADO"
-            and (
-                (item.verificacao_apos_entrada and not item.documento_confirmado)
-                or (verification is not None and verification.status != "APROVADA")
-            )
-        )
+        identity_pending = item.status == "APROVADO" and not pedido_tem_identidade_verificada(item)
         results.append({
             "id": item.id,
             "name": item.nome_completo,
@@ -334,7 +318,7 @@ def _access_rows(request, limit, *, identity=False):
             "status_label": item.get_status_display(),
             "display_status": "EM_ANALISE" if identity and identity_pending else item.status,
             "display_status_label": (
-                "Identidade pendente" if identity and identity_pending else item.get_status_display()
+                "Verificação de perfil pendente" if identity and identity_pending else item.get_status_display()
             ),
             "accepted_verification": item.aceita_verificacao,
             "has_questionnaire": has_questionnaire,
@@ -416,7 +400,7 @@ def _access_detail_payload(item):
                 f"/api/admin/nkata-id/{verification.id}/media/{field_name}/",
             )
             for field_name, label in NKATA_ID_MEDIA_LABELS
-            if field_name in verification.CAPTURE_FIELDS or getattr(verification, field_name)
+            if field_name in verification.CAPTURE_FIELDS
         ]
         identity = {
             "mode": "NKATA_ID",
@@ -461,13 +445,7 @@ def _access_detail_payload(item):
 
     profile = getattr(item, "perfil", None)
     has_questionnaire = hasattr(item, "questionario")
-    identity_pending = bool(
-        item.status == "APROVADO"
-        and (
-            (item.verificacao_apos_entrada and not item.documento_confirmado)
-            or (verification is not None and verification.status != "APROVADA")
-        )
-    )
+    identity_pending = item.status == "APROVADO" and not pedido_tem_identidade_verificada(item)
     return {
         "id": item.id,
         "name": item.nome_completo,
@@ -481,7 +459,7 @@ def _access_detail_payload(item):
         "status_label": item.get_status_display(),
         "display_status": "EM_ANALISE" if identity_pending else item.status,
         "display_status_label": (
-            "Identidade pendente" if identity_pending else item.get_status_display()
+            "Verificação de perfil pendente" if identity_pending else item.get_status_display()
         ),
         "accepted_verification": item.aceita_verificacao,
         "verify_after_entry": item.verificacao_apos_entrada,
@@ -987,18 +965,13 @@ def _action_access(request, object_id, action):
     elif action == "approve":
         if item.verificacao_apos_entrada and (item.status not in {"APROVADO", "PRECISA_CORRIGIR"} or not verification):
             return None, "Aprove a entrada e aguarde as capturas do NKATA ID.", 400
-        from .account_limits import confirm_document
-        if verification:
-            if not verification.capturas_completas:
-                return None, "A frente, o verso e a selfie do NKATA ID são obrigatórios.", 400
-            if verification.status not in {"REVISAO", "APROVADA"}:
-                return None, "A identidade ainda não está pronta para aprovação.", 400
-        elif not all(bool(getattr(item, name)) for name, _label in LEGACY_IDENTITY_MEDIA_LABELS):
-            return None, "Os documentos de identidade estão incompletos.", 400
-        try:
-            confirm_document(item, request.data.get("document_number", ""))
-        except ValidationError as error:
-            return None, " ".join(error.messages), 400
+        if not verification or not verification.capturas_completas:
+            return None, "A selfie de verificação do perfil é obrigatória.", 400
+        if verification.status not in {"REVISAO", "APROVADA"}:
+            return None, "O perfil ainda não está pronto para aprovação.", 400
+        item.identidade_revogada = False
+        item.verificacao_apos_entrada = True
+        item.save(update_fields=["identidade_revogada", "verificacao_apos_entrada"])
         if verification:
             if verification.status == "REVISAO":
                 verification.status = "APROVADA"
@@ -1025,27 +998,17 @@ def _action_access(request, object_id, action):
             else "PRECISA_CORRIGIR"
         )
         if verification:
-            for field_name in verification.CAPTURE_FIELDS:
-                field = getattr(verification, field_name)
-                if field:
-                    field.delete(save=False)
-            verification.status = "REPETIR"
-            verification.risco = "INDEFINIDO"
-            verification.pontuacao_risco = 0
-            verification.etapa_atual = "bi_frente"
-            verification.verificacoes_imagem = {}
-            verification.sinais_risco = {}
-            verification.documento_sha256 = ""
-            verification.selfie_sha256 = ""
-            verification.provedor_biometrico = "qualidade_local"
-            verification.correspondencia_facial = None
-            verification.vivacidade_confirmada = False
+            # Retain the previous private evidence and invalidate its public token.
+            verification.status = "REJEITADA"
+            verification.token = uuid.uuid4()
             verification.decisao_origem = "HUMANA"
             verification.nota_interna = note
             verification.analisado_por = request.user
             verification.analisado_em = timezone.now()
-            verification.expira_em = nkata_id_expires_at()
-            verification.save()
+            verification.save(update_fields=[
+                "status", "token", "decisao_origem", "nota_interna",
+                "analisado_por", "analisado_em", "atualizado_em",
+            ])
     elif action == "reject":
         profile = getattr(item, "perfil", None)
         if profile and profile.usuario and profile.usuario.has_usable_password():

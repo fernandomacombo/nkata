@@ -22,7 +22,7 @@ from rest_framework.decorators import (
 from rest_framework.response import Response
 
 from .access_api import _validar_imagem
-from .identity_models import VerificacaoIdentidadeNKATA, nkata_id_expires_at
+from .identity_models import VerificacaoIdentidadeNKATA, nkata_id_expires_at, pedido_tem_identidade_verificada
 from .models import PedidoEntrada
 from .user_roles import member_profile_for_user
 from .identity_verification_service import (
@@ -61,7 +61,7 @@ def identity_email_hash(email):
 
 
 def _expire_if_needed(session):
-    if session.status == "REVISAO" and session.pedido_id and session.pedido.verificacao_apos_entrada:
+    if session.status == "REVISAO" and session.pedido_id and session.capturas_completas:
         return False
     if session.expirada and session.status not in {"APROVADA", "REJEITADA", "EXPIRADA"}:
         session.status = "EXPIRADA"
@@ -70,7 +70,9 @@ def _expire_if_needed(session):
 
 
 def _needs_capture_restart(session):
-    return session.status in {"REVISAO", "APROVADA"} and not session.capturas_completas
+    return (session.status in {"REVISAO", "APROVADA"}
+            and not session.capturas_completas
+            and not (session.pedido_id and pedido_tem_identidade_verificada(session.pedido)))
 
 
 def serialize_identity_session(session):
@@ -97,7 +99,7 @@ def serialize_identity_session(session):
         "selfie_challenge": session.desafio_selfie,
         "capture_complete": session.capturas_completas,
         "can_submit": session.pode_anexar_ao_pedido and not expired,
-        "automatically_approved": session.status == "APROVADA",
+        "automatically_approved": session.status == "APROVADA" and session.decisao_origem == "AUTOMATICA",
         "face_match_score": (
             float(session.correspondencia_facial)
             if session.correspondencia_facial is not None
@@ -168,7 +170,7 @@ def api_criar_sessao_nkata_id(request):
         errors["idade"] = ["O NKATA é apenas para pessoas com 18 anos ou mais."]
     if not aceita_biometria:
         errors["aceita_biometria"] = [
-            "É necessário autorizar a verificação do documento e do rosto."
+            "É necessário autorizar a utilização privada da selfie para verificação do perfil."
         ]
     if errors:
         return Response({"detail": "Revise os dados do NKATA ID.", "errors": errors}, status=400)
@@ -177,7 +179,8 @@ def api_criar_sessao_nkata_id(request):
         email_hash=identity_email_hash(email),
         idade_declarada=idade,
         aceita_biometria=True,
-        desafio_selfie=random.choice(SELFIE_CHALLENGES),
+        desafio_selfie="",
+        etapa_atual="selfie_ao_vivo",
     )
     return Response(serialize_identity_session(session), status=201)
 
@@ -208,7 +211,7 @@ def api_sessao_identidade_do_membro(request):
     if request.method == "GET":
         return Response(serialize_identity_session(session) if session and not rejected else None)
     if request.data.get("aceita_biometria") is not True:
-        return Response({"detail": "Autorize a verificação do documento e do rosto."}, status=400)
+        return Response({"detail": "Autorize a utilização privada da selfie para verificação do perfil."}, status=400)
 
     if not correction and not pedido.verificacao_apos_entrada:
         pedido.verificacao_apos_entrada = True
@@ -224,17 +227,21 @@ def api_sessao_identidade_do_membro(request):
             "email_hash": identity_email_hash(pedido.email),
             "idade_declarada": pedido.idade,
             "aceita_biometria": True,
-            "desafio_selfie": random.choice(SELFIE_CHALLENGES),
+            "desafio_selfie": "",
+            "etapa_atual": "selfie_ao_vivo",
             "status": "EM_CAPTURA",
         },
     )
-    if _needs_capture_restart(session) or (
-        session.expirada and session.status in {"EM_CAPTURA", "REPETIR", "EXPIRADA"}
+    if not pedido_tem_identidade_verificada(pedido) and (
+        _needs_capture_restart(session) or (
+            session.expirada and session.status in {"INICIADA", "EM_CAPTURA", "REPETIR", "EXPIRADA"}
+        )
     ):
         session.token = uuid.uuid4()
         session.expira_em = nkata_id_expires_at()
         session.status = "EM_CAPTURA"
-        session.save(update_fields=["token", "expira_em", "status", "atualizado_em"])
+        session.etapa_atual = next_capture(session)
+        session.save(update_fields=["token", "expira_em", "status", "etapa_atual", "atualizado_em"])
     return Response(serialize_identity_session(session), status=201 if created else 200)
 
 
@@ -376,9 +383,8 @@ def api_capturar_nkata_id(request, token, capture_type):
     session.verificacoes_imagem = image_checks
     session.status = "EM_CAPTURA"
     session.etapa_atual = next_capture(session)
-    after_entry = bool(session.pedido_id and session.pedido.verificacao_apos_entrada)
-    if not after_entry and request.data.get("usar_foto_verificada") in {True, "true", "on", "1", 1}:
-        session.usar_foto_verificada = True
+    # A selfie de verificação nunca deve ser publicada no perfil.
+    session.usar_foto_verificada = False
     session.save()
 
     if session.capturas_completas:

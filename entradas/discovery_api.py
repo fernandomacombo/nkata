@@ -1,6 +1,7 @@
 import unicodedata
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from heapq import nlargest
+from zoneinfo import ZoneInfo
 
 from django.http import Http404
 from django.shortcuts import render
@@ -12,7 +13,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 
 from .match_preferences import profile_preferences
-from .models import VotoPerguntaDiaria
+from .models import PerguntaDiariaNKATA, VotoPerguntaDiaria
 from .profile_media_api import profile_photo_url
 from .profile_api import discovery_profiles
 from .serializers import PerfilResumoSerializer
@@ -33,7 +34,18 @@ QUESTIONS = (
 )
 
 
+def maputo_today():
+    return timezone.localdate(timezone=ZoneInfo("Africa/Maputo"))
+
+
 def question_on(day):
+    scheduled = PerguntaDiariaNKATA.objects.filter(data=day).first()
+    if scheduled:
+        return (
+            (scheduled.pergunta_pt, scheduled.pergunta_en),
+            tuple((option["pt"], option["en"]) for option in scheduled.opcoes),
+        )
+    # Preserve the original questions and option indices on historical dates.
     return QUESTIONS[(day - date(2026, 11, 21)).days % len(QUESTIONS)]
 
 
@@ -42,7 +54,7 @@ def shared_question(request, day):
         day = date.fromisoformat(day)
     except ValueError:
         raise Http404
-    if day > timezone.localdate():
+    if day > maputo_today():
         raise Http404
     question, options = question_on(day)
     language = 1 if request.GET.get("lang") == "en" else 0
@@ -122,7 +134,7 @@ def api_daily_question(request):
     if not profile:
         return private_response({"detail": "Esta área está disponível apenas para membros."}, 403)
 
-    today = timezone.localdate()
+    today = maputo_today()
     question, options = question_on(today)
     votes = VotoPerguntaDiaria.objects.filter(data=today)
     if request.method == "POST":
@@ -146,6 +158,8 @@ def api_daily_question(request):
     ).order_by("nome_publico", "pk")
     return private_response({
         "date": today.isoformat(),
+        "next_refresh_at": datetime.combine(today + timedelta(days=1), time.min, tzinfo=ZoneInfo("Africa/Maputo")).isoformat(),
+        "server_time": timezone.now().isoformat(),
         "question": dict(zip(("pt", "en"), question)),
         "options": [dict(zip(("pt", "en"), option)) for option in options],
         "choice": choice,

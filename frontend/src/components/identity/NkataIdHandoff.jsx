@@ -94,15 +94,13 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
       <section className="nk-id-start">
         <span className="nk-id-mark"><ShieldCheck size={28} /></span>
         <small>NKATA ID</small>
-        <h3>Verifique a sua identidade.</h3>
+        <h3>Mostra-nos que és tu!</h3>
         <p>
-          Vamos confirmar a frente e o verso do BI e uma selfie privada. A câmara do telemóvel
-          ajuda a obter imagens mais nítidas.
+          Verifica o teu perfil gratuitamente com uma única selfie.
         </p>
         <div className="nk-id-start__checks">
-          <span><CheckCircle2 size={17} /> Documento inteiro e legível</span>
-          <span><CheckCircle2 size={17} /> Selfie frontal comparável ao BI</span>
-          <span><CheckCircle2 size={17} /> Análise automática antes da equipa</span>
+          <span><CheckCircle2 size={17} /> Uma única selfie privada</span>
+          <span><CheckCircle2 size={17} /> Análise pela equipa NKATA</span>
         </div>
         <label className="nk-id-consent">
           <input
@@ -111,8 +109,8 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
             onChange={(event) => setAccepted(event.target.checked)}
           />
           <span>
-            <strong>Autorizo a verificação do documento e do rosto.</strong>
-            <small>As evidências ficam privadas e não aparecem no perfil.</small>
+            <strong>Autorizo a utilização privada da selfie para verificar o meu perfil.</strong>
+            <small>A selfie é confidencial e não será publicada no perfil.</small>
           </span>
         </label>
         {(localError || error) && <div className="nk-id-error">{localError || error}</div>}
@@ -146,19 +144,18 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
       <section className="nk-id-complete">
         <span><CheckCircle2 size={34} /></span>
         <small>NKATA ID</small>
-        <h3>{value.status === "REJEITADA" ? "Verificação recusada." : "Capturas concluídas."}</h3>
+        <h3>{value.status === "REJEITADA" ? "Verificação recusada." : "Selfie enviada."}</h3>
         <p>
           {member
             ? (value.status === "REJEITADA"
               ? "Contacte a equipa NKATA para esclarecer a decisão."
-              : "A equipa vai confirmar o BI. O chat ficará disponível após a aprovação.")
+              : "A equipa vai analisar a selfie. O chat ficará disponível após a aprovação, conforme o plano.")
             : value.automatically_approved
-            ? "A identidade passou pelas verificações automáticas."
-            : "As imagens passaram pelo controlo de qualidade e seguiram para a análise final."}
+            ? "O perfil foi aprovado."
+            : "A selfie foi enviada para análise pela equipa."}
         </p>
         <div>
           <strong>{value.status_label}</strong>
-          <small>Risco inicial: {String(value.risk || "indefinido").toLowerCase()}</small>
         </div>
       </section>
     );
@@ -177,8 +174,8 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
           <small>NKATA ID</small>
           <h3>Continue no seu telemóvel.</h3>
           <p>{value?.status === "REPETIR"
-            ? "A equipa pediu novas capturas. Fotografe a frente e o verso do BI e faça uma nova selfie."
-            : "Use a câmara traseira para fotografar o BI com mais nitidez."}</p>
+            ? "A equipa solicitou uma nova selfie."
+            : "Use a câmara frontal para capturar uma selfie."}</p>
         </div>
       </header>
 
@@ -193,7 +190,7 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
           <ol>
             <li><span>1</span> Abra a câmara do telemóvel.</li>
             <li><span>2</span> Leia o código QR.</li>
-            <li><span>3</span> Fotografe a frente, o verso e faça uma selfie.</li>
+            <li><span>3</span> Capture uma selfie.</li>
           </ol>
           <div className="nk-id-share">
             <a href={`sms:?&body=${smsText}`}><MessageCircle size={16} /> Enviar por SMS</a>
@@ -210,7 +207,7 @@ export default function NkataIdHandoff({ email, age, member = false, value, onCh
       <footer>
         <LoaderCircle size={17} className="is-spinning" />
         <span>
-          <strong>{value.completed_captures?.length || 0} de 3 capturas recebidas</strong>
+          <strong>{value.completed_captures?.length || 0} de 1 selfie recebida</strong>
           {value.current_label && <small>Próxima captura: {value.current_label}</small>}
           <small>Esta página será atualizada automaticamente.</small>
         </span>

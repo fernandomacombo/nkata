@@ -90,10 +90,13 @@ class CreditPublicationTests(TestCase):
         self.assertEqual(EnvioPublicacaoCreditoNKATA.objects.count(), 3)
         self.assertEqual(PublicacaoNKATA.objects.filter(usuario=self.user, moderacao_status="PENDENTE").count(), 3)
 
-    def test_unverified_member_can_view_but_not_publish(self):
+    def test_unverified_member_can_view_and_publish(self):
         self.member.pedido.identidade_revogada = True
         self.member.pedido.save()
         self.assertEqual(self.client.get(self.url).status_code, 200)
-        self.assertFalse(self.client.get(self.url).json()["capabilities"]["publish_media_enabled"])
-        self.assertEqual(self.submit(0).status_code, 403)
-        self.assertFalse(EnvioPublicacaoCreditoNKATA.objects.exists())
+        self.assertTrue(self.client.get(self.url).json()["capabilities"]["publish_media_enabled"])
+        result = self.submit(0)
+        self.assertEqual(result.status_code, 202, result.content)
+        self.assertEqual(EnvioPublicacaoCreditoNKATA.objects.count(), 1)
+        self.assertEqual(PublicacaoNKATA.objects.filter(usuario=self.user, moderacao_status="PENDENTE").count(), 1)
+        self.assertEqual(credit_balance(self.user), 0)

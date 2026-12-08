@@ -11,7 +11,7 @@ from rest_framework import permissions
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 
-from .chat_permissions import ChatIdentityPermission, legacy_chat_allowed
+from .chat_permissions import request_pair_allowed, conversation_has_access, chat_requires_identity
 from .credit_catalog import VOICE_NOTE_CREDITS
 from .wallet_service import credit_spending_enabled, credit_balance, record_movement, WalletError
 from .chat_media_models import MensagemAudioMatchNKATA
@@ -57,6 +57,13 @@ def _match_do_utilizador(user, match_id):
         .select_related("perfil_1", "perfil_2")
         .first()
     )
+
+
+def audio_read_allowed(user, match):
+    if not match or match.status != "ATIVO" or user.pk not in (match.perfil_1.usuario_id, match.perfil_2.usuario_id):
+        return False
+    chat = Conversa.objects.filter(match_origem=match, estado=Conversa.ESTADO_ATIVA).first()
+    return bool(chat and conversation_has_access(chat) and request_pair_allowed(match.perfil_1, match.perfil_2))
 
 
 def voice_credit_offer(user, included):
@@ -119,11 +126,13 @@ def _validate_audio(file_obj, duration_seconds):
 
 
 @api_view(["GET", "POST"])
-@permission_classes([permissions.IsAuthenticated, ChatIdentityPermission])
+@permission_classes([permissions.IsAuthenticated])
 def api_audios_match(request, match_id):
     match = _match_do_utilizador(request.user, match_id)
-    if not match:
+    if not audio_read_allowed(request.user, match):
         return Response({"detail": "Conversa não encontrada."}, status=404)
+    if request.method == "POST" and chat_requires_identity(request.user):
+        return Response({"detail": "Verifique o seu perfil para enviar áudios."}, status=403)
 
     capabilities = chat_capabilities(request.user)
 
@@ -183,8 +192,10 @@ def api_audios_match(request, match_id):
                 pk__in=[match.perfil_1_id, match.perfil_2_id]).order_by("pk"))
             user = get_user_model().objects.select_for_update().get(pk=request.user.pk)
             match = MatchPerfil.objects.select_for_update().get(pk=match.pk)
-            if not Conversa.objects.select_for_update().filter(match_origem=match, estado=Conversa.ESTADO_ATIVA).first() or not legacy_chat_allowed(user, match):
+            if not Conversa.objects.select_for_update().filter(match_origem=match, estado=Conversa.ESTADO_ATIVA).first() or not audio_read_allowed(user, match):
                 return Response({"detail": "Conversa indisponível."}, status=404)
+            if chat_requires_identity(user):
+                return Response({"detail": "Verifique o seu perfil para enviar áudios."}, status=403)
             included = plan_for_user(user)["features"].get("chat_audio", False)
             key = None
             raw_key = request.data.get("key")
@@ -239,10 +250,10 @@ def api_audios_match(request, match_id):
 
 
 @api_view(["GET"])
-@permission_classes([permissions.IsAuthenticated, ChatIdentityPermission])
+@permission_classes([permissions.IsAuthenticated])
 def api_media_audio_match(request, match_id, audio_id):
     match = _match_do_utilizador(request.user, match_id)
-    if not match:
+    if not audio_read_allowed(request.user, match):
         return Response({"detail": "Áudio não disponível."}, status=404)
 
     try:

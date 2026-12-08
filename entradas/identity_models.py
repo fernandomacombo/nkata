@@ -19,7 +19,13 @@ def pedido_tem_identidade_verificada(pedido):
         return False
     if getattr(pedido, "verificacao_apos_entrada", False):
         verification = getattr(pedido, "verificacao_identidade", None)
-        return bool(pedido.documento_confirmado and verification and verification.status == "APROVADA")
+        return bool(
+            verification and verification.status == "APROVADA"
+            and (pedido.documento_confirmado or (
+                verification.decisao_origem == "HUMANA"
+                and bool(verification.selfie_ao_vivo)
+            ))
+        )
     if getattr(pedido, "documento_chave", "") and not pedido.documento_confirmado:
         return False
     verification = getattr(pedido, "verificacao_identidade", None)
@@ -33,7 +39,7 @@ class VerificacaoIdentidadeNKATA(models.Model):
         ("INICIADA", "Iniciada"),
         ("EM_CAPTURA", "Em captura"),
         ("A_ANALISAR", "A analisar"),
-        ("APROVADA", "Aprovada automaticamente"),
+        ("APROVADA", "Aprovada"),
         ("REVISAO", "Revisão humana necessária"),
         ("REPETIR", "Nova captura necessária"),
         ("REJEITADA", "Rejeitada"),
@@ -50,13 +56,8 @@ class VerificacaoIdentidadeNKATA(models.Model):
         ("AUTOMATICA", "Automática"),
         ("HUMANA", "Humana"),
     ]
-    # O fluxo público pede apenas frente, verso e uma selfie ao vivo.
-    # O campo selfie_desafio continua no modelo para preservar sessões antigas.
-    CAPTURE_FIELDS = (
-        "bi_frente",
-        "bi_verso",
-        "selfie_ao_vivo",
-    )
+    # Campos documentais mantidos apenas para preservar registos antigos.
+    CAPTURE_FIELDS = ("selfie_ao_vivo",)
 
     token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     pedido = models.OneToOneField(
@@ -81,7 +82,7 @@ class VerificacaoIdentidadeNKATA(models.Model):
         db_index=True,
     )
     pontuacao_risco = models.PositiveSmallIntegerField(default=0)
-    etapa_atual = models.CharField(max_length=24, default="bi_frente")
+    etapa_atual = models.CharField(max_length=24, default="selfie_ao_vivo")
     desafio_selfie = models.CharField(max_length=120)
     aceita_biometria = models.BooleanField(default=False)
     usar_foto_verificada = models.BooleanField(default=False)

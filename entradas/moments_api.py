@@ -225,16 +225,16 @@ def _validate_media(file_obj):
 def _capabilities(user):
     plan = plan_for_user(user)
     credit_mode = credit_only_enabled()
-    profile = _perfil_do_utilizador(user) if credit_mode else None
-    verified = bool(profile and pedido_tem_identidade_verificada(profile.pedido))
+    profile = _perfil_do_utilizador(user)
+    active = bool(profile and profile.status == "ATIVO")
     return {
         "credit_mode": credit_mode,
-        "identity_required": credit_mode and not verified,
+        "identity_required": False,
         "moment_offer": moment_offer(user) if credit_mode else None,
         "plan": plan["code"],
         "plan_label": plan["label"],
         "text_enabled": True,
-        "media_enabled": verified if credit_mode else bool(plan["features"].get("status_media", False)),
+        "media_enabled": active if credit_mode else bool(plan["features"].get("status_media", False)),
         "media_requires_moderation": True,
         "free_text_enabled": False,
         "caption_options": [
@@ -315,8 +315,8 @@ def api_momentos(request):
     if media and not capabilities["media_enabled"]:
         return Response(
             {
-                "detail": "Verifique a sua identidade para publicar fotografias ou vídeos nos Momentos." if capabilities["credit_mode"] else "A publicação de fotografias e vídeos não está disponível para esta conta.",
-                "code": "identity_required_for_moment_media" if capabilities["credit_mode"] else "paid_plan_required_for_status_media",
+                "detail": "É necessário um perfil activo para publicar Momentos." if capabilities["credit_mode"] else "A publicação de fotografias e vídeos não está disponível para esta conta.",
+                "code": "active_profile_required" if capabilities["credit_mode"] else "paid_plan_required_for_status_media",
                 "capabilities": capabilities,
             },
             status=403,

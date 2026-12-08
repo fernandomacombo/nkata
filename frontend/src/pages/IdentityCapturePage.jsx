@@ -5,7 +5,6 @@ import {
   Camera,
   Check,
   CheckCircle2,
-  FileImage,
   LoaderCircle,
   LockKeyhole,
   ShieldCheck,
@@ -32,26 +31,12 @@ const PREVIEW_JPEG_QUALITY = 0.62;
 const PREVIEW_INTERVAL_MS = 850;
 
 const CAPTURES = {
-  bi_frente: {
-    title: "Fotografe a frente do BI",
-    help: "Coloque o documento inteiro dentro da moldura.",
-    facingMode: "environment",
-    icon: FileImage,
-    stage: 1,
-  },
-  bi_verso: {
-    title: "Agora fotografe o verso",
-    help: "Evite sombras, dedos sobre o documento e reflexos.",
-    facingMode: "environment",
-    icon: FileImage,
-    stage: 2,
-  },
   selfie_ao_vivo: {
     title: "Faça uma selfie frontal",
     help: "Olhe diretamente para a câmara, sem óculos escuros ou filtros.",
     facingMode: "user",
     icon: UserRoundCheck,
-    stage: 3,
+    stage: 1,
   },
 };
 
@@ -132,7 +117,6 @@ export default function IdentityCapturePage({ token, onExit }) {
   const [error, setError] = useState("");
   const [qualityMessages, setQualityMessages] = useState([]);
   const [manualRetry, setManualRetry] = useState(false);
-  const [useAsProfilePhoto, setUseAsProfilePhoto] = useState(false);
   const [detection, setDetection] = useState({
     detected: false,
     ready: false,
@@ -145,7 +129,7 @@ export default function IdentityCapturePage({ token, onExit }) {
   const complete = Boolean(session?.capture_complete && session?.can_submit);
   const progress = useMemo(() => {
     const count = session?.completed_captures?.length || 0;
-    return Math.min(100, Math.round((count / 3) * 100));
+    return Math.min(100, Math.round((count / 1) * 100));
   }, [session?.completed_captures]);
 
   useEffect(() => {
@@ -191,9 +175,7 @@ export default function IdentityCapturePage({ token, onExit }) {
     setDetection({
       detected: false,
       ready: false,
-      message: captureType.startsWith("selfie")
-        ? "A procurar um rosto na câmara…"
-        : "A procurar o BI na câmara…",
+      message: "A procurar um rosto na câmara…",
     });
   }, [captureType]);
 
@@ -267,7 +249,7 @@ export default function IdentityCapturePage({ token, onExit }) {
     }));
     try {
       const result = await uploadNkataIdCapture(token, requestedCaptureType, file, {
-        useAsProfilePhoto: requestedCaptureType === "selfie_ao_vivo" && useAsProfilePhoto,
+        useAsProfilePhoto: false,
         liveCaptureProof,
       });
       setSession(result);
@@ -323,7 +305,7 @@ export default function IdentityCapturePage({ token, onExit }) {
       if (!validation.live_capture_proof) throw new Error("Não foi possível validar a fotografia.");
       const result = await uploadNkataIdCapture(token, captureType, file, {
         liveCaptureProof: validation.live_capture_proof,
-        useAsProfilePhoto: captureType === "selfie_ao_vivo" && useAsProfilePhoto,
+        useAsProfilePhoto: false,
       });
       setSession(result);
     } catch (requestError) {
@@ -439,18 +421,14 @@ export default function IdentityCapturePage({ token, onExit }) {
       <main className="nk-id-mobile nk-id-mobile--center nk-id-mobile--success">
         <span className="nk-id-mobile__brand"><NkataLogo /> <strong>NKATA ID</strong></span>
         <span className="nk-id-success-icon"><CheckCircle2 size={42} /></span>
-        <small>TRÊS CAPTURAS RECEBIDAS</small>
-        <h1>Capturas concluídas</h1>
+        <small>SELFIE RECEBIDA</small>
+        <h1>Selfie enviada</h1>
         <p>
-          {session.after_entry
-            ? "As capturas foram enviadas. Pode voltar à sua conta enquanto a equipa confirma o BI."
-            : session.automatically_approved
-            ? "A verificação automática foi aprovada. Já pode regressar ao pedido de acesso."
-            : "A qualidade foi confirmada. O caso seguirá apenas para a análise final necessária."}
+          A tua selfie foi enviada. Podes voltar à tua conta enquanto a equipa NKATA analisa o perfil.
         </p>
         <div className="nk-id-mobile__result">
           <strong>{session.status_label}</strong>
-          <span><Check size={15} /> Documento protegido</span>
+          <span><Check size={15} /> Selfie confidencial</span>
           <span><Check size={15} /> Selfie recebida</span>
         </div>
         <button type="button" className="nk-button nk-button--wine" onClick={onExit}>
@@ -476,7 +454,7 @@ export default function IdentityCapturePage({ token, onExit }) {
       </div>
 
       <section className="nk-id-mobile__copy">
-        <small>PASSO {config.stage} DE 3</small>
+        <small>PASSO {config.stage} DE 1</small>
         <h1>{config.title}</h1>
 
       </section>
@@ -508,19 +486,6 @@ export default function IdentityCapturePage({ token, onExit }) {
       </section>
       <canvas ref={canvasRef} hidden />
 
-      {captureType === "selfie_ao_vivo" && !session.after_entry && (
-        <label className="nk-id-photo-choice">
-          <input
-            type="checkbox"
-            checked={useAsProfilePhoto}
-            onChange={(event) => setUseAsProfilePhoto(event.target.checked)}
-          />
-          <span>
-            <strong>Usar também como fotografia principal</strong>
-            <small>Será publicada apenas depois da aprovação do perfil.</small>
-          </span>
-        </label>
-      )}
 
       {(error || qualityMessages.length > 0) && (
         <div className="nk-id-capture-error" role="alert">

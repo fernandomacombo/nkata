@@ -149,24 +149,24 @@ class NkataIdApiTests(TestCase):
     @patch("entradas.identity_api.inspect_identity_preview")
     def test_preview_is_not_saved_and_issues_short_live_capture_proof(self, inspect):
         inspect.return_value = {
-            "kind": "document",
+            "kind": "face",
             "detected": True,
             "ready": True,
-            "message": "BI detetado.",
+            "message": "Rosto detectado.",
             "metrics": {},
         }
         payload = self.create_session()
         token = payload["token"]
 
         response = self.client.post(
-            f"/api/nkata-id/sessoes/{token}/previsualizacao/bi_frente/",
+            f"/api/nkata-id/sessoes/{token}/previsualizacao/selfie_ao_vivo/",
             data={"imagem": textured_image("preview.jpg", 480, 320)},
         )
 
         self.assertEqual(response.status_code, 200, response.json())
         self.assertTrue(response.json()["live_capture_proof"])
         session = VerificacaoIdentidadeNKATA.objects.get(token=token)
-        self.assertFalse(bool(session.bi_frente))
+        self.assertFalse(bool(session.selfie_ao_vivo))
 
     @patch("entradas.identity_api.inspect_identity_capture")
     def test_assisted_capture_without_contour_binds_exact_image(self, inspect):
@@ -176,69 +176,65 @@ class NkataIdApiTests(TestCase):
         raw = image.read()
         image.seek(0)
         response = self.client.post(
-            f"/api/nkata-id/sessoes/{token}/previsualizacao/bi_frente/",
+            f"/api/nkata-id/sessoes/{token}/previsualizacao/selfie_ao_vivo/",
             {"imagem": image, "assisted": "true"},
         )
         self.assertEqual(response.status_code, 200, response.json())
         proof = response.json()["live_capture_proof"]
-        url = f"/api/nkata-id/sessoes/{token}/capturas/bi_frente/"
+        url = f"/api/nkata-id/sessoes/{token}/capturas/selfie_ao_vivo/"
         rejected = self.client.post(url, {"imagem": textured_image("different.jpg", 800, 600), "live_capture_proof": proof})
         self.assertEqual(rejected.status_code, 400)
         accepted = self.client.post(url, {"imagem": SimpleUploadedFile("manual.jpg", raw, content_type="image/jpeg"), "live_capture_proof": proof})
         self.assertEqual(accepted.status_code, 200, accepted.json())
-        self.assertEqual(accepted.json()["current_capture"], "bi_verso")
+        self.assertEqual(accepted.json()["current_capture"], "concluida")
+        self.assertEqual(accepted.json()["status"], "REVISAO")
 
     @patch("entradas.identity_api.inspect_identity_capture")
     def test_assisted_bad_quality_has_no_proof(self, inspect):
         inspect.return_value = {"accepted": False, "messages": ["Melhore a luz."]}
         token = self.create_session()["token"]
         response = self.client.post(
-            f"/api/nkata-id/sessoes/{token}/previsualizacao/bi_frente/",
+            f"/api/nkata-id/sessoes/{token}/previsualizacao/selfie_ao_vivo/",
             {"imagem": textured_image("manual.jpg"), "assisted": "true"},
         )
         self.assertEqual(response.status_code, 422)
         self.assertNotIn("live_capture_proof", response.json())
-        self.assertFalse(VerificacaoIdentidadeNKATA.objects.get(token=token).bi_frente)
+        self.assertFalse(VerificacaoIdentidadeNKATA.objects.get(token=token).selfie_ao_vivo)
 
     def test_final_capture_rejects_file_without_live_camera_proof(self):
         payload = self.create_session()
         response = self.client.post(
-            f"/api/nkata-id/sessoes/{payload['token']}/capturas/bi_frente/",
+            f"/api/nkata-id/sessoes/{payload['token']}/capturas/selfie_ao_vivo/",
             data={"imagem": textured_image("ficheiro-externo.jpg")},
         )
         self.assertEqual(response.status_code, 400)
         self.assertIn("ao vivo", response.json()["detail"])
 
     @patch("entradas.identity_api.inspect_identity_capture")
-    def test_capture_flow_finishes_without_requiring_human_for_quality_checks(self, inspect):
+    def test_single_selfie_requires_human_review(self, inspect):
         inspect.side_effect = lambda _upload, capture_type: accepted_result(capture_type)
         payload = self.create_session()
         token = payload["token"]
 
-        for capture_type in (
-            "bi_frente",
-            "bi_verso",
-            "selfie_ao_vivo",
-        ):
+        for capture_type in ("selfie_ao_vivo",):
             response = self.capture(token, capture_type)
             self.assertEqual(response.status_code, 200, response.json())
 
         result = response.json()
         self.assertTrue(result["capture_complete"])
-        self.assertEqual(len(result["completed_captures"]), 3)
+        self.assertEqual(len(result["completed_captures"]), 1)
         self.assertTrue(result["can_submit"])
         self.assertEqual(result["status"], "REVISAO")
         self.assertFalse(result["liveness_confirmed"])
 
     @patch("entradas.identity_api.inspect_identity_capture")
-    def test_third_capture_finishes_without_extra_selfie(self, inspect):
+    def test_legacy_capture_stages_are_not_accepted(self, inspect):
         inspect.side_effect = lambda _upload, kind: accepted_result(kind)
         data = self.create_session(email="tres-capturas@example.com")
         token = data["token"]
         for capture_type in ("bi_frente", "bi_verso"):
             response = self.capture(token, capture_type)
-            self.assertEqual(response.status_code, 200, response.json())
-            self.assertFalse(response.json()["capture_complete"])
+            self.assertEqual(response.status_code, 404, response.json())
         response = self.capture(token, "selfie_ao_vivo")
         self.assertEqual(response.status_code, 200, response.json())
         result = response.json()
@@ -254,57 +250,27 @@ class NkataIdApiTests(TestCase):
         uniform.seek(0)
         result = inspect_identity_capture(
             SimpleUploadedFile("escura.jpg", uniform.read(), content_type="image/jpeg"),
-            "bi_frente",
+            "selfie_ao_vivo",
         )
         self.assertFalse(result["accepted"])
         self.assertTrue(result["messages"])
         self.assertFalse(result["checks"]["resolution"])
 
-    def test_document_preview_detects_centered_id_shape(self):
+    def test_legacy_document_preview_is_rejected(self):
+        for kind in ("bi_frente", "bi_verso", "selfie_desafio"):
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                inspect_identity_preview(textured_image("legacy.jpg"), kind)
+
+    @patch("entradas.identity_verification_service._face_boxes")
+    def test_blurred_selfie_preview_is_not_ready(self, faces):
+        faces.return_value = [(190, 105, 260, 260)]
         stream = BytesIO()
-        image = Image.new("RGB", (640, 480), color=(45, 48, 50))
-        draw = ImageDraw.Draw(image)
-        draw.rounded_rectangle(
-            (85, 105, 555, 375),
-            radius=16,
-            fill=(226, 218, 196),
-            outline=(250, 250, 250),
-            width=8,
-        )
-        draw.rectangle((125, 150, 245, 315), fill=(92, 68, 70))
-        for y in range(155, 325, 28):
-            draw.line((275, y, 510, y), fill=(55, 55, 55), width=5)
-        image.save(stream, format="JPEG", quality=90)
-        stream.seek(0)
-
+        Image.new("RGB", (640, 480), color=(110, 110, 110)).save(stream, format="JPEG")
         result = inspect_identity_preview(
-            SimpleUploadedFile("bi-preview.jpg", stream.read(), content_type="image/jpeg"),
-            "bi_frente",
+            SimpleUploadedFile("selfie.jpg", stream.getvalue(), content_type="image/jpeg"),
+            "selfie_ao_vivo",
         )
-
-        self.assertTrue(result["detected"], result)
-        self.assertTrue(result["ready"], result)
-
-    def test_blurred_document_preview_asks_user_to_wait_for_focus(self):
-        stream = BytesIO()
-        Image.new("RGB", (640, 480), color=(110, 110, 110)).save(
-            stream,
-            format="JPEG",
-            quality=90,
-        )
-        stream.seek(0)
-
-        result = inspect_identity_preview(
-            SimpleUploadedFile(
-                "bi-desfocado.jpg",
-                stream.read(),
-                content_type="image/jpeg",
-            ),
-            "bi_frente",
-        )
-
         self.assertFalse(result["ready"], result)
-        self.assertIn("focagem", result["message"].lower())
 
     @patch("entradas.identity_verification_service._face_boxes")
     def test_face_preview_requires_one_centered_stable_face(self, faces):
@@ -318,7 +284,7 @@ class NkataIdApiTests(TestCase):
 
     @patch("entradas.identity_api.inspect_identity_capture")
     @override_settings(FILE_UPLOAD_MAX_MEMORY_SIZE=1)
-    def test_completed_nkata_id_can_replace_legacy_document_uploads(self, inspect):
+    def test_registration_does_not_attach_pre_admission_identity_session(self, inspect):
         inspect.side_effect = lambda _upload, capture_type: accepted_result(capture_type)
         payload = self.create_session(email="novo-fluxo@example.com")
         token = payload["token"]
@@ -348,10 +314,12 @@ class NkataIdApiTests(TestCase):
         self.assertEqual(response.status_code, 201, response.json())
         pedido = PedidoEntrada.objects.get(email="novo-fluxo@example.com")
         verification = VerificacaoIdentidadeNKATA.objects.get(token=token)
-        self.assertEqual(verification.pedido_id, pedido.id)
+        self.assertIsNone(verification.pedido_id)
+        self.assertTrue(pedido.verificacao_apos_entrada)
+        self.assertFalse(pedido.documento_confirmado)
         self.assertFalse(bool(pedido.bi_frente))
 
-    def test_identity_token_is_bound_to_the_same_email(self):
+    def test_registration_cannot_attach_another_persons_identity_token(self):
         payload = self.create_session(email="owner@example.com")
         token = payload["token"]
         response = self.client.post(
@@ -359,7 +327,8 @@ class NkataIdApiTests(TestCase):
             data={"email": "attacker@example.com", "nkata_id_token": token},
         )
         self.assertEqual(response.status_code, 400)
-        self.assertIn("nkata_id_token", response.json()["errors"])
+        self.assertIsNone(VerificacaoIdentidadeNKATA.objects.get(token=token).pedido_id)
+        self.assertFalse(PedidoEntrada.objects.filter(email="attacker@example.com").exists())
 
     def test_identity_evidence_is_available_only_to_staff(self):
         verification = VerificacaoIdentidadeNKATA.objects.create(
@@ -386,7 +355,7 @@ class NkataIdApiTests(TestCase):
             allowed.close()
 
     @patch("entradas.identity_api.inspect_identity_capture")
-    def test_staff_can_request_and_user_can_complete_a_new_capture(self, inspect):
+    def test_legacy_django_admin_cannot_bypass_review_or_delete_evidence(self, inspect):
         inspect.side_effect = lambda _upload, capture_type: accepted_result(capture_type)
         pedido = PedidoEntrada.objects.create(
             nome_completo="Pessoa Recaptura",
@@ -423,24 +392,13 @@ class NkataIdApiTests(TestCase):
             VerificacaoIdentidadeNKATA, admin.site
         )
 
-        model_admin.pedir_nova_captura(
-            request, VerificacaoIdentidadeNKATA.objects.filter(pk=verification.pk)
-        )
+        self.assertFalse(model_admin.has_change_permission(request, verification))
+        self.assertFalse(model_admin.has_delete_permission(request, verification))
+        self.assertEqual(model_admin.get_actions(request), {})
         verification.refresh_from_db()
-        self.assertEqual(verification.status, "REPETIR")
-        self.assertFalse(verification.capturas_completas)
-
-        for capture_type in VerificacaoIdentidadeNKATA.CAPTURE_FIELDS:
-            response = self.capture(
-                verification.token,
-                capture_type,
-                textured_image(f"nova-{capture_type}.jpg"),
-            )
-            self.assertEqual(response.status_code, 200, response.json())
-
-        verification.refresh_from_db()
-        self.assertTrue(verification.capturas_completas)
         self.assertEqual(verification.status, "REVISAO")
+        self.assertTrue(verification.selfie_ao_vivo)
+        self.assertTrue(verification.bi_frente)
 
 
 class NkataIdDecisionTests(TestCase):
