@@ -307,7 +307,7 @@ function Thread({ id, onLegacy, safetyAccepted, onAcceptSafety, onClosed, onBack
           </div>}
         </li></Fragment>)}
       </ol>
-      {thread.read_only ? <div className="nk-chat-compose"><p><LockKeyhole size={16}/> Pode ler as mensagens. Verifique a sua identidade para responder.</p><button type="button" className="nk-chat-primary" onClick={onVerifyIdentity}>Verificar identidade</button></div> : <form className="nk-chat-compose" onSubmit={send}>
+      {thread.read_only ? <div className="nk-chat-compose"><p><LockKeyhole size={16}/> Pode ler mensagens e ouvir áudios. Verifique gratuitamente o seu perfil com uma selfie para enviar ou responder.</p><button type="button" className="nk-chat-primary" onClick={onVerifyIdentity}>Verificar identidade</button></div> : <form className="nk-chat-compose" onSubmit={send}>
         {extrasOpen && <section ref={extrasRef} id="nk-chat-extras-panel" className="nk-chat-extras nk-chat-extras--popover" aria-label="Acções da conversa">
           <div className="nk-chat-extras-title"><strong>Acções da conversa</strong><button className="nk-chat-icon" type="button" aria-label="Fechar acções" onClick={() => {setExtrasOpen(false);extrasTrigger.current?.focus();}}><X size={18}/></button></div>
           {thread.sinais?.quota?.credit_mode && <a className="nk-chat-wallet-link" href="/conta/?section=plan"><WalletCards size={17}/><span>Carteira · {thread.sinais.quota.credit_balance} créditos</span></a>}
@@ -416,7 +416,6 @@ export default function ChatsPage({ conversationId, requestId, onSelect, onBack,
   function chooseTab(key) { setTab(key); if (requestId || (conversationId && key !== "all" && key !== "unread")) onBack(); }
   const showChats = tab === "all" || tab === "unread";
   const selectedChat = chats.find(c => String(c.id) === String(conversationId));
-  const lockedThread = Boolean(selectedChat?.identity_pending && selectedChat?.read_only === undefined);
   return <main className="nk-shell nk-chats-page">
     {callController?.enabled === true && callController.call && <CallPanel call={callController.call} onAccept={callController.accept} onDecline={callController.decline} onEnd={callController.end} onDismiss={callController.dismiss} onToggleMic={callController.toggleMic} onToggleCamera={callController.toggleCamera}/>}
 
@@ -429,7 +428,7 @@ export default function ChatsPage({ conversationId, requestId, onSelect, onBack,
         <div className="nk-chat-list">
           {!data && !error && <HeartLoader page="chats"/>}
           {data && showChats && <>{visibleChats.map(c => <button type="button" className="nk-chat-row nk-chat-conversation" key={c.id} aria-current={conversationId === c.id ? "page" : undefined} onClick={() => onSelect(c.id)}>
-            <Avatar profile={c.perfil} /><span className="nk-chat-title"><strong>{c.nome}</strong><small>{c.ultima_mensagem ? (c.ultima_mensagem.minha ? "Eu: " : "") + c.ultima_mensagem.texto : c.identity_pending ? "A aguardar verificação de identidade" : c.consent_state === "ACEITE" ? "Conversa aceite" : "Conversa anterior"}</small></span>
+            <Avatar profile={c.perfil} /><span className="nk-chat-title"><strong>{c.nome}</strong><small>{c.ultima_mensagem ? (c.ultima_mensagem.minha ? "Eu: " : "") + c.ultima_mensagem.texto : c.consent_state === "ACEITE" ? "Conversa aceite" : "Conversa anterior"}</small></span>
             <span className="nk-chat-row-meta"><time>{stamp(c.atividade_em)}</time>{c.nao_lidas > 0 && <span className="nk-chat-unread">{c.nao_lidas > 99 ? "99+" : c.nao_lidas}</span>}</span>
           </button>)}{!visibleChats.length && <p className="nk-chat-placeholder">{query ? "Nenhum resultado." : tab === "unread" ? "Está em dia com as mensagens." : "Ainda não tem conversas. Explore os perfis para começar."}</p>}</>}
           {data && (tab === "received" || tab === "sent") && <>
@@ -441,12 +440,7 @@ export default function ChatsPage({ conversationId, requestId, onSelect, onBack,
           {data && tab === "connections" && <>{connections.map(c => <button type="button" className="nk-chat-row nk-chat-conversation" key={c.perfil.id} onClick={() => onOpenProfile(c.perfil)}><Avatar profile={c.perfil} /><span className="nk-chat-title"><strong>{c.nome}</strong><small>{c.tipos.join(" · ")}</small></span><HeartHandshake size={18} /></button>)}{!connections.length && <p className="nk-chat-placeholder">{query ? "Nenhum resultado." : "Os seus matches e sinais aparecem aqui."}</p>}</>}
         </div>
       </aside>
-      {conversationId && data && !selectedChat ? <section className="nk-chat-empty-panel"><MessageCircle size={42}/><h2>Conversa ainda indisponível</h2><p>Consulte os pedidos enviados ou recebidos para confirmar o estado do pedido.</p><button type="button" className="nk-chat-primary" onClick={() => { setTab("sent"); onBack(); }}>Ver pedidos enviados</button><button type="button" className="nk-chat-icon" onClick={onBack}>Voltar</button></section> : conversationId && lockedThread ? <section className="nk-chat-empty-panel">
-        <ShieldCheck size={42} strokeWidth={1.5}/><h2>{selectedChat?.consent_state === "ACEITE" ? "Pedido aceite" : "A aguardar verificação de identidade"}</h2>
-        <p>{identityRequired ? "Verifique a sua identidade para trocar mensagens." : "A outra pessoa ainda precisa de verificar a identidade. A conversa ficará disponível quando ambos estiverem verificados."}</p>
-        {identityRequired && <button type="button" className="nk-chat-primary" onClick={onVerifyIdentity}>Verificar identidade</button>}
-        <button type="button" className="nk-chat-icon" onClick={onBack}>Voltar</button>
-      </section> : conversationId && !data ? <section className="nk-chat-empty-panel"><HeartLoader page="conversation" compact/></section> : conversationId ? <Thread key={conversationId} id={conversationId} {...threadProps} callController={callController} onBack={onBack} onOpenProfile={onOpenProfile} onVerifyIdentity={onVerifyIdentity} onClosed={() => { onBack(); setRevision(v => v + 1); }} /> :
+      {conversationId && data && !selectedChat ? <section className="nk-chat-empty-panel"><MessageCircle size={42}/><h2>Conversa ainda indisponível</h2><p>Consulte os pedidos enviados ou recebidos para confirmar o estado do pedido.</p><button type="button" className="nk-chat-primary" onClick={() => { setTab("sent"); onBack(); }}>Ver pedidos enviados</button><button type="button" className="nk-chat-icon" onClick={onBack}>Voltar</button></section> : conversationId && !data ? <section className="nk-chat-empty-panel"><HeartLoader page="conversation" compact/></section> : conversationId ? <Thread key={conversationId} id={conversationId} {...threadProps} callController={callController} onBack={onBack} onOpenProfile={onOpenProfile} onVerifyIdentity={onVerifyIdentity} onClosed={() => { onBack(); setRevision(v => v + 1); }} /> :
         <section className="nk-chat-empty-panel"><MessageCircle size={46} strokeWidth={1.4} /><h2>Uma boa conversa começa aqui</h2><p>Escolha uma conversa ou conheça alguém novo.</p><button className="nk-chat-primary" onClick={onDiscover}>Explorar perfis</button></section>}
     </div>
   </main>;
