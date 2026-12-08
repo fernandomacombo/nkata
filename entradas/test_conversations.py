@@ -130,46 +130,60 @@ class ConversationTests(TestCase):
             self.a.pedido.save()
             self.assertFalse(self.client.get(root).json()["read_only"])
 
-    def test_free_consent_before_identity_without_message_access(self):
-        from .wallet_service import credit_balance
+    def test_free_consent_and_reading_before_identity_in_both_commercial_modes(self):
         self.a.pedido.identidade_revogada = True
         self.a.pedido.save()
-        before = credit_balance(self.a.usuario)
-        first = self.ask(self.b, self.a)
-        self.assertEqual(first.status_code, 201, first.content)
-        self.client.force_login(self.a.usuario)
-        self.assertEqual(self.client.get("/api/chats/").json()["pedidos"][0]["id"], first.json()["id"])
-        accepted = self.decide(self.a, first.json()["id"], "ACEITE")
-        self.assertTrue(accepted.json()["identity_pending"])
-        chat = accepted.json()["conversation_id"]
-        root = f"/api/chats/{chat}/"
-        self.assertEqual(self.client.get(root).status_code, 403)
-        self.assertEqual(self.client.post(root, {"texto": "Olá"}).status_code, 403)
-        self.client.force_login(self.b.usuario)
-        self.assertEqual(self.client.get(root).status_code, 404)
-        row = self.client.get("/api/chats/").json()["conversas"][0]
-        self.assertTrue(row["identity_pending"])
-        self.assertIsNone(row["ultima_mensagem"])
-        self.assertEqual(row["nao_lidas"], 0)
-        self.assertEqual(credit_balance(self.a.usuario), before)
-        self.a.pedido.identidade_revogada = False
-        self.a.pedido.save()
-        self.assertEqual(self.client.get(root).status_code, 200)
+        for credit_mode in (False, True):
+            with self.subTest(credit_mode=credit_mode), self.settings(NKATA_CREDIT_ONLY_ENABLED=credit_mode):
+                if not credit_mode:
+                    first = self.ask(self.a, self.b)
+                    self.assertEqual(first.status_code, 201, first.content)
+                    accepted = self.decide(self.b, first.json()["id"], "ACEITE")
+                    self.assertEqual(accepted.status_code, 200, accepted.content)
+                    chat = accepted.json()["conversation_id"]
+                root = f"/api/chats/{chat}/"
+                self.client.force_login(self.b.usuario)
+                with patch("entradas.conversations_api.can_send_chat_text", return_value=True):
+                    self.assertEqual(self.client.post(root, {"texto": "Mensagem recebida"}).status_code, 201)
+                self.client.force_login(self.a.usuario)
+                result = self.client.get(root)
+                self.assertEqual(result.status_code, 200, result.content)
+                self.assertTrue(result.json()["read_only"])
+                self.assertEqual(result.json()["mensagens"][-1]["texto"], "Mensagem recebida")
+                self.assertEqual(self.client.post(root, {"texto": "Olá"}).status_code, 403)
+                self.assertEqual(self.client.post(root + "audio/").status_code, 403)
+                self.client.force_login(self.c.usuario)
+                self.assertEqual(self.client.get(root).status_code, 404)
 
-    def test_unverified_member_cannot_initiate_conversation_requests(self):
-        from .models import PedidoConversa
+    def test_unverified_member_can_initiate_conversation_requests(self):
         self.a.pedido.verificacao_apos_entrada = True
         self.a.pedido.save()
-        self.assertEqual(self.ask(self.a, self.b).status_code, 403)
-        self.assertFalse(PedidoConversa.objects.filter(remetente=self.a, destinatario=self.b).exists())
-        self.a.pedido.verificacao_apos_entrada = False
-        self.a.pedido.save()
         self.assertEqual(self.ask(self.a, self.b).status_code, 201)
+        self.assertTrue(PedidoConversa.objects.filter(remetente=self.a, destinatario=self.b).exists())
         AcaoPerfil.objects.create(usuario=self.c.usuario, perfil=self.a, tipo="BLOQUEIO")
         self.assertEqual(self.ask(self.a, self.c).status_code, 404)
         self.c.usuario.is_active = False
         self.c.usuario.save()
         self.assertEqual(self.ask(self.a, self.c).status_code, 404)
+
+    def test_unverified_member_can_read_legacy_audio_but_not_send(self):
+        from .chat_media_models import MensagemAudioMatchNKATA
+        match = accepted_match(perfil_1=self.a, perfil_2=self.b, status="ATIVO")
+        MensagemAudioMatchNKATA.objects.create(
+            match=match, remetente=self.b.usuario, audio="chat/test.webm", duracao_segundos=2)
+        self.a.pedido.identidade_revogada = True
+        self.a.pedido.save()
+        root = f"/api/minha-conta/matches/{match.pk}/audio/"
+        self.client.force_login(self.a.usuario)
+        result = self.client.get(root)
+        self.assertEqual(result.status_code, 200, result.content)
+        self.assertEqual(len(result.json()["results"]), 1)
+        self.assertEqual(self.client.post(root).status_code, 403)
+        self.client.force_login(self.c.usuario)
+        self.assertEqual(self.client.get(root).status_code, 404)
+        AcaoPerfil.objects.create(usuario=self.b.usuario, perfil=self.a, tipo="BLOQUEIO")
+        self.client.force_login(self.a.usuario)
+        self.assertEqual(self.client.get(root).status_code, 404)
 
 
     def test_imported_empty_chat_requires_real_acceptance(self):
@@ -487,8 +501,10 @@ class ConversationTests(TestCase):
         self.b.pedido.save(update_fields=["identidade_revogada"])
         self.client.force_login(self.a.usuario)
         root = f"/api/minha-conta/matches/{match.pk}/"
-        for suffix in ("conversa/", "audio/", "audio/1/media/", "live/", "call/", "calls/history/"):
+        for suffix in ("conversa/", "audio/1/media/", "live/", "call/", "calls/history/"):
             self.assertEqual(self.client.get(root + suffix).status_code, 404, suffix)
+        # This imported match has no consent or historical messages.
+        self.assertEqual(self.client.get(root + "audio/").status_code, 404)
         self.assertEqual(self.client.get(f"/api/chats/{match.chat.pk}/").status_code, 404)
 
     def test_legacy_routes_reject_block_even_if_match_remains_active(self):
