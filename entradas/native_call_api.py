@@ -9,9 +9,10 @@ from django.db.models import Q
 
 from .media_gateway_api import enabled, reply
 from .native_call_service import (
-    prepare_call, decide_call, end_call, _locked_session, _allowed, LIVE,
+    prepare_call, decide_call, end_call, _locked_session, _allowed, _ring_allowed, LIVE,
 )
 from .models import ChamadaConversaCreditoNKATA as Session, PerfilNKATA
+from .chat_permissions import chat_requires_identity
 from .wallet_service import WalletError, credit_balance, credit_spending_enabled, welcome_eligible
 
 
@@ -34,6 +35,7 @@ def serialize(session, user):
             "rate": session.custo_minuto, "max_minutes": session.max_minutos,
             "paid_minutes": session.minutos_pagos, "paid_until": session.pago_ate,
             "expires_at": session.expira_em, "server_time": now,
+            "identity_required_to_accept": not payer and chat_requires_identity(user),
             "balance": credit_balance(user) if payer else None}
 
 
@@ -41,7 +43,8 @@ def authorized(session_id, user):
     session, chat, profiles, users = _locked_session(session_id)
     if (user.pk not in (session.iniciador_id, session.destinatario_id)
             or {u.pk for u in users} != {session.iniciador_id, session.destinatario_id}
-            or not _allowed(chat, profiles, users)):
+            or not (_ring_allowed(chat, profiles, users, session.iniciador_id)
+                    if session.estado == "CHAMANDO" else _allowed(chat, profiles, users))):
         raise WalletError("Chamada indisponível.")
     return session
 
@@ -116,6 +119,9 @@ def detail(request, session_id):
     if request.method == "POST":
         if request.user.pk != session.destinatario_id:
             return reply({"detail": "Chamada indisponível."}, 404)
+        if action == "accept" and chat_requires_identity(request.user):
+            return reply({"detail": "Verifique o seu perfil para atender chamadas.",
+                          "code": "chat_identity_required"}, 403)
         try:
             session = decide_call(session_id, recipient_id=request.user.pk, accept=action == "accept")
         except WalletError:
