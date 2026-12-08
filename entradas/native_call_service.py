@@ -10,7 +10,8 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
-from .chat_permissions import chat_pair_allowed, conversation_has_access
+from .chat_permissions import chat_pair_allowed, conversation_has_access, request_pair_allowed
+from .identity_models import pedido_tem_identidade_verificada
 from .models import Conversa, PerfilNKATA, ChamadaConversaCreditoNKATA as Session, MovimentoCreditoNKATA, RevisaoMinutoChamadaNKATA as Review
 from .call_credit_service import RATES, MAX_AUTHORIZED_MINUTES
 from .wallet_service import record_movement, credit_balance, credit_spending_enabled, WalletError
@@ -34,6 +35,13 @@ def _allowed(chat,profiles,users):
     return len(users)==2 and chat.estado==Conversa.ESTADO_ATIVA and conversation_has_access(chat) and chat_pair_allowed(*profiles)
 
 
+def _ring_allowed(chat, profiles, users, caller_id):
+    return (len(users) == 2 and chat.estado == Conversa.ESTADO_ATIVA
+            and conversation_has_access(chat) and request_pair_allowed(*profiles)
+            and any(p.usuario_id == caller_id and pedido_tem_identidade_verificada(p.pedido)
+                    for p in profiles))
+
+
 def _locked_session(session_id):
     chat_id=Session.objects.filter(pk=session_id).values_list("conversa_id",flat=True).first()
     if not chat_id:
@@ -52,7 +60,7 @@ def _end(session,state="TERMINADA"):
 def prepare_call(chat_id, *, caller_id, key, kind, expected_rate, max_minutes):
     chat,profiles,users=_lock_chat(chat_id)
     participants={u.pk for u in users}
-    if not _allowed(chat,profiles,users) or caller_id not in participants:
+    if not _ring_allowed(chat,profiles,users,caller_id) or caller_id not in participants:
         raise WalletError("Conversa indisponível.")
     if not credit_spending_enabled():
         raise WalletError("Chamadas indisponíveis.")
@@ -88,10 +96,12 @@ def decide_call(session_id, *, recipient_id, accept):
         raise WalletError("Chamada indisponível.")
     if session.estado!="CHAMANDO":
         return session
-    if not _allowed(chat,profiles,users) or not credit_spending_enabled() or timezone.now()>=session.expira_em:
+    if not _ring_allowed(chat,profiles,users,session.iniciador_id) or not credit_spending_enabled() or timezone.now()>=session.expira_em:
         _end(session,"EXPIRADA")
     elif not accept:
         _end(session,"RECUSADA")
+    elif not _allowed(chat,profiles,users):
+        raise WalletError("Verifique o seu perfil para atender chamadas.")
     else:
         session.estado="ACEITE"
         session.expira_em=timezone.now()+timedelta(seconds=45)
