@@ -4,7 +4,6 @@ from datetime import timedelta
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
-from .identity_models import pedido_tem_identidade_verificada
 from .models import EnvioMomentoCreditoNKATA, PerfilNKATA
 from .moments_models import MomentoNKATA, MOMENT_LIFETIME_HOURS
 from .content_moderation_service import record_human_decision
@@ -43,8 +42,8 @@ def submit_moment(user, *, key, expected, fingerprint, media_type, media, text, 
         with transaction.atomic():
             locked = get_user_model().objects.select_for_update().get(pk=user.pk)
             profile = active_member_profile_for_user(locked)
-            if not profile or profile.status != "ATIVO" or not pedido_tem_identidade_verificada(profile.pedido):
-                raise MomentCreditError("Verifique a sua identidade para publicar fotografias ou vídeos.", 403)
+            if not profile or profile.status != "ATIVO":
+                raise MomentCreditError("É necessário um perfil activo para publicar fotografias ou vídeos.", 403)
             prior = EnvioMomentoCreditoNKATA.objects.filter(usuario=locked, chave=key).first()
             if prior:
                 if prior.fingerprint != fingerprint or prior.custo != expected:
